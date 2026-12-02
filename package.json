@@ -1,0 +1,12 @@
+{
+  "name": "invoice-desk",
+  "private": true,
+  "type": "module",
+  "description": "Invoice Desk: vendor invoice in, reasoned AP decision out.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.13.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

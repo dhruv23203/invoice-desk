@@ -1,0 +1,5 @@
+# Keep interview notes and build tooling off the public site
+DECISIONS.md
+README.md
+tools/
+.claude/

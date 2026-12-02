@@ -1,0 +1,7 @@
+node_modules/
+.vercel/
+.claude/
+.env
+.env.*
+# personal interview notes, kept local
+DECISIONS.md
