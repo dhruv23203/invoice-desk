@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/claude.js": { "maxDuration": 60 }
+    "api/ai.js": { "maxDuration": 60 }
   },
   "headers": [
     { "source": "/(.*)", "headers": [

@@ -9,9 +9,11 @@ A vendor invoice PDF goes in. A reasoned AP decision comes out, with every step 
 ## Run and deploy
 
 - **Live app:** deployed on Vercel from this repository. Every push to `main` redeploys automatically.
-- **Claude on the public site:** `api/claude.js` is a small serverless function that calls the Claude API (`claude-opus-5-5`). Set `ANTHROPIC_API_KEY` in Vercel → Project → Settings → Environment Variables. Without it, the app still works: digital PDFs are read by the built-in rules parser and scans need manual keying.
-- **Guard rails:** the function only accepts accounts-payable requests from the app's own page (same-origin check, AP-only system prompt, size limits, per-IP rate limit). Set a monthly spend limit in the Anthropic Console as well.
-- **Run locally:** `py -m http.server 8765` in this folder serves the app (without the server function, so it uses the rules parser). `npx vercel dev` runs it with the function.
+- **AI on the public site (free):** `api/ai.js` is a small serverless function. Set `GROQ_API_KEY` (free key from console.groq.com) in Vercel → Project → Settings → Environment Variables. It reads digital invoices with `openai/gpt-oss-120b` and scans with the vision model `qwen/qwen3.8-27b` (override with `GROQ_TEXT_MODEL` / `GROQ_VISION_MODEL`). If `ANTHROPIC_API_KEY` is set, Claude is used instead.
+- **No key at all still works:** digital PDFs use the built-in parser, scans use in-browser OCR (Tesseract.js) with confidence capped so a person confirms them, and "Ask a question" answers common questions straight from the data. Measured on the six test invoices: 97% of fields correct without any AI.
+- **Inside claude.ai** the same page uses the artifact's built-in Claude (6/6 decisions, 100% of fields, measured live).
+- **Guard rails:** the function only accepts accounts-payable requests from the app's own page (same-origin check, AP-only system prompt, size limits, per-IP rate limit).
+- **Run locally:** `py -m http.server 8765` in this folder serves the app without the function. `npx vercel dev` runs it with the function.
 - **Regenerate the test invoices:** `py tools/make_invoices.py`
 
 ---

@@ -637,7 +637,7 @@ async function useCap(name){ try { if (!window.claude || typeof window.claude.us
 (async () => {
   const s = await useCap("sample");
   if (s){ caps.sample = s; caps.sampleState = "on"; try { const l = await s.limits(); caps.images = !!l.images; } catch { caps.images = false; } }
-  else { const r = window.claude ? null : await serverClaude(); if (r){ caps.sample = r; caps.sampleState = "on"; caps.images = true; caps.remote = true; } else caps.sampleState = "off"; }
+  else { const r = window.claude ? null : await serverAI(); if (r){ caps.sample = r; caps.sampleState = "on"; caps.images = true; caps.remote = true; } else caps.sampleState = "off"; }
   render();
 })();
 /* Outside claude.ai (the public deployment), Claude runs behind this app's own server
@@ -649,16 +649,16 @@ function parseJsonLoose(text){
   const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/); if (fence){ try { return JSON.parse(fence[1]); } catch {} }
   const a = Math.min(...["{","["].map(c => t.indexOf(c)).filter(i => i >= 0)), z = Math.max(t.lastIndexOf("}"), t.lastIndexOf("]"));
   if (isFinite(a) && z > a){ try { return JSON.parse(t.slice(a, z + 1)); } catch {} }
-  throw { code:"invalid_json", message:"Claude's reply wasn't valid JSON", text:t };
+  throw { code:"invalid_json", message:"The AI reply wasn't valid JSON", text:t };
 }
-async function serverClaude(){
-  try { const r = await fetch("api/claude", { headers:{ accept:"application/json" } }); if (!r.ok) return null; const j = await r.json(); if (!j || !j.configured) return null; } catch { return null; }
+async function serverAI(){
+  try { const r = await fetch("api/ai", { headers:{ accept:"application/json" } }); if (!r.ok) return null; const j = await r.json(); if (!j || !j.configured) return null; caps.aiName = j.label || "AI"; caps.aiModels = { text:j.textModel, vision:j.visionModel }; } catch { return null; }
   const call = async (input, opts = {}) => {
     const messages = typeof input === "string" ? [{ role:"user", content:input }] : input;
     const images = [];
     if (opts.images) for (const b of [].concat(opts.images)) images.push({ media_type: /png|webp/.test(b.type) ? b.type : "image/jpeg", data: await blobToB64(b) });
     let res;
-    try { res = await fetch("api/claude", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ messages, images, tier: opts.modelTier || "default" }), signal: opts.signal }); }
+    try { res = await fetch("api/ai", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ messages, images, tier: opts.modelTier || "default", json: !!opts.json }), signal: opts.signal }); }
     catch (e){ throw { code: e && e.name === "AbortError" ? "cancelled" : "upstream_error", message:String(e && e.message || e) }; }
     const j = await res.json().catch(() => ({}));
     if (!res.ok) throw { code: j.code || "upstream_error", message: j.message || ("HTTP " + res.status) };
@@ -666,7 +666,7 @@ async function serverClaude(){
     return { text:j.text, truncated:!!j.truncated };
   };
   const sample = (input, opts) => call(input, opts);
-  sample.json = async (input, opts) => parseJsonLoose((await call(input, opts)).text);
+  sample.json = async (input, opts) => parseJsonLoose((await call(input, { ...(opts || {}), json:true })).text);
   sample.limits = async () => ({ maxPromptBytes:60000, images:{ maxCount:3, maxInputBytes:2600000, mediaTypes:["image/jpeg","image/png","image/webp"] } });
   return sample;
 }
@@ -802,6 +802,9 @@ function ruleExtract(lines){
   const DATE = "([A-Za-z]{3,9}\\.? \\d{1,2},? \\d{4}|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}\\/\\d{1,2}\\/\\d{4})";
   let vendor = null; const keyText = vendorKey(text);
   for (const v of VENDORS) if (keyText.includes(vendorKey(v.name))) { vendor = v.name; break; }
+  // Name not printed (or lost by OCR): identify the vendor from contact details already in the master.
+  // Never from the bank account, which is the field a fraudster changes.
+  if (!vendor){ const dg = digits(text), low = text.toLowerCase(); const v = VENDORS.find(v => dg.includes(digits(v.phone).slice(-10)) || (v.taxId && dg.includes(digits(v.taxId))) || low.includes("@" + v.domain)); if (v) vendor = v.name; }
   if (!vendor) vendor = lines[0] || null;
   const items = [];
   for (const l of lines){
@@ -813,8 +816,8 @@ function ruleExtract(lines){
   const found = v => v == null ? 0.0 : 0.8;
   const raw = {
     vendor_name: vendor, vendor_email: grab(/([\w.+-]+@[\w-]+\.[\w.]+)/),
-    invoice_number: grab(/(?:invoice\s*(?:no\b\.?|number\b|#)|bill\s*no\b\.?)\s*[:#]?\s*([A-Z0-9][A-Z0-9\-\/]{2,})/i),
-    invoice_date: grab(new RegExp("(?:invoice\\s*date|bill\\s*date|^date)\\s*:?\\s*" + DATE, "im")),
+    invoice_number: grab(/(?:invoice\s*(?:no\b\.?|number\b|#)|bill\s*no\b\.?)\s*[:#]?\s*([A-Z0-9][A-Z0-9\-\/]{2,})/i) || grab(/^\s*invoice\s*[:#]?\s+([A-Z]{2,}[-\/]?\d[\w\-\/]*)\s*$/im),
+    invoice_date: grab(new RegExp("(?:invoice\\s*date|bill\\s*date|^date)\\s*:?\\s*" + DATE, "im")) || (m => m ? `${m[3]}-${m[1]}-${m[2]}` : null)(text.match(/(?:invoice\s*date|bill\s*date|^date)\s*:?\s*(\d{2})\/?(\d{2})\/(\d{4})\b/im)),
     due_date: grab(new RegExp("(?:due\\s*date|payment\\s*due)\\s*:?\\s*" + DATE, "i")),
     po_number: po, line_items: items, subtotal: moneyOn(/sub\s*total|net amount/i), tax_amount: moneyOn(/\btax\b/i), total,
     bank_account_last4: grab(/(?:ending|\*{3,})\s*(\d{4})/i),
@@ -994,7 +997,8 @@ async function stageIntake(ctx, st){
   st.summary = run.mode === "text" ? `Digital PDF · ${pdf.numPages} page(s) · ${chars} characters of text` : `Scanned image · ${pdf.numPages} page(s) · no usable text layer`;
 }
 /* ---- 2. extraction ---- */
-const extractorName = e => ({ "claude-text":"Claude · text", "claude-vision":"Claude · vision", "rules":"Rules parser", "manual":"Keyed by reviewer", "none":"Not read" })[e] || "—";
+const AI = () => caps.aiName || "Claude";
+const extractorName = e => ({ "claude-text":"Claude · text", "claude-vision":"Claude · vision", "ai-text":AI() + " · text", "ai-vision":AI() + " · vision", "ocr":"In-browser OCR", "rules":"Rules parser", "manual":"Keyed by reviewer", "none":"Not read" })[e] || "—";
 async function stageExtract(ctx, st){
   const { run } = ctx;
   let raw = null, method = null;
@@ -1003,26 +1007,38 @@ async function stageExtract(ctx, st){
     try {
       if (run.mode === "scanned"){
         if (!caps.images) throw { code:"images_unavailable" };
-        st.summary = "Claude is reading the scanned pages…"; live("Rendering pages to images…");
+        st.summary = AI() + " is reading the scanned pages…"; live("Rendering pages to images…");
         const blobs = []; for (const c of docCache[run.id].pages.slice(0,3)) blobs.push(await toBlob(c.canvas, 0.88));
-        live("Waiting for Claude…");
+        live("Waiting for " + AI() + "…");
         raw = await caps.sample.json(extractionPrompt("image"), { images:blobs, modelTier:"default", cache:false, onText: ({ text }) => live(text) });
-        method = "claude-vision";
+        method = caps.remote ? "ai-vision" : "claude-vision";
       } else {
-        st.summary = "Claude is reading the invoice text…"; live("Waiting for Claude…");
+        st.summary = AI() + " is reading the invoice text…"; live("Waiting for " + AI() + "…");
         raw = await caps.sample.json(extractionPrompt("text", ctx.lines.join("\n")), { modelTier:"default", cache:false, onText: ({ text }) => live(text) });
-        method = "claude-text";
+        method = caps.remote ? "ai-text" : "claude-text";
       }
     } catch (e){
       const code = e && e.code || "error";
       if (code === "not_granted" || code === "sampling_disabled"){ caps.sampleState = "declined"; caps.sample = null; }
-      chk(st, { label:"Claude extraction", status:"warn", detail:`Claude wasn't available for this run (${code}). Falling back to the rules-based parser.` });
+      chk(st, { label:AI() + " extraction", status:"warn", detail:`${AI()} wasn't available for this run (${code}). Falling back to the built-in reader.` });
       raw = null;
     }
   }
+  if (!raw && run.mode === "scanned"){
+    try {
+      st.summary = "Reading the scan with in-browser OCR…"; live("Loading the OCR engine (the first scan takes a few seconds)…");
+      const lines = await ocrLines(docCache[run.id].pages.slice(0,2).map(p => p.canvas), t => live(t));
+      if (lines.join("").replace(/\s/g,"").length > 40){
+        raw = ruleExtract(lines); method = "ocr";
+        for (const k of Object.keys(raw.confidence)) if (raw.confidence[k]) raw.confidence[k] = Math.min(raw.confidence[k], 0.65);
+        run.textExcerpt = lines.join("\n").slice(0, 4000);
+        chk(st, { label:"In-browser OCR", status:"info", detail:"No AI is connected, so the scan was read with open-source OCR (Tesseract) and the built-in parser. Confidence is capped at 65%, so a person confirms the key fields." });
+      }
+    } catch (e){ chk(st, { label:"In-browser OCR", status:"warn", detail:"OCR couldn't run here (" + String(e && e.message || e).slice(0,80) + ")." }); }
+  }
   if (!raw){
     if (run.mode === "scanned"){
-      chk(st, { label:"Read scanned image", status:"fail", detail:"A scan needs vision, and Claude isn't available here. Key the fields by hand in the Extracted data panel.", effect:"review", rule:"unreadable" });
+      chk(st, { label:"Read scanned image", status:"fail", detail:"The scan couldn't be read automatically here. Key the fields by hand in the Extracted data panel.", effect:"review", rule:"unreadable" });
       st.summary = "Couldn't read the scan"; st.live = null; run.extractor = "none"; return;
     }
     raw = ruleExtract(ctx.lines); method = "rules";
@@ -1261,7 +1277,7 @@ async function stageDecide(ctx, st){
         try {
           const res = await caps.sample(`Write a short, plain business email for the accounts payable team of ${COMPANY}.\nPurpose: ${d.purpose}\nRecipient: ${d.recipient}\nUse only the facts below. Do not invent names, phone numbers, dates, amounts or links. Under 150 words. First line "Subject: ...", then a blank line, then the body. Sign off as "Accounts Payable, ${COMPANY}". Plain text, no markdown.\n\nFACTS (JSON):\n${JSON.stringify(facts, null, 1)}`,
             { modelTier:"quick", cache:false, onText: ({ text }) => { d.message = text; const el = document.getElementById("msg-text"); if (el) el.textContent = text; else render(); } });
-          d.message = res.text; d.messageBy = "Claude";
+          d.message = res.text; d.messageBy = AI();
         } catch { d.message = templateMessage(d, ctx); d.messageBy = "template"; }
       } else { d.message = templateMessage(d, ctx); d.messageBy = "template"; }
     }
@@ -1326,7 +1342,7 @@ function greetingText(){ const hr = new Date().getHours(); return hr < 12 ? "Goo
 function currentNav(){ const v = state.view; if (v.startsWith("run-")) return "dashboard"; if (v.startsWith("review")) return "review"; return v; }
 function shell(){
   const open = state.runs.filter(isOpen).length;
-  const ai = caps.sampleState === "on" ? ["on", caps.images ? "Claude reading text and scans" : "Claude reading text"] : caps.sampleState === "wait" ? ["", "Connecting to Claude"] : ["off", caps.sampleState === "declined" ? "Claude declined, using parser" : "Claude off, using parser"];
+  const ai = caps.sampleState === "on" ? ["on", AI() + (caps.images ? " reading text and scans" : " reading text")] : caps.sampleState === "wait" ? ["", "Connecting to AI"] : ["off", caps.sampleState === "declined" ? "AI declined, using parser + OCR" : "No AI, using parser + OCR"];
   const st = caps.storeState === "shared" ? ["on","History shared with your team"] : caps.storeState === "wait" ? ["","Loading history"] : ["off","History saved in this browser"];
   const navItem = k => { const [, l, i] = NAV.find(n => n[0] === k); const n = k === "review" ? open : k === "payments" ? state.batches.filter(b => canApproveBatch(b)[0]).length : 0;
     return h("a", { href:"#" + k, "aria-current": currentNav() === k ? "page" : null, title:l }, svgIcon(IC[i]), h("span", { class:"lbl" }, l), n ? h("span", { class:"badge", "aria-label": n + " waiting" }, n) : null); };
@@ -1524,7 +1540,7 @@ function decisionCard(run, opts){
         h("b", null, d.recipient),
         h("span", { class:"muted" }, d.nextAction),
         d.message != null ? h("div", null,
-          h("div", { class:"row", style:"justify-content:space-between;margin:4px 0" }, h("span", { class:"eyebrow" }, "Draft message" + (d.messageBy ? (d.messageBy === "Claude" ? " · by Claude" : " · template") : " · writing…")),
+          h("div", { class:"row", style:"justify-content:space-between;margin:4px 0" }, h("span", { class:"eyebrow" }, "Draft message" + (d.messageBy ? (d.messageBy === "template" ? " · template" : " · by " + d.messageBy) : " · writing…")),
             h("div", { class:"row" }, h("button", { class:"btn sm", onclick: e => copyText(d.message, e.currentTarget) }, "Copy"),
               stored && !d.sentAt ? h("button", { class:"btn sm", onclick: () => markSent(run) }, "Mark as sent") : null)),
           h("pre", { class:"msg", id:"msg-text" }, d.message || "Writing…"),
@@ -1913,7 +1929,7 @@ function viewPolicy(){
   const saved = f => f.toggle ? (policy[f.k] ? "on" : "off") : (f.unit === "$" ? usd0(policy[f.k]) : policy[f.k] + " " + f.unit);
   return h("div", { class:"page" },
     h("div", { class:"pagehead" },
-      h("div", null, h("h1", null, "Policy"), h("p", null, `The rules every decision follows. Claude only reads documents; these settings decide. Version ${policy.version || 1}${policy.updatedAt ? ", saved " + fmtTime(policy.updatedAt) : " (defaults)"}.`)),
+      h("div", null, h("h1", null, "Policy"), h("p", null, `The rules every decision follows. AI only reads documents; these settings decide. Version ${policy.version || 1}${policy.updatedAt ? ", saved " + fmtTime(policy.updatedAt) : " (defaults)"}.`)),
       h("div", { class:"row" },
         h("button", { class:"btn ghost", onclick: () => { state.draft = { ...policy, ...DEFAULT_POLICY }; state.sim = null; render(); } }, "Restore defaults"),
         dirty ? h("button", { class:"btn", onclick: () => { state.draft = { ...policy }; state.sim = null; render(); } }, "Discard changes") : null,
@@ -2078,6 +2094,47 @@ async function settleBatch(b){
     toast(`${b.id} marked as paid`); } catch { toast("Couldn't record the payment"); }
 }
 
+/* In-browser OCR (Tesseract.js, loaded only when a scan arrives and no AI is connected) */
+function loadScript(src){ return new Promise((ok, no) => { if (document.querySelector('script[src="' + src + '"]')) return ok(); const el = document.createElement("script"); el.src = src; el.onload = () => ok(); el.onerror = () => no(new Error("couldn't load " + src)); document.head.append(el); }); }
+async function ocrLines(canvases, progress){
+  await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
+  if (!window.Tesseract) throw new Error("OCR engine unavailable");
+  const out = [];
+  for (const c of canvases){
+    const { data } = await Tesseract.recognize(c, "eng", { logger: m => { if (m.status && progress) progress("OCR: " + m.status + (m.progress ? " " + Math.round(m.progress*100) + "%" : "")); } });
+    out.push(...String(data.text || "").split("\n").map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean));
+  }
+  return out;
+}
+/* Answers from the data itself when no AI is connected: the common AP questions */
+function localAnswer(q){
+  const t = String(q).toLowerCase(), runs = state.runs.filter(r => r.status === "done");
+  if (!runs.length) return "There's no invoice data yet. Process a few invoices first, then ask again.";
+  const named = runs.find(r => r.invoiceNumber && t.includes(r.invoiceNumber.toLowerCase())) || runs.find(r => r.vendorName && t.includes(r.vendorName.toLowerCase().split(" ")[0]));
+  if (named && /why|what|status|hold|review|reject|return|happen|explain|should/.test(t)){
+    const d = named.decision;
+    return (named.invoiceNumber || named.fileName) + " from " + (named.vendorName || "an unknown vendor") + " (" + usd(named.total) + "): " + OUTCOME[outcomeOf(named)].label + ".\n" + d.headline + (d.reasons.length ? "\n" + d.reasons.slice(0,4).map(r => "- " + r.label.replace(/"/g,"") + ": " + r.detail).join("\n") : "") + "\nNext step: " + d.nextAction;
+  }
+  if (/attention|today|waiting|need|queue|to-?do|desk/.test(t)){
+    const open = runs.filter(isOpen);
+    return open.length ? open.length + " invoice" + (open.length > 1 ? "s need" : " needs") + " a decision:\n" + open.map(r => "- " + (r.invoiceNumber || r.fileName) + ", " + (r.vendorName || "unknown vendor") + ", " + usd(r.total) + ": " + topReason(r)).join("\n") : "Nothing is waiting on a decision right now.";
+  }
+  if (/owe|due|pay|payable|cash/.test(t)){
+    const p = payables(); if (!p.length) return "No approved invoices are waiting to be paid.";
+    const by = {}; for (const x of p){ const k = x.r.vendorName || "Unknown"; by[k] = by[k] || { amt:0, due:x.due }; by[k].amt += x.r.total || 0; if (x.due && (!by[k].due || x.due < by[k].due)) by[k].due = x.due; }
+    return "Approved and not yet paid:\n" + Object.entries(by).map(([k,v]) => "- " + k + ": " + usd(v.amt) + ", earliest due " + (v.due || "n/a")).join("\n");
+  }
+  if (/rule|stop|exception|reason|fix|upstream|common/.test(t)){
+    const c = {}; for (const r of runs) for (const x of new Set((r.decision ? r.decision.reasons : []).map(z => z.rule || z.label))) c[x] = (c[x]||0) + 1;
+    const top = Object.entries(c).sort((a,b) => b[1] - a[1]).slice(0,5);
+    return top.length ? "Rules that stopped the most invoices:\n" + top.map(([k,n]) => "- " + (RULES[k] || k) + ": " + n).join("\n") : "No rule has stopped an invoice yet.";
+  }
+  if (/budget|department|spend|over/.test(t)){
+    return "Spend this month against budget:\n" + Object.keys(DEPT_BUDGETS).filter(d => d !== "Finance").map(d => { const s = deptSpend(d, monthOf(), null); return "- " + d + ": " + usd0(s) + " of " + usd0(DEPT_BUDGETS[d]) + " (" + Math.round(s / DEPT_BUDGETS[d] * 100) + "%)" + (s > DEPT_BUDGETS[d] ? ", over budget" : ""); }).join("\n");
+  }
+  return "Without an AI connection I can answer from your data: what needs attention today, why a specific invoice was held (include its number), what you owe and when, which rules stop the most invoices, and budgets by department.";
+}
+
 /* =====================================================================
    ASK AI, answers questions about the AP data, grounded in a snapshot
    ===================================================================== */
@@ -2096,7 +2153,7 @@ function aiContext(){
 }
 async function askAI(q){
   q = String(q || "").trim(); if (!q || state.ai.busy) return;
-  if (!caps.sample){ state.ai.err = "The assistant needs Claude, which isn't available in this view."; render(); return; }
+  if (!caps.sample){ state.ai.err = null; state.ai.turns.push({ role:"user", content:q }, { role:"assistant", content:localAnswer(q), local:true }); render(); return; }
   const A = state.ai; A.err = null;
   A.turns.push({ role:"user", content:q }); const ans = { role:"assistant", content:"", pending:true }; A.turns.push(ans);
   A.busy = true; A.ctl = new AbortController(); A.draft = ""; render();
@@ -2125,12 +2182,12 @@ function aiDrawer(){
   return h("aside", { class:"drawer", role:"dialog", "aria-label":"Ask Invoice Desk" },
     h("div", { class:"sec-h" }, h("div", { class:"row" }, svgIcon(IC.chat), h("h2", null, "Ask about your payables")), h("div", { class:"row" }, A.turns.length ? h("button", { class:"btn ghost sm", onclick: () => { A.turns = []; A.err = null; render(); } }, "Clear") : null, h("button", { class:"btn ghost sm", "aria-label":"Close assistant", onclick: () => { A.open = false; render(); } }, "✕"))),
     h("div", { class:"msgs", "data-keep-scroll":"ai" },
-      !A.turns.length ? h("div", { class:"suggest" }, h("p", { class:"muted small", style:"margin-bottom:4px" }, "Ask about invoices, vendors, POs, payments or budgets. Answers use your live data."), (caps.sample ? AI_SUGGEST : []).map(q => h("button", { onclick: () => askAI(q) }, q)), !caps.sample ? h("p", { class:"banner" }, "The assistant needs Claude, which isn't available in this view.") : null) : null,
+      !A.turns.length ? h("div", { class:"suggest" }, h("p", { class:"muted small", style:"margin-bottom:4px" }, "Ask about invoices, vendors, POs, payments or budgets. Answers use your live data."), AI_SUGGEST.map(q => h("button", { onclick: () => askAI(q) }, q)), !caps.sample ? h("p", { class:"banner info small" }, "No AI is connected, so answers come straight from your invoice data. Common questions work; open-ended ones need the AI key on the server.") : null) : null,
       A.turns.map((t, i) => h("div", { class:"bubble " + t.role, id: i === A.turns.length - 1 && t.pending ? "ai-last" : null }, t.pending ? (t.content || "Thinking…") : t.role === "assistant" ? linkify(t.content) : t.content)),
       A.err ? h("div", { class:"banner" }, A.err) : null),
     h("form", { class:"composer", onsubmit: e => { e.preventDefault(); const q = A.draft; A.draft = ""; askAI(q); } },
-      h("textarea", { id:"ai-q", placeholder: caps.sample ? "Ask a question…" : "Assistant unavailable", disabled: !caps.sample || null, "aria-label":"Question", oninput: e => { A.draft = e.target.value; }, onkeydown: e => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); e.currentTarget.form.requestSubmit(); } } }, A.draft || ""),
-      A.busy ? h("button", { type:"button", class:"btn", onclick: () => A.ctl && A.ctl.abort() }, "Stop") : h("button", { type:"submit", class:"btn primary", disabled: !caps.sample || null }, "Ask")));
+      h("textarea", { id:"ai-q", placeholder:"Ask a question…", "aria-label":"Question", oninput: e => { A.draft = e.target.value; }, onkeydown: e => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); e.currentTarget.form.requestSubmit(); } } }, A.draft || ""),
+      A.busy ? h("button", { type:"button", class:"btn", onclick: () => A.ctl && A.ctl.abort() }, "Stop") : h("button", { type:"submit", class:"btn primary" }, "Ask")));
 }
 
 /* =====================================================================
@@ -2167,7 +2224,7 @@ function palette(){
 }
 function topbar(){
   return h("div", null, (caps.sampleState === "off" || caps.sampleState === "declined") && !state.noticeHidden ? h("div", { class:"banner info", style:"max-width:1440px;margin:0 auto 14px" },
-    h("span", { style:"flex:1;min-width:220px" }, h("b", null, "Running without Claude. "), caps.sampleState === "declined" ? "You declined Claude for this page, so " : (window.claude ? "Claude isn't available in this view (sign in to claude.ai to enable it), so " : "this deployment isn't connected to Claude (no API key on the server), so "), "digital PDFs are read by the built-in rules parser, scans need manual keying, and the assistant is off. Every check and decision works the same."),
+    h("span", { style:"flex:1;min-width:220px" }, h("b", null, "Running without AI. "), caps.sampleState === "declined" ? "You declined Claude for this page, so " : (window.claude ? "Claude isn't available in this view (sign in to claude.ai to enable it), so " : "this deployment has no AI key on the server, so "), "digital PDFs are read by the built-in parser, scans by in-browser OCR, and questions are answered straight from your data. Every check and decision works the same."),
     h("button", { class:"btn ghost sm", onclick: () => { state.noticeHidden = true; render(); } }, "Dismiss")) : null,
   h("div", { class:"topbar" },
     h("button", { class:"cmdk-btn", onclick: openCmd, "aria-label":"Search and commands" }, svgIcon(IC.search), h("span", null, "Search invoices, vendors, POs, actions…"), h("kbd", null, "Ctrl K")),
@@ -2198,7 +2255,7 @@ function briefing(){
   const over = Object.keys(DEPT_BUDGETS).map(d => ({ d, s:deptSpend(d, monthOf(), null) })).filter(z => z.s > DEPT_BUDGETS[z.d]);
   for (const o of over) items.push(["hold", "!", `${o.d} is over its monthly budget: ${usd0(o.s)} of ${usd0(DEPT_BUDGETS[o.d])}`, "#dashboard", "See"]);
   return h("section", { class:"panel" },
-    h("div", { class:"sec-h" }, h("div", null, h("h2", null, "On your desk"), h("div", { class:"muted small" }, "What needs " + me().name.split(" ")[0] + " today, as " + me().title)), caps.sample ? h("button", { class:"btn sm", onclick: () => { state.ai.open = true; askAI("What needs my attention today?"); } }, svgIcon(IC.chat), "Summarise my day") : null),
+    h("div", { class:"sec-h" }, h("div", null, h("h2", null, "On your desk"), h("div", { class:"muted small" }, "What needs " + me().name.split(" ")[0] + " today, as " + me().title)), true ? h("button", { class:"btn sm", onclick: () => { state.ai.open = true; askAI("What needs my attention today?"); } }, svgIcon(IC.chat), "Summarise my day") : null),
     items.length ? h("ul", { class:"brief" }, items.map(([k, n, t, href, cta]) => h("li", null, h("span", { class:"ix " + k }, n), h("span", null, t), h("a", { class:"btn sm", href }, cta))))
     : h("div", { class:"empty" }, h("b", null, state.runs.length ? "You're all caught up" : "Nothing yet today"), state.runs.length ? "No reviews, approvals or payments need you right now." : "Process a few invoices and your to-dos appear here."));
 }
@@ -2262,7 +2319,7 @@ function viewAccuracy(){
       kpi("Suite time", `${L.seconds} s`, `${L.n} invoices end to end`),
       kpi("Read by", h("span", { style:"font-size:15px;letter-spacing:0" }, L.mode), `Last run ${fmtTime(L.at)}`)) : null,
     h("section", { class:"panel" },
-      h("div", { class:"sec-h" }, h("h2", null, rows ? "This run" : L ? "Last saved run" : "Test set"), h("span", { class:"muted small" }, caps.sampleState === "on" ? "Uses Claude for reading, as in production" : "Claude is off here, so this measures the rules parser")),
+      h("div", { class:"sec-h" }, h("h2", null, rows ? "This run" : L ? "Last saved run" : "Test set"), h("span", { class:"muted small" }, caps.sampleState === "on" ? "Uses " + AI() + " for reading, as in production" : "No AI connected here, so this measures the parser and in-browser OCR")),
       h("div", { class:"tbl", style:"border:0;border-radius:0" }, h("table", null,
         h("thead", null, h("tr", null, h("th", null, "Invoice"), h("th", null, "Scenario"), h("th", null, "Expected"), h("th", null, "Got"), ...EVAL_FIELDS.map(([,l]) => h("th", { class:"r" }, l)), h("th", null, "Read by"), h("th", { class:"r" }, "Time"))),
         h("tbody", null, rows ? rows.map(r => h("tr", null,
