@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Invoice Desk</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -368,6 +369,55 @@ td.r,th.r{text-align:right}
   .audit li{grid-template-columns:minmax(0,1fr);gap:2px}
 }
 
+/* ---- interactive layer ---- */
+body{margin:0} [hidden]{display:none!important}
+.aistat-wrap{position:relative}
+.aistat{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer}
+.aistat:hover{border-color:var(--faint);color:var(--ink)}
+.aipop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.aipop p{color:var(--muted)}
+.dropov{position:fixed;inset:0;z-index:70;background:rgba(31,63,119,.10);backdrop-filter:blur(2px);display:grid;place-items:center;padding:24px}
+.dropov > div{border:2px dashed var(--accent);border-radius:16px;background:var(--surface);padding:36px 44px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:var(--shadow)}
+.dropov svg{width:34px;height:34px;stroke:var(--accent);fill:none;stroke-width:1.8}
+.dropov b{font-size:17px} .dropov span{color:var(--muted)}
+.scanfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.scanfx::before{content:"";position:absolute;left:0;right:0;height:22%;top:-22%;background:linear-gradient(180deg,rgba(31,63,119,0),rgba(31,63,119,.18) 70%,rgba(31,63,119,.55));border-bottom:2px solid var(--accent);animation:scan 1.6s ease-in-out infinite}
+.scanfx span{position:absolute;right:10px;top:10px;background:var(--accent);color:#FFFFFF;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px}
+@keyframes scan{to{top:100%}}
+@media (prefers-reduced-motion: reduce){.scanfx::before{animation:none;top:0;height:100%;opacity:.25}}
+.life{list-style:none;margin:0;padding:14px 16px 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line)}
+.life li{position:relative;display:flex;flex-direction:column;gap:1px;padding-top:16px;min-width:0}
+.life li::before{content:"";position:absolute;top:5px;left:0;right:0;height:2px;background:var(--line)}
+.life li:first-child::before{left:6px} .life li:last-child::before{right:auto;width:6px}
+.life li.done::before{background:var(--ok)}
+.life .pt{position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--line)}
+.life li.done .pt{background:var(--ok);border-color:var(--ok)}
+.life li.now .pt{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.life li.stop .pt{background:var(--bad);border-color:var(--bad)}
+.life li.warn .pt{background:var(--rev);border-color:var(--rev)}
+.life b{font-size:12.5px} .life small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.life li.todo b{color:var(--faint)}
+.comments{list-style:none;margin:0;padding:6px 16px 0;display:flex;flex-direction:column}
+.comments li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.comments li:first-child{border-top:0}
+.chead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.comments p{margin-top:2px;overflow-wrap:anywhere}
+.mention{color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:0 3px;font-weight:500}
+.composer2{display:flex;gap:10px;align-items:flex-start;padding:12px 16px 14px;border-top:1px solid var(--line);background:var(--raise)}
+.toast{display:flex;align-items:center;gap:14px}
+.toast-act{border:0;background:none;color:#A9C2FF;font-weight:600;cursor:pointer;padding:0}
+.keys{list-style:none;margin:0;padding:6px 16px 14px}
+.keys li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.keys li:first-child{border-top:0}
+.gs .sec-h{border-bottom:0}
+.gs ol{list-style:none;margin:0;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.gs li{display:flex;flex-direction:column;gap:8px;justify-content:space-between;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px;background:var(--surface)}
+.gs li.done{background:var(--raise);color:var(--muted)}
+.gs .ck{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);font-size:11px;font-weight:700;margin-right:6px;vertical-align:-3px}
+.gs li.done .ck{background:var(--ok);border-color:var(--ok);color:#FFFFFF}
+.ring{width:40px;height:40px;flex:none}
+@media (max-width: 700px){ .life{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px} }
+
 /* ---- skin: professional and human ---- */
 body{font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
 .num{font-family:var(--sans);font-variant-numeric:tabular-nums}
@@ -472,7 +522,7 @@ const POS = [
     { ln:1, sku:"AC-GLV-100", gl:"6100", desc:"Nitrile gloves, box of 100", qty:200, price:18.50, received:200 },
     { ln:2, sku:"AC-GOG-22", gl:"6100", desc:"Safety goggles, anti-fog", qty:150, price:24.00, received:150 },
     { ln:3, sku:"AC-VST-02", gl:"6100", desc:"Hi-vis vest, class 2", qty:100, price:31.50, received:100 } ] },
-  { po:"PO-2026-0415", vendor:"V-1002", date:"2026-10-28", status:"open", buyer:"Priya Nair (Logistics)", lines:[
+  { po:"PO-2026-0415", vendor:"V-1002", date:"2026-10-28", status:"open", buyer:"Ravi Menon (Logistics)", lines:[
     { ln:1, sku:"BL-FTL-CHIDAL", gl:"6200", desc:"FTL freight Chicago to Dallas", qty:8, price:1000.00, received:8 } ] },
   { po:"PO-2026-0420", vendor:"V-1003", date:"2026-10-30", status:"open", buyer:"Sam Okafor (IT)", lines:[
     { ln:1, sku:"CCS-RI-NOV", gl:"6300", desc:"Reserved compute instances - Nov 2026", qty:1, price:2400.00, received:1 },
@@ -625,7 +675,7 @@ async function sha256(bytes){
 function newId(){ const d = new Date(); const p = n => String(n).padStart(2,"0"); return `R-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${Math.random().toString(36).slice(2,5)}`; }
 const vendorById = id => VENDORS.find(v => v.id === id);
 const poByNo = no => POS.find(p => p.po === no);
-function toast(msg){ const t = h("div", { class:"toast", role:"status" }, msg); $("#toasts").append(t); setTimeout(() => t.remove(), 3600); }
+function toast(msg, act){ const t = h("div", { class:"toast", role:"status" }, h("span", null, msg), act ? h("button", { class:"toast-act", onclick: () => { t.remove(); act.fn(); } }, act.label) : null); $("#toasts").append(t); setTimeout(() => t.remove(), act ? 7000 : 3600); }
 
 /* =====================================================================
    CAPABILITIES, Claude (read + write), shared store, downloads.
@@ -882,7 +932,7 @@ const state = { view:"overview", runs:[], runsLoaded:false, runsError:null, live
   open:{}, filter:"all", q:"", sort:{ k:"startedAt", dir:-1 }, confirmClear:false, notes:{}, noteErr:null, edit:null, hl:null, page:{}, zoom:false,
   tour:null, rqTab:"open", draft:null, sim:null, simRunning:false,
   batches:[], memory:{}, vendorOverrides:{}, role: lsGet("invoice-desk-role", "clerk"), paySel:{}, payMethod:"ACH", payDate:null, verify:{},
-  ai:{ open:false, turns:[], busy:false, err:null }, cmd:{ open:false, q:"", i:0 }, rqSort:"due" };
+  ai:{ open:false, turns:[], busy:false, err:null }, cmd:{ open:false, q:"", i:0 }, rqSort:"due", cdraft:{}, help:false, aiPop:false };
 const me = () => ROLES[state.role] || ROLES.clerk;
 const can = p => me().perms.includes(p);
 const actor = () => `${me().name} (${me().title})`;
@@ -1357,7 +1407,8 @@ function shell(){
         h("div", { class:"sys" }, h("div", null, h("i", { class:ai[0] }), ai[1]), h("div", null, h("i", { class:st[0] }), st[1]), h("div", null, h("i", { class:"on" }), h("a", { href:"#policy" }, "Policy version " + (policy.version || 1)))))),
     h("main", { class:"main" }, topbar(), view()),
     state.ai.open ? aiDrawer() : null,
-    state.cmd.open ? palette() : null);
+    state.cmd.open ? palette() : null,
+    state.help ? helpSheet() : null);
 }
 function view(){
   const v = state.view;
@@ -1409,6 +1460,7 @@ function viewOverview(){
         state.lastEval ? h("a", { href:"#accuracy", class:"small", style:"display:inline-block;margin-top:6px;text-decoration:none;color:var(--muted)" }, "Last accuracy check: " + state.lastEval.outcomesOk + " of " + state.lastEval.n + " decisions and " + state.lastEval.fieldPct + "% of fields correct, " + fmtTime(state.lastEval.at)) : null),
       h("div", { class:"row" }, h("button", { class:"btn", onclick: () => { state.tour = { i:0 }; location.hash = "#process"; render(); } }, "Guided demo"), h("button", { class:"btn primary", onclick: pickFiles }, svgIcon(IC.upload), "Upload invoices"))),
     briefing(),
+    gettingStarted(),
     h("div", { class:"kpis" },
       kpi("Invoices processed", String(S.n), S.n ? `${secs(Math.round(S.avg))} average to a decision` : "Nothing processed yet"),
       kpi("Straight-through", S.n ? Math.round(S.stp/S.n*100) + "%" : "—", `${S.stp} approved with no human touch`),
@@ -1497,6 +1549,7 @@ function workspace(run, opts){
       stale ? h("div", { class:"banner info" }, `Decided under policy v${run.policyVersion || 1}; the policy is now v${policy.version}.`, h("button", { class:"btn sm", onclick: () => recheck(run.id, null, `Re-checked under policy v${policy.version}`) }, svgIcon(IC.refresh), "Re-check with current policy")) : null,
       d && run.status === "done" ? decisionCard(run, opts) : null,
       run.status === "done" && run.coding && run.coding.length ? codingPanel(run) : null,
+      run.status === "done" ? commentsPanel(run) : null,
       h("section", { class:"panel" }, h("ol", { class:"stages" }, run.stages.map(s => stageItem(run, s)))),
       run.audit && run.audit.length ? h("details", { class:"panel fold", style:"padding:12px 16px 0" }, h("summary", { style:"padding-bottom:10px" }, `Audit trail · ${run.audit.length} event${run.audit.length>1?"s":""}`),
         h("ul", { class:"audit" }, [...run.audit].reverse().map(a => h("li", null, avatar(actorOf(a.text), true), h("span", { style:"min-width:0" }, a.text), h("span", { class:"when" }, fmtTime(a.at)))))) : null),
@@ -1529,6 +1582,7 @@ function decisionCard(run, opts){
   const stored = getRunStored(run.id);
   return h("article", { class:"panel decision" },
     h("div", { class:"dtop" }, h("span", { class:"outcome " + outcomeOf(run) }, res ? OUTCOME[outcomeOf(run)].label + " · by reviewer" : OUTCOME[d.outcome].label), h("h2", null, d.headline)),
+    lifecycle(run),
     h("div", { class:"facts" }, facts.map(([k,v]) => h("div", { class:"fact" }, h("div", { class:"k" }, k), h("div", { class:"v" }, v)))),
     h("div", { class:"dbody" },
       h("div", { class:"dcol" },
@@ -1602,7 +1656,7 @@ async function resolve(run, action){
   const audit = [...(stored.audit || []), { at:new Date().toISOString(), text }];
   try {
     const s = await storeReady; await s.update(run.id, { resolution, audit }); state.notes[run.id] = "";
-    toast(action === "approve" ? "Approved and posted to the ledger" : action === "reject" ? "Rejected" : action === "waiting" ? "Marked as waiting on the vendor" : action === "escalated" ? "Escalated to a Controller" : "Decision undone");
+    toast(action === "approve" ? "Approved and posted to the ledger" : action === "reject" ? "Rejected" : action === "waiting" ? "Marked as waiting on the vendor" : action === "escalated" ? "Escalated to a Controller" : "Decision undone", action ? { label:"Undo", fn: () => resolve(getRunStored(run.id) || run, null) } : null);
     if (state.view.startsWith("review") && action && action !== "waiting" && action !== "escalated") advanceReview(run.id);
   } catch { toast("Couldn't save the decision. Try again."); }
 }
@@ -1656,7 +1710,7 @@ function docViewer(run){
   const dc = docCache[run.id];
   const pg = Math.min(state.page[run.id] || 0, dc ? dc.pages.length - 1 : 0);
   let body;
-  if (dc){ const p = dc.pages[pg]; body = h("div", { class:"doc-page" + (state.zoom ? " zoom" : "") }, p.canvas, h("div", { class:"overlay", id:"doc-overlay", "data-run":run.id, "data-page":String(pg) })); }
+  if (dc){ const p = dc.pages[pg]; body = h("div", { class:"doc-page" + (state.zoom ? " zoom" : "") }, p.canvas, run.status === "running" && (run.stages.find(z => z.key === "extract") || {}).status === "running" ? h("div", { class:"scanfx", "aria-hidden":"true" }, h("span", null, "Reading…")) : null, h("div", { class:"overlay", id:"doc-overlay", "data-run":run.id, "data-page":String(pg) })); }
   else if (run.thumb) body = h("div", { class:"doc-page" }, h("img", { src:run.thumb, alt:"First page of " + run.fileName }));
   else body = h("div", { class:"doc-empty" }, run.status === "running" ? "Opening the document…" : "No preview for this run");
   return h("section", { class:"panel doc" },
@@ -1957,7 +2011,7 @@ async function runSim(){
   state.simRunning = true; render();
   const P = { ...state.draft }, runs = state.runs.filter(r => r.status === "done" && r.extracted), out = [];
   for (const r of runs){ try { out.push({ r, before:r.decision.outcome, after: await simulate(r, P) }); } catch { out.push({ r, before:r.decision.outcome, after:r.decision.outcome }); } }
-  state.sim = out; state.simRunning = false; render();
+  state.sim = out; state.simRunning = false; lsSet("invoice-desk-sim-done", true); render();
 }
 function simResults(){
   const S = state.sim, changed = S.filter(s => s.before !== s.after);
@@ -2200,7 +2254,8 @@ function cmdItems(){
   items.push({ grp:"Actions", label:"Run all 6 test invoices", sub:"Batch", go:() => runSamples(SAMPLES) });
   items.push({ grp:"Actions", label:"Start the guided demo", sub:"Walkthrough", go:() => { state.tour = { i:0 }; location.hash = "#process"; render(); } });
   items.push({ grp:"Actions", label:"Ask Invoice Desk", sub:"AI assistant", go:() => { state.ai.open = true; render(); } });
-  items.push({ grp:"Actions", label:"Export runs as CSV", sub:"Dashboard", go:exportCsv });
+  items.push({ grp:"Actions", label:"Export runs as CSV", sub:"Reports", go:exportCsv });
+  items.push({ grp:"Actions", label:"Keyboard shortcuts", sub:"?", go:() => { state.help = true; render(); } });
   for (const r of Object.values(ROLES)) if (r.id !== state.role) items.push({ grp:"Actions", label:`Act as ${r.name}`, sub:r.title, go:() => setRole(r.id) });
   for (const r of state.runs.filter(r => r.status === "done")) items.push({ grp:"Invoices", label:r.invoiceNumber || r.fileName, sub:`${r.vendorName || "Unknown"} · ${usd(r.total)} · ${OUTCOME[outcomeOf(r)].short}`, go:() => { location.hash = "#run-" + r.id; } });
   for (const v of VENDORS) items.push({ grp:"Vendors", label:v.name, sub:`${v.id} · ${v.status}`, go:() => { location.hash = "#vendors"; } });
@@ -2223,24 +2278,29 @@ function palette(){
       h("div", { class:"foot" }, h("span", null, h("kbd", null, "↑"), h("kbd", null, "↓"), " move"), h("span", null, h("kbd", null, "Enter"), " open"), h("span", null, h("kbd", null, "Esc"), " close")))];
 }
 function topbar(){
-  return h("div", null, (caps.sampleState === "off" || caps.sampleState === "declined") && !state.noticeHidden ? h("div", { class:"banner info", style:"max-width:1440px;margin:0 auto 14px" },
-    h("span", { style:"flex:1;min-width:220px" }, h("b", null, "Running without AI. "), caps.sampleState === "declined" ? "You declined Claude for this page, so " : (window.claude ? "Claude isn't available in this view (sign in to claude.ai to enable it), so " : "this deployment has no AI key on the server, so "), "digital PDFs are read by the built-in parser, scans by in-browser OCR, and questions are answered straight from your data. Every check and decision works the same."),
-    h("button", { class:"btn ghost sm", onclick: () => { state.noticeHidden = true; render(); } }, "Dismiss")) : null,
+  return h("div", null,
   h("div", { class:"topbar" },
     h("button", { class:"cmdk-btn", onclick: openCmd, "aria-label":"Search and commands" }, svgIcon(IC.search), h("span", null, "Search invoices, vendors, POs, actions…"), h("kbd", null, "Ctrl K")),
     h("div", { class:"row" },
+      aiStatus(),
       h("button", { class:"btn", title:"Ask questions about your invoices, vendors and payments", onclick: () => { state.ai.open = !state.ai.open; render(); if (state.ai.open) requestAnimationFrame(() => { const el = document.getElementById("ai-q"); if (el) el.focus(); }); } }, svgIcon(IC.chat), "Ask a question"))));
 }
 document.addEventListener("keydown", e => {
   const typing = e.target.closest && e.target.closest("input,textarea,select,[contenteditable]");
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); if (state.cmd.open){ state.cmd.open = false; render(); } else openCmd(); return; }
+  if (e.key === "?" && !typing){ e.preventDefault(); state.help = !state.help; render(); return; }
   if (e.key === "/" && !typing && !state.cmd.open){ e.preventDefault(); openCmd(); return; }
+  if (e.key === "Escape" && state.help){ state.help = false; render(); return; }
+  if (e.key === "Escape" && state.aiPop){ state.aiPop = false; render(); return; }
   if (e.key === "Escape"){ if (state.cmd.open){ state.cmd.open = false; render(); } else if (state.ai.open){ state.ai.open = false; render(); } }
 });
 
 /* ---- today's briefing ---- */
 function briefing(){
   const items = [], today = todayISO();
+  const first = me().name.split(" ")[0];
+  const ments = state.runs.flatMap(r => (r.comments || []).filter(c => c.by !== me().name && c.text.includes("@" + first)).map(c => ({ r, c }))).sort((a,b) => a.c.at < b.c.at ? 1 : -1);
+  if (ments.length) items.push(["acc", "@", ments[0].c.by.split(" ")[0] + " mentioned you on " + (ments[0].r.invoiceNumber || ments[0].r.fileName) + ": “" + ments[0].c.text.slice(0, 80) + (ments[0].c.text.length > 80 ? "…" : "") + "”" + (ments.length > 1 ? " (+" + (ments.length - 1) + " more)" : ""), "#run-" + ments[0].r.id, "Reply"]);
   const open = state.runs.filter(isOpen), esc = open.filter(r => r.resolution && r.resolution.action === "escalated");
   const mine = can("approveHigh") ? open : open.filter(r => !(r.resolution && r.resolution.action === "escalated"));
   if (mine.length) items.push(["rev", mine.length, `${mine.length} invoice${mine.length>1?"s":""} waiting on you · ${usd0(mine.reduce((s,r) => s + (r.total||0), 0))}`, "#review", "Review"]);
@@ -2331,6 +2391,97 @@ function viewAccuracy(){
       (() => { const misses = rows ? rows.filter(r => r.status === "done" || r.status === "error").flatMap(r => (r.ok ? EVAL_FIELDS.filter(([k]) => !r.ok[k]).map(([k,l]) => `${r.s.file} · ${l}: expected ${r.s.expect[k] ?? "none"}, got ${r.got[k] ?? "none"}`) : [`${r.s.file}: ${r.error}`])) : L ? L.rows.flatMap(r => r.misses.map(m => `${r.file} · ${m}`)) : [];
         return misses.length ? h("div", { class:"pad", style:"border-top:1px solid var(--line)" }, h("div", { class:"eyebrow", style:"margin-bottom:6px" }, "Misses"), h("ul", { class:"checks" }, misses.map(m => h("li", { class:"check warn" }, h("span", { class:"m" }, "!"), h("span", null, m), h("span"))))) : (rows || L) ? h("p", { class:"pad res-ok", style:"border-top:1px solid var(--line)" }, "No misses: every field and decision matched.") : null; })()),
     h("section", { class:"panel pad" }, h("h2", null, "Why this matters"), h("p", { class:"muted", style:"margin-top:6px;max-width:75ch" }, "Extraction is the only step that uses a model, so it's the step that can drift. Because the decision rules are deterministic, a field-level score on known invoices tells you exactly how much to trust each decision. Re-run the suite after any change to the prompt, model or rules; in production this would run on a few hundred labelled invoices per vendor.")));
+}
+
+/* =====================================================================
+   INTERACTIVE LAYER — status chip, drop anywhere, lifecycle, discussion,
+   shortcuts, getting started
+   ===================================================================== */
+function aiStatus(){
+  const on = caps.sampleState === "on", wait = caps.sampleState === "wait";
+  const label = on ? AI() + " connected" : wait ? "Connecting…" : "Offline mode";
+  const models = caps.aiModels ? " (" + caps.aiModels.text + " for text, " + caps.aiModels.vision + " for scans)" : "";
+  return h("div", { class:"aistat-wrap" },
+    h("button", { class:"aistat", "aria-expanded": String(!!state.aiPop), "aria-haspopup":"dialog", onclick: e => { e.stopPropagation(); state.aiPop = !state.aiPop; render(); } }, h("span", { class:"dot " + (on ? "on" : wait ? "" : "off") }), label),
+    state.aiPop ? h("div", { class:"aipop", role:"dialog", "aria-label":"How invoices are read", onclick: e => e.stopPropagation() },
+      h("b", null, on ? "Reading with " + AI() : wait ? "Checking for an AI connection" : "Offline mode"),
+      h("p", null, on ? (caps.remote ? "Invoices are read by " + AI() + " through this app's server" + models + "." : "Invoices are read by Claude, built into claude.ai.") + " AI only reads documents; fixed rules make every decision." : "No AI is connected right now. Digital PDFs are read by the built-in parser, scans by in-browser OCR, and questions are answered from your data. Every check and decision works the same."),
+      h("div", { class:"row" }, h("a", { class:"btn sm", href:"#accuracy", onclick: () => { state.aiPop = false; } }, "See measured accuracy"), h("button", { class:"btn ghost sm", onclick: () => { state.aiPop = false; render(); } }, "Close"))) : null);
+}
+document.addEventListener("click", () => { if (state.aiPop){ state.aiPop = false; render(); } });
+(() => {
+  const ov = h("div", { class:"dropov", hidden:true, "aria-hidden":"true" }, h("div", null, svgIcon(IC.upload), h("b", null, "Drop invoice PDFs to process them"), h("span", null, "Each one runs through all seven checks")));
+  document.body.append(ov);
+  let n = 0; const hasFiles = e => e.dataTransfer && [...(e.dataTransfer.types || [])].includes("Files");
+  window.addEventListener("dragenter", e => { if (!hasFiles(e)) return; n++; ov.hidden = false; });
+  window.addEventListener("dragleave", e => { if (!hasFiles(e)) return; n = Math.max(0, n - 1); if (!n) ov.hidden = true; });
+  window.addEventListener("dragover", e => { if (hasFiles(e)) e.preventDefault(); });
+  window.addEventListener("drop", e => { if (!hasFiles(e)) return; n = 0; ov.hidden = true; if (e.defaultPrevented) return; e.preventDefault(); addFiles([...e.dataTransfer.files]); });
+})();
+function lifecycle(run){
+  const d = run.decision, f = finalRes(run), out = outcomeOf(run), pay = run.payment, approved = isPosted(run);
+  const res = run.resolution && run.resolution.action;
+  const batch = pay && state.batches.find(b => b.id === pay.batchId);
+  const steps = [
+    ["Received", fmtTime(run.startedAt), "done"],
+    ["Read", extractorName(run.extractor), run.extractor && run.extractor !== "none" ? "done" : "warn"],
+    ["Checked", (d ? d.passed : 0) + " checks passed", "done"],
+    ["Approved", approved ? (f ? "by " + String(f.by || "a reviewer").split(" (")[0] : "automatically") : out === "rejected" ? "Returned to vendor" : res === "escalated" ? "With Controller" : res === "waiting" ? "Waiting on vendor" : OUTCOME[d.outcome].short, approved ? "done" : out === "rejected" ? "stop" : "now"],
+    ["Scheduled", pay ? (batch ? batch.payDate + " · " + batch.id : "in a batch") : approved ? "Ready to pay" : "", pay ? "done" : approved ? "now" : "todo"],
+    ["Paid", pay && pay.status === "paid" ? fmtTime(pay.paidAt) : pay ? "Awaiting release" : "", pay && pay.status === "paid" ? "done" : pay ? "now" : "todo"],
+  ];
+  return h("ol", { class:"life", "aria-label":"Invoice lifecycle" }, steps.map(([l, sub, st]) => h("li", { class:st, title:l + (sub ? ": " + sub : "") }, h("span", { class:"pt" }), h("b", null, l), h("small", null, sub || "—"))));
+}
+function mentionify(t){ return String(t).split(/(@[A-Z][a-z]+)/g).map(p => /^@[A-Z]/.test(p) ? h("span", { class:"mention" }, p) : p); }
+function commentsPanel(run){
+  const stored = getRunStored(run.id); if (!stored || state.live[run.id]) return null;
+  const list = stored.comments || [], id = "cm-" + run.id;
+  const po = run.poNumber && poByNo(run.poNumber);
+  const people = [...Object.values(ROLES).map(r => r.name), ...(po ? [po.buyer.split(" (")[0]] : [])].filter((v, i, a) => a.indexOf(v) === i && v !== me().name);
+  const insert = p => { const v = state.cdraft[run.id] || ""; state.cdraft[run.id] = (v && !v.endsWith(" ") ? v + " " : v) + "@" + p.split(" ")[0] + " "; render(); requestAnimationFrame(() => { const el = document.getElementById(id); if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }); };
+  return h("section", { class:"panel" },
+    h("div", { class:"sec-h" }, h("div", null, h("h2", null, "Discussion"), h("div", { class:"muted small" }, list.length ? list.length + " comment" + (list.length > 1 ? "s" : "") : "Ask a colleague, or leave context for whoever picks this up next"))),
+    list.length ? h("ul", { class:"comments" }, list.map(c => h("li", null, avatar(c.by), h("div", null, h("div", { class:"chead" }, h("b", null, c.by), h("span", { class:"muted small" }, (c.title ? c.title + " · " : "") + ago(c.at))), h("p", null, mentionify(c.text)))))) : null,
+    h("div", { class:"composer2" },
+      avatar(me().name),
+      h("div", { style:"flex:1;min-width:0;display:flex;flex-direction:column;gap:6px" },
+        h("textarea", { id, class:"note", "aria-label":"Write a comment", placeholder:"Write a comment… mention someone with @", oninput: e => { state.cdraft[run.id] = e.target.value; }, onkeydown: e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); postComment(run); } } }, state.cdraft[run.id] || ""),
+        h("div", { class:"row", style:"justify-content:space-between" },
+          h("div", { class:"row", style:"gap:4px" }, h("span", { class:"muted small" }, "Mention"), people.map(p => h("button", { class:"fbtn", type:"button", onclick: () => insert(p) }, "@" + p.split(" ")[0]))),
+          h("div", { class:"row" }, h("span", { class:"muted small" }, h("kbd", null, "Ctrl"), " ", h("kbd", null, "Enter")), h("button", { class:"btn primary sm", onclick: () => postComment(run) }, "Comment"))))));
+}
+async function postComment(run){
+  const text = (state.cdraft[run.id] || "").trim(); if (!text) return;
+  const stored = getRunStored(run.id); if (!stored) return;
+  const c = { by:me().name, title:me().title, text:text.slice(0, 1000), at:new Date().toISOString() };
+  const audit = [...(stored.audit || []), { at:c.at, text:actor() + " commented: “" + c.text.slice(0, 120) + (c.text.length > 120 ? "…" : "") + "”" }];
+  try { const st = await storeReady; await st.update(run.id, { comments:[...(stored.comments || []), c], audit }); state.cdraft[run.id] = ""; render(); }
+  catch { toast("Couldn't post the comment. Try again."); }
+}
+function helpSheet(){
+  const rows = [["Search and run commands", "Ctrl K  or  /"], ["Show keyboard shortcuts", "?"], ["Next / previous invoice in Review", "J / K"], ["Write a note on the open invoice", "N"], ["Post a comment", "Ctrl Enter"], ["Close a panel", "Esc"]];
+  return [h("div", { class:"backdrop", onclick: () => { state.help = false; render(); } }),
+    h("div", { class:"cmdk", role:"dialog", "aria-modal":"true", "aria-label":"Keyboard shortcuts", style:"width:min(460px,calc(100vw - 32px))" },
+      h("div", { class:"sec-h" }, h("h2", null, "Keyboard shortcuts"), h("button", { class:"btn ghost sm", "aria-label":"Close", onclick: () => { state.help = false; render(); } }, "✕")),
+      h("ul", { class:"keys" }, rows.map(([d, k]) => h("li", null, h("span", null, d), h("kbd", null, k)))))];
+}
+function ring(p){ const sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("viewBox", "0 0 40 40"); sv.setAttribute("class", "ring"); sv.setAttribute("aria-hidden", "true"); sv.innerHTML = '<circle cx="20" cy="20" r="16" fill="none" stroke="#ECECE7" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="#17784A" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + (p * 100.53).toFixed(1) + ' 100.53" transform="rotate(-90 20 20)"/>'; return sv; }
+function gettingStarted(){
+  if (lsGet("invoice-desk-gs-hidden", false)) return null;
+  const steps = [
+    ["Process the six test invoices", state.runs.length >= 3, () => runSamples(SAMPLES), "Run them"],
+    ["Decide on an exception", state.runs.some(r => finalRes(r)), () => { location.hash = "#review"; }, "Open Review"],
+    ["Release a payment batch", state.batches.some(b => b.status === "approved" || b.status === "paid"), () => { location.hash = "#payments"; }, "Open Payments"],
+    ["Test a policy change", !!lsGet("invoice-desk-sim-done", false), () => { location.hash = "#policy"; }, "Open Policy"],
+    ["Check measured accuracy", !!state.lastEval, () => { location.hash = "#accuracy"; }, "Open Accuracy"],
+  ];
+  const done = steps.filter(z => z[1]).length;
+  if (done === steps.length) return null;
+  return h("section", { class:"panel gs" },
+    h("div", { class:"sec-h" },
+      h("div", { class:"row", style:"gap:12px;flex-wrap:nowrap" }, ring(done / steps.length), h("div", null, h("h2", null, "Get to know Invoice Desk"), h("div", { class:"muted small" }, done + " of " + steps.length + " done · about five minutes"))),
+      h("button", { class:"btn ghost sm", onclick: () => { lsSet("invoice-desk-gs-hidden", true); render(); } }, "Hide")),
+    h("ol", null, steps.map(([t, ok, go, cta]) => h("li", { class: ok ? "done" : "" }, h("span", null, h("span", { class:"ck" }, ok ? "✓" : ""), t), ok ? h("span", { class:"small" }, "Done") : h("button", { class:"btn sm", style:"align-self:flex-start", onclick: go }, cta)))));
 }
 
 /* =====================================================================
