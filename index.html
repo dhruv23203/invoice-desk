@@ -805,6 +805,91 @@ h2{font-weight:750}
 :root[data-theme="dark"] .qi.c1{background:#3A1E16;color:#FF9A78} :root[data-theme="dark"] .qi.c2{background:#12301F;color:#5CD39A} :root[data-theme="dark"] .qi.c3{background:#1C2A47;color:#9DB8FF} :root[data-theme="dark"] .qi.c4{background:#322710;color:#E8B84A} :root[data-theme="dark"] .qi.c5{background:#2E2140;color:#C7A3F0} :root[data-theme="dark"] .qi.c6{background:#13303A;color:#7FD0E0}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .deal{background:linear-gradient(135deg,#2A1B14,#331F16);border-color:#6B3A26} :root:not([data-theme="light"]) .qi.c1{background:#3A1E16;color:#FF9A78} :root:not([data-theme="light"]) .qi.c2{background:#12301F;color:#5CD39A} :root:not([data-theme="light"]) .qi.c3{background:#1C2A47;color:#9DB8FF} :root:not([data-theme="light"]) .qi.c4{background:#322710;color:#E8B84A} :root:not([data-theme="light"]) .qi.c5{background:#2E2140;color:#C7A3F0} :root:not([data-theme="light"]) .qi.c6{background:#13303A;color:#7FD0E0} }
 
+/* ---- big-app patterns: swipe deck, poster rows, tracking, fare calendar ---- */
+.swipe{display:flex;flex-direction:column;align-items:center;gap:18px;padding:8px 0 20px;overflow-x:clip}
+.deck{position:relative;width:min(420px,100%);height:440px}
+.sw-card{position:absolute;inset:0;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:0 18px 44px rgba(20,20,30,.14);padding:22px;display:flex;flex-direction:column;gap:14px;touch-action:none;user-select:none;cursor:grab;will-change:transform;overflow:hidden}
+.sw-card.dragging{cursor:grabbing;transition:none}
+.sw-card.snap{transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.sw-card.fly{transition:transform .35s ease-in,opacity .35s}
+.sw-card.behind{pointer-events:none;box-shadow:0 8px 20px rgba(20,20,30,.08)}
+.sw-card.b0{transform:translateY(14px) scale(.95);opacity:.75} .sw-card.b1{transform:translateY(28px) scale(.9);opacity:.45}
+.sw-band{margin:-22px -22px 0;padding:18px 22px;background:linear-gradient(135deg,var(--brand-a),var(--brand-b));color:#FFFFFF;display:flex;gap:12px;align-items:center}
+.sw-band .vt{width:48px;height:48px;border-radius:15px;font-weight:800;border:2px solid rgba(255,255,255,.6)}
+.sw-band b{font-size:17px;display:block} .sw-band span{font-size:12.5px;opacity:.9}
+.sw-amt{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sw-why{background:var(--rev-soft);border-radius:16px;padding:12px 14px;font-size:13.5px}
+.sw-why b{display:block;margin-bottom:2px}
+.sw-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.sw-facts div{background:var(--sunk);border-radius:14px;padding:8px 10px;min-width:0} .sw-facts span{display:block;font-size:11px;color:var(--muted)} .sw-facts b{font-size:13px;overflow-wrap:anywhere}
+.stamp{position:absolute;top:84px;padding:6px 14px;border:4px solid;border-radius:12px;font-weight:900;font-size:24px;letter-spacing:.06em;opacity:0;pointer-events:none;background:var(--surface)}
+.stamp.yes{left:22px;color:#1A9A5C;transform:rotate(-14deg)} .stamp.no{right:22px;color:#E23F1C;transform:rotate(14deg)} .stamp.up{left:50%;top:auto;bottom:90px;transform:translateX(-50%);color:#3559C7}
+.sw-actions{display:flex;gap:16px;align-items:center}
+.sw-btn{width:62px;height:62px;border-radius:50%;border:0;background:var(--surface);box-shadow:0 8px 22px rgba(20,20,30,.14);display:grid;place-items:center;font-size:26px;font-weight:800;cursor:pointer;transition:transform .15s}
+.sw-btn:hover{transform:scale(1.1)} .sw-btn.sm{width:48px;height:48px;font-size:18px}
+.sw-btn.no{color:#E23F1C} .sw-btn.yes{color:#1A9A5C} .sw-btn.up{color:#3559C7} .sw-btn.esc{color:#A86A00}
+.sw-hint{font-size:12.5px;color:var(--muted);text-align:center}
+.sw-done{text-align:center;padding:50px 20px} .sw-done .big{font-size:54px}
+.qreasons{display:flex;flex-wrap:wrap;gap:6px}
+.qreasons button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font:600 12.5px var(--sans);color:var(--ink);cursor:pointer}
+.qreasons button:hover,.qreasons button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* netflix-style rows */
+.nrow-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px}
+.nrow-h h2{font-size:18px}
+.nrow-wrap{position:relative}
+.nrow{display:grid;grid-auto-flow:column;grid-auto-columns:168px;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:none}
+.nrow::-webkit-scrollbar{display:none}
+.narrow{position:absolute;top:40%;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);box-shadow:var(--shadow);font-size:20px;cursor:pointer;color:var(--ink);opacity:0;transition:opacity .2s}
+.nrow-wrap:hover .narrow{opacity:1} .narrow.l{left:-10px} .narrow.r{right:-10px}
+.poster{scroll-snap-align:start;position:relative;height:228px;border-radius:18px;overflow:hidden;color:#FFFFFF;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;gap:4px;transition:transform .2s,box-shadow .2s}
+.poster:hover{transform:scale(1.04);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.poster.approved{background:linear-gradient(160deg,#2BB673,#0E5C38)} .poster.review{background:linear-gradient(160deg,#F2B33D,#8A5A00)} .poster.hold{background:linear-gradient(160deg,#FF8A3D,#9A3412)} .poster.rejected{background:linear-gradient(160deg,#F2584A,#7A1D14)}
+.poster .pi{position:absolute;top:16px;left:14px;font-size:44px;font-weight:900;letter-spacing:-.04em;opacity:.28;line-height:1}
+.poster .ptag{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.28);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700}
+.poster b{font-size:15px;line-height:1.2} .poster .pa{font-size:20px;font-weight:800} .poster span{font-size:12px;opacity:.9}
+.rank{scroll-snap-align:start;position:relative;display:flex;align-items:flex-end;height:180px;cursor:pointer;background:none;border:0;padding:0;font-family:inherit;color:inherit;text-align:left}
+.nrow.ranks{grid-auto-columns:230px}
+.rank .num{font-size:150px;font-weight:900;line-height:.8;letter-spacing:-.08em;color:var(--bg);-webkit-text-stroke:3px var(--faint);margin-right:-26px;z-index:0}
+.rank .rc{position:relative;z-index:1;width:150px;height:170px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:6px;transition:transform .2s}
+.rank:hover .rc{transform:translateY(-4px)}
+.rank .rc .vt{width:44px;height:44px;border-radius:14px;font-weight:800}
+.rank .rc b{font-size:13.5px;line-height:1.25} .rank .rc .ra{font-weight:800;font-size:17px;margin-top:auto} .rank .rc span{font-size:11.5px;color:var(--muted)}
+/* amazon-style tracking */
+.tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.track{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:box-shadow .2s}
+.track:hover{box-shadow:var(--shadow)}
+.track .tt{display:flex;gap:12px;align-items:center} .track .tt .vt{width:40px;height:40px;border-radius:12px;font-weight:800}
+.track .eta{font-weight:800;font-size:15px} .track .eta.ok{color:var(--ok)}
+.tsteps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:4px}
+.tsteps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:7px;height:4px;border-radius:2px;background:var(--sunk)}
+.tsteps .tfill{position:absolute;left:12.5%;top:7px;height:4px;border-radius:2px;background:var(--ok)}
+.tsteps span{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--faint);font-weight:600}
+.tsteps span::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--surface);border:3px solid var(--line);box-sizing:border-box}
+.tsteps span.on{color:var(--ink)} .tsteps span.on::before{background:var(--ok);border-color:var(--ok)}
+/* ixigo / mmt style fare calendar */
+.fare{padding:16px}
+.fare-days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(86px,1fr);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px}
+.fday{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-family:inherit;color:var(--ink)}
+.fday:hover{border-color:var(--accent)}
+.fday .wd{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase}
+.fday .dd{font-size:18px;font-weight:800}
+.fday .sv{font-size:12px;font-weight:800;color:var(--ok)} .fday .sv.none{color:var(--faint);font-weight:600}
+.fday .du{font-size:10.5px;color:var(--muted)}
+.fday.best{border-color:var(--ok);background:var(--ok-soft)}
+.fday.best::after{content:"BEST";position:absolute;top:-8px;background:var(--ok);color:#FFFFFF;font-size:9.5px;font-weight:800;padding:1px 7px;border-radius:999px;letter-spacing:.05em}
+.fday[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--hl)}
+.fday.wkend{opacity:.55}
+@media (max-width: 900px){
+  .deck{height:min(400px,calc(100vh - 330px));min-height:330px}
+  .swipe{gap:12px}
+  .sw-card{padding:18px;gap:10px} .sw-band{margin:-18px -18px 0}
+  .sw-btn{width:54px;height:54px} .sw-btn.sm{width:44px;height:44px}
+  .sw-amt{font-size:30px}
+  .nrow{grid-auto-columns:140px} .poster{height:196px}
+  .nrow.ranks{grid-auto-columns:196px} .rank .num{font-size:120px} .rank .rc{width:132px;height:156px}
+  .narrow{display:none}
+}
+
 /* ---- dark theme: explicit choice, or the device setting when "System" ---- */
 :root[data-theme="dark"]{ --bg:#0F1115; --surface:#181B22; --sunk:#20242D; --raise:#1C2028; --ink:#E5EAF2; --muted:#9BA7B9; --faint:#6F7C90; --line:#2A2F3A; --accent:#FF7A52; --accent-ink:#1A0E0A; --accent-soft:#3A1E16; --brand-a:#E8492A; --brand-b:#FF8A3D; --ok:#4FC48C; --ok-soft:#12301F; --rev:#E3B341; --rev-soft:#322710; --hold:#F28B4F; --hold-soft:#3A2214; --bad:#F2746B; --bad-soft:#3B1816; --hl:rgba(255,122,82,.25); --hl-edge:#FF7A52; --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.35); --side:#14171D; --side-ink:#A7B1C2; --side-faint:#647085; --tint-blue-bg:#1C2A47; --tint-blue:#9DB8FF; --tint-green-bg:#12301F; --tint-green:#5CD39A; --tint-amber-bg:#322710; --tint-amber:#E8B84A; --tint-red-bg:#3B1816; --tint-red:#F48A82; --chart:#FF7A52; --topbar:rgba(21,29,42,.92); --av1:#1C2A47; --av1i:#9DB8FF; --av2:#3A2418; --av2i:#F0A27A; --av3:#12301F; --av3i:#6FD3A0; --av4:#2E2140; --av4i:#C7A3F0; --av5:#33290F; --av5i:#E8C35A; --av6:#13303A; --av6i:#7FD0E0; color-scheme:dark; }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#0F1115; --surface:#181B22; --sunk:#20242D; --raise:#1C2028; --ink:#E5EAF2; --muted:#9BA7B9; --faint:#6F7C90; --line:#2A2F3A; --accent:#FF7A52; --accent-ink:#1A0E0A; --accent-soft:#3A1E16; --brand-a:#E8492A; --brand-b:#FF8A3D; --ok:#4FC48C; --ok-soft:#12301F; --rev:#E3B341; --rev-soft:#322710; --hold:#F28B4F; --hold-soft:#3A2214; --bad:#F2746B; --bad-soft:#3B1816; --hl:rgba(255,122,82,.25); --hl-edge:#FF7A52; --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.35); --side:#14171D; --side-ink:#A7B1C2; --side-faint:#647085; --tint-blue-bg:#1C2A47; --tint-blue:#9DB8FF; --tint-green-bg:#12301F; --tint-green:#5CD39A; --tint-amber-bg:#322710; --tint-amber:#E8B84A; --tint-red-bg:#3B1816; --tint-red:#F48A82; --chart:#FF7A52; --topbar:rgba(21,29,42,.92); --av1:#1C2A47; --av1i:#9DB8FF; --av2:#3A2418; --av2i:#F0A27A; --av3:#12301F; --av3i:#6FD3A0; --av4:#2E2140; --av4i:#C7A3F0; --av5:#33290F; --av5i:#E8C35A; --av6:#13303A; --av6i:#7FD0E0; color-scheme:dark; } }
@@ -1921,6 +2006,135 @@ function dealsStrip(){
       return h("a", { class:"deal", href:"#payments" }, h("span", { class:"off" }, h("span", null, d.pct + "%", h("small", null, "OFF"))),
         h("div", { style:"min-width:0" }, h("b", null, p.r.vendorName), h("span", null, "Save ", h("span", { class:"save" }, usd(d.amount)), " on " + usd(p.r.total)), h("br"), h("span", null, left <= 0 ? "Last day today" : left === 1 ? "Ends tomorrow" : "Ends in " + left + " days"))); })));
 }
+/* ---- swipe review (card stack) ---- */
+const SWIPE_ACT = { approve:["Approve & post", "APPROVE", "yes"], reject:["Reject", "REJECT", "no"], waiting:["Ask the vendor", "ASK VENDOR", "up"], escalated:["Escalate to Controller", "ESCALATE", "up"] };
+const QUICK_REASONS = {
+  approve:["Matches the PO and receipt", "Buyer confirmed the price", "Vendor confirmed by phone", "Difference is within tolerance"],
+  reject:["Duplicate of a paid invoice", "We didn't order this", "Price was never agreed", "Vendor isn't onboarded"],
+  escalated:["Over my approval limit", "Bank details changed", "Needs a budget owner's call"],
+  waiting:["Need a corrected invoice", "Missing PO number", "Asked for proof of delivery"],
+};
+function quickReasons(M){
+  const k = M.kind === "swipe" ? M.action : M.kind === "choose" || M.kind === "decide" ? null : M.kind;
+  const list = k ? QUICK_REASONS[k] || [] : [...QUICK_REASONS.approve.slice(0, 2), ...QUICK_REASONS.reject.slice(0, 2)];
+  if (!list.length) return null;
+  return h("div", { class:"qreasons", role:"group", "aria-label":"Quick reasons" }, list.map(t => h("button", { type:"button", class: M.note === t ? "on" : null, onclick: () => { M.note = t; render(); } }, t)));
+}
+function swipeBlock(r, a){
+  if (a !== "approve") return null;
+  if ((r.total || 0) > policy.clerkApprovalLimit && !can("approveHigh")) return "Over your " + usd0(policy.clerkApprovalLimit) + " limit. Swipe left to reject or tap ⇧ to escalate.";
+  if (r.decision.reasons.some(x => x.rule === "bank-mismatch" || x.rule === "bank-change") && !can("verifyBank")) return "Bank-detail changes need a Controller. Tap ⇧ to escalate.";
+  return null;
+}
+function swipeDecide(r, a, card){
+  const block = swipeBlock(r, a);
+  if (block){ toast(block); if (card){ card.classList.add("snap"); card.style.transform = ""; card.querySelectorAll(".stamp").forEach(x => x.style.opacity = 0); } return; }
+  const go = () => { state.modal = { id:r.id, kind:"swipe", action:a, note:"" }; render(); };
+  if (card && !reduceMotion()){ card.classList.add("fly"); card.style.transform = a === "approve" ? "translate(140%, 30px) rotate(24deg)" : a === "reject" ? "translate(-140%, 30px) rotate(-24deg)" : "translateY(-130%)"; card.style.opacity = "0"; setTimeout(go, 260); }
+  else go();
+}
+function swipeCard(r){
+  const facts = [["PO", r.poNumber || "None"], ["Invoice date", r.invoiceDate || "—"], ["Due", dueOf(r) || "—"]];
+  const stamps = ["approve", "reject", "waiting"].map(a => h("span", { class:"stamp " + SWIPE_ACT[a][2], "data-a":a }, SWIPE_ACT[a][1]));
+  const card = h("article", { class:"sw-card", tabindex:"0", "aria-label":(r.vendorName || "Unknown vendor") + ", " + usd(r.total) + ". Use the buttons below or the arrow keys." },
+    h("div", { class:"sw-band" }, vendorTile(r.vendorName), h("div", { style:"min-width:0" }, h("b", null, r.vendorName || "Unknown vendor"), h("span", { class:"mono" }, r.invoiceNumber || r.fileName))),
+    h("div", { class:"row", style:"justify-content:space-between" }, h("span", { class:"sw-amt" }, usd(r.total)), h("span", { class:"row" }, statusChip(r), dueBadge(r))),
+    h("div", { class:"sw-why" }, h("b", null, topReason(r) || "Needs a look"), (r.decision.headline || "").slice(0, 160)),
+    h("div", { class:"sw-facts" }, facts.map(([k, v]) => h("div", null, h("span", null, k), h("b", { class:"num" }, v)))),
+    ...stamps);
+  let sx = 0, sy = 0, dx = 0, dy = 0, down = false;
+  card.addEventListener("pointerdown", e => { if (e.button) return; down = true; sx = e.clientX; sy = e.clientY; dx = dy = 0; card.classList.remove("snap"); card.classList.add("dragging"); card.setPointerCapture(e.pointerId); });
+  card.addEventListener("pointermove", e => {
+    if (!down) return; dx = e.clientX - sx; dy = e.clientY - sy;
+    card.style.transform = "translate(" + dx + "px," + dy + "px) rotate(" + (dx / 18) + "deg)";
+    const st = a => card.querySelector('.stamp[data-a="' + a + '"]');
+    st("approve").style.opacity = Math.max(0, Math.min(1, dx / 110)); st("reject").style.opacity = Math.max(0, Math.min(1, -dx / 110)); st("waiting").style.opacity = Math.abs(dx) < 60 ? Math.max(0, Math.min(1, -dy / 110)) : 0;
+  });
+  const end = () => {
+    if (!down) return; down = false; card.classList.remove("dragging");
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6){ card.style.transform = ""; location.hash = "#review-" + r.id; state.rqView = "list"; lsSet("invoice-desk-rqview", "list"); return; }
+    const a = dx > 110 ? "approve" : dx < -110 ? "reject" : dy < -110 && Math.abs(dx) < 60 ? "waiting" : null;
+    if (a) swipeDecide(r, a, card); else { card.classList.add("snap"); card.style.transform = ""; card.querySelectorAll(".stamp").forEach(x => x.style.opacity = 0); }
+  };
+  card.addEventListener("pointerup", end); card.addEventListener("pointercancel", end);
+  return card;
+}
+function swipeDeck(){
+  const list = reviewLists().open;
+  if (!list.length) return h("section", { class:"panel sw-done" }, h("div", { class:"big", "aria-hidden":"true" }, "🎉"), h("h2", null, "All caught up"), h("p", { class:"muted" }, "Nothing is waiting on you. New exceptions land here as invoices are processed."));
+  const top = list[0], card = () => document.querySelector(".sw-card:not(.behind)");
+  return h("div", { class:"swipe" },
+    h("div", { class:"deck" },
+      list.slice(1, 3).reverse().map((r, i, arr) => h("div", { class:"sw-card behind b" + (arr.length - 1 - i), "aria-hidden":"true" }, h("div", { class:"sw-band" }, vendorTile(r.vendorName), h("div", null, h("b", null, r.vendorName || "Unknown vendor"))))),
+      swipeCard(top)),
+    h("div", { class:"sw-actions" },
+      h("button", { class:"sw-btn no", "aria-label":"Reject", title:"Reject (←)", onclick: () => swipeDecide(top, "reject", card()) }, "✕"),
+      h("button", { class:"sw-btn sm up", "aria-label":"Ask the vendor", title:"Ask the vendor (↑)", onclick: () => swipeDecide(top, "waiting", card()) }, "?"),
+      !can("approveHigh") ? h("button", { class:"sw-btn sm esc", "aria-label":"Escalate to Controller", title:"Escalate", onclick: () => { state.modal = { id:top.id, kind:"swipe", action:"escalated", note:"" }; render(); } }, "⇧") : null,
+      h("button", { class:"sw-btn yes", "aria-label":"Approve", title:"Approve (→)", onclick: () => swipeDecide(top, "approve", card()) }, "✓")),
+    h("p", { class:"sw-hint" }, "Swipe right to approve, left to reject, up to ask the vendor. Arrow keys work too. Tap the card for the full evidence. " + list.length + " left."));
+}
+
+/* ---- netflix-style rows ---- */
+function rowShell(title, link, cls, kids){
+  const row = h("div", { class:"nrow" + (cls ? " " + cls : "") }, kids);
+  const by = d => () => row.scrollBy({ left: d * row.clientWidth * 0.8, behavior: reduceMotion() ? "auto" : "smooth" });
+  return h("section", null, h("div", { class:"nrow-h" }, h("h2", null, title), link),
+    h("div", { class:"nrow-wrap" }, h("button", { class:"narrow l", "aria-label":"Scroll left", onclick: by(-1) }, "‹"), row, h("button", { class:"narrow r", "aria-label":"Scroll right", onclick: by(1) }, "›")));
+}
+function posterRow(){
+  const runs = state.runs.filter(r => r.status === "done" && r.decision).slice(0, 12);
+  if (runs.length < 2) return null;
+  return rowShell("Recently processed", h("a", { href:"#dashboard", class:"small" }, "See all →"), null, runs.map(r => { const o = outcomeOf(r);
+    return h("a", { class:"poster " + o, href:"#run-" + r.id, title:(r.vendorName || "") + " · " + usd(r.total) },
+      h("span", { class:"pi", "aria-hidden":"true" }, initials(r.vendorName || "?")), h("span", { class:"ptag" }, OUTCOME[o].short),
+      h("b", null, r.vendorName || "Unknown vendor"), h("span", { class:"pa" }, usd0(r.total || 0)), h("span", null, (r.invoiceNumber || r.fileName) + " · " + ago(r.finishedAt))); }));
+}
+function topVendorsRow(){
+  const m = {}; for (const r of state.runs) if (r.status === "done" && r.vendorName){ const x = m[r.vendorName] || (m[r.vendorName] = { v:0, n:0 }); x.v += r.total || 0; x.n++; }
+  const top = Object.entries(m).sort((a, b) => b[1].v - a[1].v).slice(0, 5);
+  if (top.length < 2) return null;
+  return rowShell("Top vendors by spend", null, "ranks", top.map(([name, x], i) => h("button", { class:"rank", onclick: () => openVendor(name), "aria-label":"Number " + (i + 1) + ": " + name + ", " + usd0(x.v) },
+    h("span", { class:"num", "aria-hidden":"true" }, String(i + 1)),
+    h("span", { class:"rc" }, vendorTile(name), h("b", null, name), h("span", null, x.n + " invoice" + (x.n === 1 ? "" : "s")), h("span", { class:"ra" }, usd0(x.v))))));
+}
+
+/* ---- amazon-style payment tracking ---- */
+function trackStrip(){
+  if (!allowedView("payments")) return null;
+  const list = state.runs.filter(isPosted).slice(0, 6);
+  if (!list.length) return null;
+  return h("section", null, h("div", { class:"nrow-h" }, h("h2", null, "Track your payments"), h("a", { href:"#payments", class:"small" }, "All payments →")),
+    h("div", { class:"tracks" }, list.map(r => {
+      const p = r.payment, b = p && p.batchId && state.batches.find(z => z.id === p.batchId), step = p && p.status === "paid" ? 4 : p ? 3 : 2;
+      const eta = step === 4 ? "Paid" + (p.paidAt ? " " + fmtTime(p.paidAt) : "") : step === 3 ? "Pays " + (b && b.payDate ? new Date(b.payDate + "T12:00:00").toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric" }) : "soon") : dueOf(r) ? "Due " + new Date(dueOf(r) + "T12:00:00").toLocaleDateString("en-US", { month:"short", day:"numeric" }) + " · waiting for a batch" : "Waiting for a batch";
+      return h("a", { class:"track", href:"#run-" + r.id },
+        h("div", { class:"tt" }, vendorTile(r.vendorName), h("div", { style:"min-width:0;flex:1" }, h("b", null, r.vendorName), h("div", { class:"muted small mono" }, r.invoiceNumber)), h("b", { class:"num" }, usd(r.total))),
+        h("div", { class:"eta" + (step === 4 ? " ok" : "") }, eta),
+        h("div", { class:"tsteps" }, h("i", { class:"tfill", style:"width:" + ((step - 1) / 3 * 75) + "%" }), ["Received", "Approved", "Scheduled", "Paid"].map((l, i) => h("span", { class: i < step ? "on" : null }, l)))); })));
+}
+
+/* ---- ixigo / mmt style fare calendar for the pay date ---- */
+function fareCalendar(ready){
+  if (!ready.length) return null;
+  const today = todayISO(), days = Array.from({ length:14 }, (_, i) => addDays(today, i));
+  const k = v => v >= 1000 ? "$" + (v / 1000).toFixed(v >= 10000 ? 0 : 1) + "k" : "$" + Math.round(v);
+  const cells = days.map(d => {
+    const save = r2(ready.reduce((s, p) => { const x = discountOf(p.r, d); return s + (x && !x.missed ? x.amount : 0); }, 0));
+    const due = ready.filter(p => p.due === d).reduce((s, p) => s + (p.r.total || 0), 0);
+    const wd = new Date(d + "T12:00:00").getDay();
+    return { d, save, due, wkend: wd === 0 || wd === 6 };
+  });
+  const best = Math.max(...cells.filter(c => !c.wkend).map(c => c.save));
+  const sel = state.payDate || defaultPayDate();
+  return h("section", { class:"panel fare" },
+    h("div", { class:"nrow-h" }, h("div", null, h("h2", null, "Pick a pay date"), h("div", { class:"muted small" }, "What paying on each day saves in early-payment discounts, and what falls due. Weekends are greyed out.")), h("span", { class:"chip plain" }, "Pay date: " + sel)),
+    h("div", { class:"fare-days", role:"group", "aria-label":"Pay date" }, cells.map(c => { const dt = new Date(c.d + "T12:00:00");
+      return h("button", { class:"fday" + (c.wkend ? " wkend" : "") + (best > 0 && c.save === best && !c.wkend ? " best" : ""), "aria-pressed": String(sel === c.d), disabled: c.wkend || null, onclick: () => { state.payDate = c.d; render(); } },
+        h("span", { class:"wd" }, c.d === today ? "Today" : dt.toLocaleDateString("en-US", { weekday:"short" })), h("span", { class:"dd" }, dt.getDate()),
+        h("span", { class:"sv" + (c.save ? "" : " none") }, c.save ? "Save " + k(c.save) : "No saving"), h("span", { class:"du" }, c.due ? k(c.due) + " due" : " ")); })));
+}
+
 function tabBar(open){
   const cur = currentNav();
   const item = (k, l, i, n) => allowedView(k) ? h("a", { href:"#" + k, "aria-current": cur === k ? "page" : null }, svgIcon(IC[i]), l, n ? h("span", { class:"tb-n" }, String(n)) : null) : h("span");
@@ -1951,6 +2165,9 @@ function viewOverview(){
       heroArt()),
     quickActions(),
     dealsStrip(),
+    posterRow(),
+    topVendorsRow(),
+    trackStrip(),
     briefing(),
     gettingStarted(),
     h("div", { class:"kpis" },
@@ -2337,8 +2554,8 @@ function viewReview(id){
   const L = reviewLists(), list = L[state.rqTab] || L.open;
   const sel = id ? getRun(id) : list[0];
   return h("div", { class:"page" },
-    h("div", { class:"pagehead" }, h("div", null, h("h1", null, "Review queue"), h("p", null, "Every invoice that needs a person: what's wrong, the evidence, and a drafted reply. Approve, reject or chase the vendor, with a reason on record.")), h("div", { class:"seg", role:"group", "aria-label":"View" }, [["list","List"],["board","Board"]].map(([k, l]) => h("button", { "aria-pressed": String((state.rqView || "list") === k), onclick: () => { state.rqView = k; lsSet("invoice-desk-rqview", k); render(); } }, l)))),
-    state.rqView === "board" ? reviewBoard() : h("div", { class:"rq" },
+    h("div", { class:"pagehead" }, h("div", null, h("h1", null, "Review queue"), h("p", null, "Every invoice that needs a person: what's wrong, the evidence, and a drafted reply. Approve, reject or chase the vendor, with a reason on record.")), h("div", { class:"seg", role:"group", "aria-label":"View" }, [["list","List"],["board","Board"],["swipe","Swipe"]].map(([k, l]) => h("button", { "aria-pressed": String((state.rqView || "list") === k), onclick: () => { state.rqView = k; lsSet("invoice-desk-rqview", k); render(); } }, l)))),
+    state.rqView === "swipe" ? swipeDeck() : state.rqView === "board" ? reviewBoard() : h("div", { class:"rq" },
       h("section", { class:"panel rq-list" },
         h("div", { class:"tabs", role:"group", "aria-label":"Queue filter" }, [["open","Open",L.open.length],["waiting","Waiting",L.waiting.length],["resolved","Closed",L.resolved.length]].map(([k,l,n]) => h("button", { "aria-pressed": String(state.rqTab === k), onclick: () => { state.rqTab = k; if (location.hash !== "#review") location.hash = "#review"; else render(); } }, `${l} · ${n}`))),
         state.rqTab !== "resolved" ? h("div", { class:"row small", style:"padding:0 12px 10px;gap:6px" }, h("span", { class:"muted" }, "Sort"), [["due","Due date"],["amount","Amount"],["age","Oldest"]].map(([k,l]) => h("button", { class:"fbtn", "aria-pressed": String(state.rqSort === k), onclick: () => { state.rqSort = k; render(); } }, l))) : null,
@@ -2564,6 +2781,7 @@ function viewPayments(){
   return h("div", { class:"page" },
     h("div", { class:"pagehead" }, h("div", null, h("h1", null, "Payments"), h("p", null, "Approved invoices waiting to be paid. Batch them, capture early-payment discounts, and release with a second approver. Payments here are simulated: no money moves.")),
       h("span", { class:"chip plain" }, `Acting as ${me().name} · ${me().title}`)),
+    fareCalendar(ready),
     h("div", { class:"kpis" },
       kpi("Ready to pay", usd0(ready.reduce((s,p) => s + (p.r.total||0), 0)), `${ready.length} approved invoice${ready.length===1?"":"s"} not yet in a batch`),
       kpi("Due in 7 days", usd0(due7.reduce((s,p) => s + (p.r.total||0), 0)), `${due7.length} invoice${due7.length===1?"":"s"}`),
@@ -2793,6 +3011,7 @@ document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); if (state.cmd.open){ state.cmd.open = false; render(); } else openCmd(); return; }
   if (e.key === "?" && !typing){ e.preventDefault(); state.help = !state.help; render(); return; }
   if (e.key === "/" && !typing && !state.cmd.open){ e.preventDefault(); openCmd(); return; }
+  if (state.view === "review" && state.rqView === "swipe" && !state.modal && !state.cmd.open && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "") && ({ ArrowLeft:1, ArrowRight:1, ArrowUp:1 })[e.key]){ e.preventDefault(); const r = reviewLists().open[0]; if (r) swipeDecide(r, e.key === "ArrowRight" ? "approve" : e.key === "ArrowLeft" ? "reject" : "waiting"); return; }
   if (e.key === "Escape" && (state.modal || state.vendorOpen || state.navOpen)){ state.modal = null; state.vendorOpen = null; state.navOpen = false; render(); return; }
   if (e.key === "Escape" && state.help){ state.help = false; render(); return; }
   if (e.key === "Escape" && state.aiPop){ state.aiPop = false; render(); return; }
@@ -3136,13 +3355,14 @@ function decideModal(){
   const overLimit = (r.total || 0) > policy.clerkApprovalLimit && !can("approveHigh");
   const bank = r.decision.reasons.some(x => x.rule === "bank-mismatch" || x.rule === "bank-change") && !can("verifyBank");
   const fin = finalRes(r), res = r.resolution && r.resolution.action, acts = [];
-  if (fin) acts.push(["undo", "Reopen it", "btn primary"]);
+  if (M.kind === "swipe") acts.push([M.action, SWIPE_ACT[M.action][0], M.action === "reject" ? "btn danger" : "btn primary"]);
+  else if (fin) acts.push(["undo", "Reopen it", "btn primary"]);
   else {
     if (M.kind === "decide" || M.kind === "choose"){ if (!overLimit && !bank) acts.push(["approve", "Approve & post", "btn primary"]); acts.push(["reject", "Reject", "btn danger"]); }
     if ((M.kind === "escalated" || M.kind === "choose") && !can("approveHigh") && res !== "escalated") acts.push(["escalated", "Escalate to Controller", "btn primary"]);
     if ((M.kind === "waiting" || M.kind === "choose") && res !== "waiting") acts.push(["waiting", "Request info from vendor", "btn"]);
   }
-  const hint = fin ? null : (overLimit || bank) && M.kind !== "waiting" ? (overLimit ? "This is over your " + usd0(policy.clerkApprovalLimit) + " approval limit, so you can reject or escalate it." : "Bank-detail changes need a Controller, so you can reject or escalate it.") : M.kind === "escalated" && can("approveHigh") ? "You can approve this yourself, no need to escalate." : null;
+  const hint = M.kind === "swipe" ? null : fin ? null : (overLimit || bank) && M.kind !== "waiting" ? (overLimit ? "This is over your " + usd0(policy.clerkApprovalLimit) + " approval limit, so you can reject or escalate it." : "Bank-detail changes need a Controller, so you can reject or escalate it.") : M.kind === "escalated" && can("approveHigh") ? "You can approve this yourself, no need to escalate." : null;
   const close = () => { state.modal = null; render(); };
   return [h("div", { class:"backdrop", onclick: close }), h("div", { class:"modal", role:"dialog", "aria-modal":"true", "aria-labelledby":"modal-t" },
     h("div", { class:"sec-h" }, h("div", { style:"min-width:0" }, h("h2", { id:"modal-t" }, (r.invoiceNumber || r.fileName) + " · " + (r.vendorName || "Unknown vendor")), h("div", { class:"muted small" }, usd(r.total) + (topReason(r) ? " · " + topReason(r) : ""))), h("button", { class:"btn ghost sm", "aria-label":"Close", onclick: close }, "✕")),
@@ -3150,6 +3370,7 @@ function decideModal(){
       hint ? h("div", { class:"banner info small" }, hint) : null,
       fin ? h("p", { class:"muted" }, "Already " + (fin.action === "approve" ? "approved" : "rejected") + " by " + (fin.by || "a reviewer") + ". Reopen it to decide again.")
         : h("textarea", { class:"note", id:"modal-note", "aria-label":"Reason", placeholder:"Reason (required to approve, reject or escalate)", oninput: e => { M.note = e.target.value; } }, M.note || ""),
+      fin && M.kind !== "swipe" ? null : quickReasons(M),
       h("div", { class:"row", style:"justify-content:flex-end" }, h("button", { class:"btn ghost", onclick: close }, "Cancel"), acts.length ? acts.map(([a, l, c]) => h("button", { class:c, onclick: () => runModalAction(r, a) }, l)) : h("span", { class:"muted small" }, "Nothing to do from here.")))) ];
 }
 async function runModalAction(r, a){
