@@ -578,6 +578,129 @@ th{text-transform:uppercase;letter-spacing:.04em;font-size:11px;font-weight:600;
 .signin > .signin-card{align-self:center;justify-self:center;margin:32px 20px;box-shadow:none;border:0;background:transparent}
 .panel > .empty::before, section.empty::before, .panel > div > .empty::before{content:"";display:block;width:120px;height:84px;margin:0 auto 12px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'><rect x='28' y='12' width='50' height='64' rx='6' fill='%23E6EBF3'/><rect x='40' y='4' width='50' height='64' rx='6' fill='%23FFFFFF' stroke='%23D3DAE6' stroke-width='1.5'/><rect x='48' y='15' width='24' height='4' rx='2' fill='%23C3CCDC'/><rect x='48' y='25' width='34' height='3' rx='1.5' fill='%23E1E6EF'/><rect x='48' y='32' width='30' height='3' rx='1.5' fill='%23E1E6EF'/><rect x='48' y='39' width='32' height='3' rx='1.5' fill='%23E1E6EF'/><rect x='48' y='46' width='22' height='3' rx='1.5' fill='%23E1E6EF'/><circle cx='88' cy='60' r='13' fill='%231F3F77'/><path d='M82 60l4 4 8-8' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat}
 @media (max-width: 900px){ .topwrap{position:static;margin-bottom:16px} .side .side-foot{display:none} .signin{grid-template-columns:minmax(0,1fr)} .signin-brand{padding:28px 20px;gap:14px} .sb-points,.sb-stat{display:none} }
+
+/* ---- theme tokens used by components (light) ---- */
+:root{ --tint-blue-bg:#E8EEFB; --tint-blue:#2A55B8; --tint-green-bg:#E3F4EA; --tint-green:#17784A; --tint-amber-bg:#FBF0DA; --tint-amber:#9A5B00; --tint-red-bg:#FCE8E6; --tint-red:#B42318; --chart:#2A55B8; --topbar:rgba(255,255,255,.94); }
+.t-blue{background:var(--tint-blue-bg);color:var(--tint-blue)} .t-green{background:var(--tint-green-bg);color:var(--tint-green)} .t-amber{background:var(--tint-amber-bg);color:var(--tint-amber)} .t-red{background:var(--tint-red-bg);color:var(--tint-red)}
+.topwrap{background:var(--topbar)}
+.bdot{border-color:var(--surface)}
+.av.sys{color:var(--bg)}
+.org .logo{color:var(--accent-ink)}
+.toast{background:#1A2233;color:#F1F4F9} .toast-act{color:#9DB8FF}
+.batchbar{background:#1A2233;color:#F1F4F9}
+
+/* ---- pipeline tracker ---- */
+.pipe-wrap{padding:14px 10px 10px}
+.pipe{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.pipe-line{position:absolute;left:calc(100% / 14);right:calc(100% / 14);top:16px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.pipe-line span{display:block;height:100%;background:var(--ok);transition:width .45s ease}
+.pipe-node{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;cursor:pointer;padding:0 2px;color:inherit;font:inherit;min-width:0}
+.pn-dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--line);font-size:13px;font-weight:700;color:var(--faint);transition:transform .15s,background .2s,border-color .2s}
+.pipe-node:hover .pn-dot{transform:scale(1.08)}
+.pipe-node.pass .pn-dot{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.pipe-node.warn .pn-dot{background:var(--rev);border-color:var(--rev);color:var(--surface)}
+.pipe-node.fail .pn-dot{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.pipe-node.skipped .pn-dot{border-style:dashed}
+.pipe-node.running .pn-dot{border-color:var(--accent);color:var(--accent);animation:pring 1.2s ease-out infinite}
+@keyframes pring{0%{box-shadow:0 0 0 0 var(--hl)}100%{box-shadow:0 0 0 12px transparent}}
+.pn-lbl{font-size:12px;font-weight:600;text-align:center;line-height:1.2}
+.pn-ms{font-size:11px;color:var(--faint);min-height:14px}
+
+/* ---- review board ---- */
+.seg{display:inline-flex;background:var(--sunk);padding:3px;border-radius:9px;gap:2px}
+.seg button{border:0;background:none;padding:5px 12px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.seg-full{display:flex;margin:2px 8px 6px} .seg-full button{flex:1}
+.board{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.bcol{background:var(--raise);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:320px;scroll-snap-align:start;transition:border-color .15s,background .15s}
+.bcol.over{border-color:var(--accent);background:var(--accent-soft)}
+.bcol-h{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;font-size:13.5px}
+.bcount{margin-left:auto;font-size:12px;font-weight:600;background:var(--sunk);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.bdotc{width:8px;height:8px;border-radius:50%}
+.b-review{background:var(--rev)} .b-hold{background:var(--hold)} .b-escalated{background:var(--accent)} .b-waiting{background:var(--faint)} .b-done{background:var(--ok)}
+.bcards{display:flex;flex-direction:column;gap:8px;padding:0 10px 12px}
+.bcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;cursor:grab;transition:transform .12s,box-shadow .12s}
+.bcard:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.bcard.dragging{opacity:.45}
+.bc-top{display:flex;justify-content:space-between;gap:6px;align-items:start} .bc-top b{font-size:13px;min-width:0}
+.bc-more{padding:0 7px;line-height:1.4}
+.bc-amt{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+.bc-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.bc-reason{font-size:12px;color:var(--muted)}
+.bc-foot{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.bempty{border:1.5px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--faint);font-size:12.5px}
+.modal{position:fixed;z-index:61;top:50%;left:50%;transform:translate(-50%,-50%);width:min(540px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* ---- interactive charts, vendor drawer ---- */
+.chart-wrap{position:relative;touch-action:pan-y}
+.ctip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:8px;font-size:12px;display:flex;flex-direction:column;white-space:nowrap;box-shadow:var(--shadow);z-index:2}
+.cline{position:absolute;top:10px;bottom:30px;width:1px;background:var(--faint);pointer-events:none;opacity:.7}
+.dlegend li.dl{cursor:pointer;border-radius:6px;padding:3px 6px;margin:0 -6px}
+.dlegend li.dl:hover,.dlegend li.on{background:var(--sunk)}
+.bars li.clickable{cursor:pointer;border-radius:6px}
+.bars li.clickable:hover .lbl > span:first-child{color:var(--accent);text-decoration:underline}
+.linkbtn{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.linkbtn:hover{color:var(--accent);text-decoration:underline}
+.vdrawer{width:min(500px,100vw);z-index:61}
+.vbody{padding:14px 18px 28px;overflow:auto;display:flex;flex-direction:column;gap:18px;flex:1}
+.vtile{width:42px;height:42px;border-radius:11px;background:var(--tint-blue-bg);color:var(--tint-blue);display:grid;place-items:center;font-weight:700;flex:none}
+.vstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vstats div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;min-width:0}
+.vstats span{font-size:12px;color:var(--muted)} .vstats b{font-size:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.vfacts{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0;font-size:13px}
+.vfacts dt{color:var(--muted)} .vfacts dd{margin:0;overflow-wrap:anywhere}
+.vpos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.page.enter{animation:pagein .28s ease-out}
+@keyframes pagein{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion: reduce){ .page.enter,.pipe-node.running .pn-dot{animation:none} .pipe-line span{transition:none} }
+
+/* ---- phone and tablet ---- */
+.navtoggle{display:none}
+.navscrim{position:fixed;inset:0;background:rgba(6,10,16,.5);z-index:58}
+@media (max-width: 900px){
+  .shell .side{position:fixed;top:0;left:0;bottom:0;height:auto;width:min(280px,84vw);flex-direction:column;align-items:stretch;gap:12px;padding:16px 12px calc(16px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));overflow-y:auto;overflow-x:hidden;border-bottom:0;z-index:60;transform:translateX(-105%);transition:transform .22s ease}
+  .shell .side.open{transform:none;box-shadow:12px 0 40px rgba(0,0,0,.35)}
+  .shell .side .nav,.shell .side .navgrp{flex-direction:column}
+  .shell .side .nav a{padding:10px;white-space:normal}
+  .shell .side .nav a .lbl{display:inline}
+  .shell .side .navgrp .gl,.shell .side .org span,.shell .side .org b{display:block}
+  .shell .side .side-foot{display:block;margin:auto 0 0}
+  .navtoggle{display:grid}
+  .topwrap{position:sticky;top:0;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 16px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+  .topbar{flex-wrap:nowrap;gap:8px}
+  .topbar > .row{flex-wrap:nowrap;gap:6px;margin-left:auto}
+  .cmdk-btn{flex:0 0 36px;width:36px;max-width:36px;height:36px;padding:0;justify-content:center;border-radius:8px}
+  .cmdk-btn span,.cmdk-btn kbd,.hide-sm{display:none}
+  .aistat{padding:0;width:36px;height:36px;justify-content:center;border-radius:8px}
+  .topbar .btn{padding:7px 9px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:12px 14px}
+  .kpi .v{font-size:20px}
+  .kpi .s{font-size:11.5px}
+  .kpi .spark{display:none}
+  .kpi .v{white-space:normal;overflow-wrap:anywhere}
+  .kpi-mid{min-width:0}
+  .sec-h{flex-wrap:wrap;row-gap:10px}
+  .seg button{white-space:nowrap}
+  .tbl{overflow-x:auto;max-width:100%}
+  .greet h1{font-size:23px}
+  .pagehead h1{font-size:21px}
+  .board{grid-template-columns:repeat(5,minmax(78vw,1fr))}
+  .modal{left:0;right:0;bottom:0;top:auto;transform:none;width:100%;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .aipop,.bell-menu,.topbar .acct-menu{position:fixed;left:12px;right:12px;width:auto;top:58px}
+}
+@media (max-width: 640px){
+  .runs th:nth-child(1),.runs td:nth-child(1),.runs th:nth-child(5),.runs td:nth-child(5),.runs th:nth-child(8),.runs td:nth-child(8),.runs th:nth-child(9),.runs td:nth-child(9){display:none}
+  .pipe-wrap{overflow-x:auto} .pipe{min-width:540px}
+  .facts .fact{flex-basis:45%}
+  .vstats b{font-size:16px}
+}
+
+/* ---- dark theme: explicit choice, or the device setting when "System" ---- */
+:root[data-theme="dark"]{ --bg:#0E141D; --surface:#151D2A; --sunk:#1C2635; --raise:#182130; --ink:#E5EAF2; --muted:#9BA7B9; --faint:#6F7C90; --line:#273244; --accent:#7EA4FF; --accent-ink:#0E141D; --accent-soft:#1C2A47; --ok:#4FC48C; --ok-soft:#12301F; --rev:#E3B341; --rev-soft:#322710; --hold:#F28B4F; --hold-soft:#3A2214; --bad:#F2746B; --bad-soft:#3B1816; --hl:rgba(126,164,255,.28); --hl-edge:#7EA4FF; --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.35); --side:#0A0F17; --side-ink:#A7B1C2; --side-faint:#647085; --tint-blue-bg:#1C2A47; --tint-blue:#9DB8FF; --tint-green-bg:#12301F; --tint-green:#5CD39A; --tint-amber-bg:#322710; --tint-amber:#E8B84A; --tint-red-bg:#3B1816; --tint-red:#F48A82; --chart:#7EA4FF; --topbar:rgba(21,29,42,.92); --av1:#1C2A47; --av1i:#9DB8FF; --av2:#3A2418; --av2i:#F0A27A; --av3:#12301F; --av3i:#6FD3A0; --av4:#2E2140; --av4i:#C7A3F0; --av5:#33290F; --av5i:#E8C35A; --av6:#13303A; --av6i:#7FD0E0; color-scheme:dark; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#0E141D; --surface:#151D2A; --sunk:#1C2635; --raise:#182130; --ink:#E5EAF2; --muted:#9BA7B9; --faint:#6F7C90; --line:#273244; --accent:#7EA4FF; --accent-ink:#0E141D; --accent-soft:#1C2A47; --ok:#4FC48C; --ok-soft:#12301F; --rev:#E3B341; --rev-soft:#322710; --hold:#F28B4F; --hold-soft:#3A2214; --bad:#F2746B; --bad-soft:#3B1816; --hl:rgba(126,164,255,.28); --hl-edge:#7EA4FF; --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.35); --side:#0A0F17; --side-ink:#A7B1C2; --side-faint:#647085; --tint-blue-bg:#1C2A47; --tint-blue:#9DB8FF; --tint-green-bg:#12301F; --tint-green:#5CD39A; --tint-amber-bg:#322710; --tint-amber:#E8B84A; --tint-red-bg:#3B1816; --tint-red:#F48A82; --chart:#7EA4FF; --topbar:rgba(21,29,42,.92); --av1:#1C2A47; --av1i:#9DB8FF; --av2:#3A2418; --av2i:#F0A27A; --av3:#12301F; --av3i:#6FD3A0; --av4:#2E2140; --av4i:#C7A3F0; --av5:#33290F; --av5i:#E8C35A; --av6:#13303A; --av6i:#7FD0E0; color-scheme:dark; } }
+:root[data-theme="dark"] .panel > .empty::before,:root[data-theme="dark"] section.empty::before{filter:invert(.9) hue-rotate(180deg);opacity:.85}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .panel > .empty::before,:root:not([data-theme="light"]) section.empty::before{filter:invert(.9) hue-rotate(180deg);opacity:.85} }
 </style>
 
 <div id="app"></div>
@@ -738,6 +861,9 @@ const IC = {
   calendar:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/>',
   alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
   tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
   chat:'<path d="M5 5h14v10H9l-4 4z"/>',
   check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
   pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
@@ -1039,7 +1165,7 @@ const state = { view:"overview", runs:[], runsLoaded:false, runsError:null, live
   open:{}, filter:"all", q:"", sort:{ k:"startedAt", dir:-1 }, confirmClear:false, notes:{}, noteErr:null, edit:null, hl:null, page:{}, zoom:false,
   tour:null, rqTab:"open", draft:null, sim:null, simRunning:false,
   batches:[], memory:{}, vendorOverrides:{}, role: lsGet("invoice-desk-role", "clerk"), paySel:{}, payMethod:"ACH", payDate:null, verify:{},
-  ai:{ open:false, turns:[], busy:false, err:null }, cmd:{ open:false, q:"", i:0 }, rqSort:"due", cdraft:{}, help:false, aiPop:false, acctOpen:false, bellOpen:false, bellSince:null, session: lsGet("invoice-desk-session", null) };
+  ai:{ open:false, turns:[], busy:false, err:null }, cmd:{ open:false, q:"", i:0 }, rqSort:"due", cdraft:{}, help:false, aiPop:false, acctOpen:false, bellOpen:false, bellSince:null, rqView: lsGet("invoice-desk-rqview", "list"), range:14, modal:null, vendorOpen:null, navOpen:false, session: lsGet("invoice-desk-session", null) };
 const me = () => ROLES[state.role] || ROLES.clerk;
 const can = p => me().perms.includes(p);
 const actor = () => `${me().name} (${me().title})`;
@@ -1485,6 +1611,7 @@ function draw(){
   const sx = window.scrollX, sy = window.scrollY;
   const scrolls = [...document.querySelectorAll("[data-keep-scroll]")].map(el => [el.dataset.keepScroll, el.scrollLeft, el.scrollTop]);
   $("#app").replaceChildren(shell());
+  if (state.view + "|" + state.session !== lastView){ lastView = state.view + "|" + state.session; const pg = document.querySelector(".page"); if (pg && !reduceMotion()){ pg.classList.add("enter"); countUp(); } }
   window.scrollTo(sx, sy);
   for (const [k, l, t] of scrolls){ const el = document.querySelector(`[data-keep-scroll="${k}"]`); if (el){ el.scrollLeft = l; el.scrollTop = t; } }
   if (fid){ const el = document.getElementById(fid); if (el){ el.focus({ preventScroll:true }); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch {} } }
@@ -1504,16 +1631,19 @@ function shell(){
   const ai = caps.sampleState === "on" ? ["on", AI() + (caps.images ? " reading text and scans" : " reading text")] : caps.sampleState === "wait" ? ["", "Connecting to AI"] : ["off", caps.sampleState === "declined" ? "AI declined, using parser + OCR" : "No AI, using parser + OCR"];
   const st = caps.storeState === "shared" ? ["on","History shared with your team"] : caps.storeState === "wait" ? ["","Loading history"] : ["off","History saved in this browser"];
   const navItem = k => { const [, l, i] = NAV.find(n => n[0] === k); const n = k === "review" ? open : k === "payments" ? state.batches.filter(b => canApproveBatch(b)[0]).length : 0;
-    return h("a", { href:"#" + k, "aria-current": currentNav() === k ? "page" : null, title:l }, svgIcon(IC[i]), h("span", { class:"lbl" }, l), n ? h("span", { class:"badge", "aria-label": n + " waiting" }, n) : null); };
+    return h("a", { href:"#" + k, "aria-current": currentNav() === k ? "page" : null, title:l, onclick: () => { state.navOpen = false; } }, svgIcon(IC[i]), h("span", { class:"lbl" }, l), n ? h("span", { class:"badge", "aria-label": n + " waiting" }, n) : null); };
   return h("div", { class:"shell" },
-    h("aside", { class:"side" },
+    h("aside", { class:"side" + (state.navOpen ? " open" : ""), "aria-label":"Navigation" },
       h("div", { class:"org" }, h("span", { class:"logo", "aria-hidden":"true" }, "N"), h("div", { style:"min-width:0" }, h("b", null, "Northfield Mfg."), h("span", null, "Invoice Desk · Payables"))),
       h("nav", { class:"nav", "aria-label":"Main" }, NAV_GROUPS.map(([g, keys]) => [g, keys.filter(allowedView)]).filter(([, keys]) => keys.length).map(([g, keys]) => h("div", { class:"navgrp" }, h("div", { class:"gl" }, g), keys.map(navItem)))),
       h("div", { class:"side-foot" }, h("div", { class:"sidefoot-note" }, h("b", null, "Northfield Mfg."), h("br"), "Payables workspace · Policy v" + (policy.version || 1)))),
+    state.navOpen ? h("div", { class:"navscrim", onclick: () => { state.navOpen = false; render(); } }) : null,
     h("main", { class:"main" }, topbar(), view()),
     state.ai.open ? aiDrawer() : null,
     state.cmd.open ? palette() : null,
-    state.help ? helpSheet() : null);
+    state.help ? helpSheet() : null,
+    state.vendorOpen ? vendorDrawer() : null,
+    state.modal ? decideModal() : null);
 }
 function view(){
   const v = state.view;
@@ -1537,7 +1667,7 @@ function sparkSvg(vals){
   const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
   const sv = document.createElementNS(SVGNS, "svg"); sv.setAttribute("viewBox", "0 0 " + w + " " + hh); sv.setAttribute("class", "spark"); sv.setAttribute("aria-hidden", "true");
   const last = pts[pts.length - 1];
-  sv.innerHTML = '<path d="' + line + " L" + w + " " + hh + " L0 " + hh + ' Z" style="fill:#E8EEFB"/><path d="' + line + '" style="fill:none;stroke:#2A55B8;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/><circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.6" style="fill:#2A55B8"/>';
+  sv.innerHTML = '<path d="' + line + " L" + w + " " + hh + " L0 " + hh + ' Z" style="fill:var(--tint-blue-bg)"/><path d="' + line + '" style="fill:none;stroke:var(--chart);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/><circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.6" style="fill:var(--chart)"/>';
   return sv;
 }
 const KPI_META = { "Invoices processed":["inbox","blue","count"], "Straight-through":["bolt","green"], "Waiting on a person":["clock","amber"], "Clerk time saved":["clock","green"], "Avg time to decision":["clock","blue"], "Value approved":["check","green","value"], "Ready to pay":["pay","blue"], "Due in 7 days":["calendar","amber"], "Overdue":["alert","red"], "Discounts available":["tag","green"], "Paid":["check","green"], "Decisions correct":["check","green"], "Fields correct":["check","blue"], "Suite time":["clock","blue"], "Read by":["chat","blue"] };
@@ -1556,22 +1686,24 @@ function areaChart(series, fmt){
   const x = i => L + i * ((W - L - R) / Math.max(1, n - 1)), y = v => T + (H - T - B) * (1 - v / top);
   const line = series.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.v).toFixed(1)).join(" ");
   let g = "";
-  for (const f of [0, 0.5, 1]){ const yy = y(top * f).toFixed(1); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" style="stroke:#E3E7ED;stroke-width:1"/><text x="' + (L - 8) + '" y="' + (Number(yy) + 4) + '" text-anchor="end" style="fill:#8E9297;font-size:11px">' + fmt(top * f) + '</text>'; }
-  series.forEach((p, i) => { if (i % 3 === (n - 1) % 3){ const d = new Date(p.d + "T12:00:00"); g += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" style="fill:#8E9297;font-size:11px">' + d.toLocaleDateString("en-US", { month:"short", day:"numeric" }) + '</text>'; } });
-  const dots = series.map((p, i) => '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="' + (p.v ? 3.2 : 0) + '" style="fill:#FFFFFF;stroke:#2A55B8;stroke-width:2"><title>' + p.d + ": " + fmt(p.v) + '</title></circle><rect x="' + (x(i) - 12).toFixed(1) + '" y="' + T + '" width="24" height="' + (H - T - B) + '" style="fill:transparent"><title>' + p.d + ": " + fmt(p.v) + '</title></rect>').join("");
+  for (const f of [0, 0.5, 1]){ const yy = y(top * f).toFixed(1); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" style="stroke:var(--line);stroke-width:1"/><text x="' + (L - 8) + '" y="' + (Number(yy) + 4) + '" text-anchor="end" style="fill:var(--faint);font-size:11px">' + fmt(top * f) + '</text>'; }
+  series.forEach((p, i) => { if (i % 3 === (n - 1) % 3){ const d = new Date(p.d + "T12:00:00"); g += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" style="fill:var(--faint);font-size:11px">' + d.toLocaleDateString("en-US", { month:"short", day:"numeric" }) + '</text>'; } });
+  const dots = series.map((p, i) => '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="' + (p.v ? 3.2 : 0) + '" style="fill:var(--surface);stroke:var(--chart);stroke-width:2"><title>' + p.d + ": " + fmt(p.v) + '</title></circle><rect x="' + (x(i) - 12).toFixed(1) + '" y="' + T + '" width="24" height="' + (H - T - B) + '" style="fill:transparent"><title>' + p.d + ": " + fmt(p.v) + '</title></rect>').join("");
   const sv = document.createElementNS(SVGNS, "svg"); sv.setAttribute("viewBox", "0 0 " + W + " " + H); sv.setAttribute("class", "chart"); sv.setAttribute("role", "img");
+  sv._geo = { W, L, R, n, series };
   sv.setAttribute("aria-label", "Invoice value by day: " + series.filter(p => p.v).map(p => p.d + " " + fmt(p.v)).join(", "));
-  sv.innerHTML = '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A55B8" stop-opacity=".22"/><stop offset="1" stop-color="#2A55B8" stop-opacity="0"/></linearGradient></defs>' + g + '<path d="' + line + " L" + x(n - 1).toFixed(1) + " " + (H - B) + " L" + x(0).toFixed(1) + " " + (H - B) + ' Z" style="fill:url(#ag)"/><path d="' + line + '" style="fill:none;stroke:#2A55B8;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/>' + dots;
+  sv.innerHTML = '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--chart)" stop-opacity=".22"/><stop offset="1" style="stop-color:var(--chart)" stop-opacity="0"/></linearGradient></defs>' + g + '<path d="' + line + " L" + x(n - 1).toFixed(1) + " " + (H - B) + " L" + x(0).toFixed(1) + " " + (H - B) + ' Z" style="fill:url(#ag)"/><path d="' + line + '" style="fill:none;stroke:var(--chart);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/>' + dots;
   return sv;
 }
-function donutChart(mix, n){
-  const C = 2 * Math.PI * 42, col = { approved:"#17784A", review:"#C98A12", hold:"#D9631E", rejected:"#B42318" };
+function donutChart(mix, n, onPick){
+  const C = 2 * Math.PI * 42, col = { approved:"var(--ok)", review:"var(--rev)", hold:"var(--hold)", rejected:"var(--bad)" };
   let off = 0, segs = "";
-  for (const m of mix.filter(m => m.n)){ const len = m.n / n * C, gap = mix.filter(z => z.n).length > 1 ? 2 : 0; segs += '<circle cx="60" cy="60" r="42" style="fill:none;stroke:' + col[m.k] + ';stroke-width:16" stroke-dasharray="' + Math.max(0.1, len - gap).toFixed(2) + " " + (C - len + gap).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 60 60)"><title>' + OUTCOME[m.k].short + ": " + m.n + '</title></circle>'; off += len; }
+  for (const m of mix.filter(m => m.n)){ const len = m.n / n * C, gap = mix.filter(z => z.n).length > 1 ? 2 : 0; segs += '<circle cx="60" cy="60" r="42" style="fill:none;stroke:' + col[m.k] + ';stroke-width:16;cursor:pointer;opacity:' + (state.filter && state.filter !== "all" && state.filter !== m.k ? 0.3 : 1) + '" data-k="' + m.k + '" stroke-dasharray="' + Math.max(0.1, len - gap).toFixed(2) + " " + (C - len + gap).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 60 60)"><title>' + OUTCOME[m.k].short + ": " + m.n + '</title></circle>'; off += len; }
   const sv = document.createElementNS(SVGNS, "svg"); sv.setAttribute("viewBox", "0 0 120 120"); sv.setAttribute("class", "donut"); sv.setAttribute("role", "img");
   sv.setAttribute("aria-label", mix.map(m => m.n + " " + OUTCOME[m.k].short).join(", "));
-  sv.innerHTML = '<circle cx="60" cy="60" r="42" style="fill:none;stroke:#F0F2F6;stroke-width:16"/>' + segs + '<text x="60" y="58" text-anchor="middle" style="font-size:22px;font-weight:650;fill:#1A1C1E">' + n + '</text><text x="60" y="75" text-anchor="middle" style="font-size:10.5px;fill:#8E9297">invoices</text>';
-  return h("div", { class:"donut-wrap" }, sv, h("ul", { class:"dlegend" }, mix.map(m => h("li", null, h("i", { style:"background:" + col[m.k] }), h("span", null, OUTCOME[m.k].short), h("b", { class:"num" }, m.n), h("span", { class:"pc num" }, Math.round(m.n / Math.max(1, n) * 100) + "%")))));
+  if (onPick) sv.addEventListener("click", e => { const k = e.target.getAttribute && e.target.getAttribute("data-k"); if (k) onPick(k); });
+  sv.innerHTML = '<circle cx="60" cy="60" r="42" style="fill:none;stroke:var(--sunk);stroke-width:16"/>' + segs + '<text x="60" y="58" text-anchor="middle" style="font-size:22px;font-weight:650;fill:var(--ink)">' + n + '</text><text x="60" y="75" text-anchor="middle" style="font-size:10.5px;fill:var(--faint)">invoices</text>';
+  return h("div", { class:"donut-wrap" }, sv, h("ul", { class:"dlegend" }, mix.map(m => h("li", { class: onPick ? "dl" + (state.filter === m.k ? " on" : "") : null, role: onPick ? "button" : null, tabindex: onPick ? "0" : null, onclick: onPick ? () => onPick(m.k) : null, onkeydown: onPick ? e => { if (e.key === "Enter") onPick(m.k); } : null }, h("i", { style:"background:" + col[m.k] }), h("span", null, OUTCOME[m.k].short), h("b", { class:"num" }, m.n), h("span", { class:"pc num" }, Math.round(m.n / Math.max(1, n) * 100) + "%")))));
 }
 function stats(){
   const runs = state.runs.filter(r => r.status === "done");
@@ -1695,7 +1827,7 @@ function workspace(run, opts){
       h("div", { class:"runhead" },
         h("h2", null, run.fileName), statusChip(run), h("span", { class:"meta" }, run.id),
         h("span", { class:"timer", id: run.status === "running" ? "timer-" + run.id : null }, run.status === "running" ? "…" : secs(run.durationMs))),
-      h("div", { class:"stepper", "aria-hidden":"true" }, run.stages.map(s => h("span", { class:s.status, title:`${s.label}: ${s.status}` }))),
+      pipelineTracker(run),
       run.saveError ? h("div", { class:"confirm" }, run.saveError) : null,
       stale ? h("div", { class:"banner info" }, `Decided under policy v${run.policyVersion || 1}; the policy is now v${policy.version}.`, h("button", { class:"btn sm", onclick: () => recheck(run.id, null, `Re-checked under policy v${policy.version}`) }, svgIcon(IC.refresh), "Re-check with current policy")) : null,
       d && run.status === "done" ? decisionCard(run, opts) : null,
@@ -1712,7 +1844,7 @@ function stageItem(run, s){
   const key = run.id + ":" + s.key;
   const open = state.open[key] != null ? state.open[key] : auto;
   const has = s.checks.length || s.table || s.live;
-  return h("li", { class:"stage" },
+  return h("li", { class:"stage", id:"stage-" + run.id + "-" + s.key },
     h("button", { class:"srow", "aria-expanded": has ? String(open) : null, disabled: !has, onclick: () => { state.open[key] = !open; render(); } },
       h("span", { class:"ico " + s.status, "aria-label":s.status }, ICON[s.status] || ""),
       h("div", { style:"min-width:0" }, h("div", { class:"sname" }, s.label), h("div", { class:"ssum" }, s.summary)),
@@ -1996,8 +2128,8 @@ function viewReview(id){
   const L = reviewLists(), list = L[state.rqTab] || L.open;
   const sel = id ? getRun(id) : list[0];
   return h("div", { class:"page" },
-    h("div", { class:"pagehead" }, h("div", null, h("h1", null, "Review queue"), h("p", null, "Every invoice that needs a person: what's wrong, the evidence, and a drafted reply. Approve, reject or chase the vendor, with a reason on record."))),
-    h("div", { class:"rq" },
+    h("div", { class:"pagehead" }, h("div", null, h("h1", null, "Review queue"), h("p", null, "Every invoice that needs a person: what's wrong, the evidence, and a drafted reply. Approve, reject or chase the vendor, with a reason on record.")), h("div", { class:"seg", role:"group", "aria-label":"View" }, [["list","List"],["board","Board"]].map(([k, l]) => h("button", { "aria-pressed": String((state.rqView || "list") === k), onclick: () => { state.rqView = k; lsSet("invoice-desk-rqview", k); render(); } }, l)))),
+    state.rqView === "board" ? reviewBoard() : h("div", { class:"rq" },
       h("section", { class:"panel rq-list" },
         h("div", { class:"tabs", role:"group", "aria-label":"Queue filter" }, [["open","Open",L.open.length],["waiting","Waiting",L.waiting.length],["resolved","Closed",L.resolved.length]].map(([k,l,n]) => h("button", { "aria-pressed": String(state.rqTab === k), onclick: () => { state.rqTab = k; if (location.hash !== "#review") location.hash = "#review"; else render(); } }, `${l} · ${n}`))),
         state.rqTab !== "resolved" ? h("div", { class:"row small", style:"padding:0 12px 10px;gap:6px" }, h("span", { class:"muted" }, "Sort"), [["due","Due date"],["amount","Amount"],["age","Oldest"]].map(([k,l]) => h("button", { class:"fbtn", "aria-pressed": String(state.rqSort === k), onclick: () => { state.rqSort = k; render(); } }, l))) : null,
@@ -2048,15 +2180,18 @@ function viewDashboard(){
       kpi("Waiting on a person", String(S.open.length), usd(S.open.reduce((s,r) => s + (r.total||0), 0)) + " held or in review"),
       kpi("Avg time to decision", n ? (S.avg/1000).toFixed(1) + " s" : "—", "File in → decision out"),
       kpi("Value approved", usd0(S.approvedVal), "Including reviewer approvals")),
-    n ? h("section", { class:"panel" },
-      h("div", { class:"sec-h" }, h("div", null, h("h2", null, "Invoice value processed"), h("div", { class:"muted small" }, "Last 14 days, by the day each invoice came in")), h("span", { class:"chip plain" }, usd0(seriesByDay(14, d => runsOn(d).reduce((a, r) => a + (r.total || 0), 0)).reduce((a, p) => a + p.v, 0)) + " in 14 days")),
-      h("div", { class:"chart-pad" }, areaChart(seriesByDay(14, d => runsOn(d).reduce((a, r) => a + (r.total || 0), 0)), usd0))) : null,
+    n ? (() => { const R = state.range || 14, ser = seriesByDay(R, d => runsOn(d).reduce((a, r) => a + (r.total || 0), 0)), tot = ser.reduce((a, p) => a + p.v, 0), cnt = ser.reduce((a, p) => a + runsOn(p.d).length, 0);
+      return h("section", { class:"panel" },
+        h("div", { class:"sec-h" }, h("div", null, h("h2", null, "Invoice value processed"), h("div", { class:"muted small" }, usd0(tot) + " across " + cnt + " invoice" + (cnt === 1 ? "" : "s") + " in the last " + R + " days · hover for daily detail")),
+          h("div", { class:"seg", role:"group", "aria-label":"Date range" }, [7, 14, 30].map(d => h("button", { "aria-pressed": String(R === d), onclick: () => { state.range = d; render(); } }, d + " days")))),
+        h("div", { class:"chart-pad" }, chartWithTip(ser, usd0, d => { const k = runsOn(d).length; return k + " invoice" + (k === 1 ? "" : "s"); }))); })() : null,
     n ? h("div", { class:"two" },
       h("section", { class:"panel pad" },
         h("h2", null, "First-pass decisions"), h("p", { class:"muted small", style:"margin-top:2px" }, "What the system decided before any reviewer stepped in."),
-        donutChart(mix, n),
+        donutChart(mix, n, k => { state.filter = state.filter === k ? "all" : k; render(); requestAnimationFrame(() => { const t = document.querySelector(".runs"); if (t) t.closest(".panel").scrollIntoView({ behavior:"smooth", block:"start" }); }); }),
+        h("p", { class:"muted small" }, "Click a slice to filter the invoice list below."),
         h("h2", { style:"margin:20px 0 10px" }, "Invoice value by vendor"),
-        h("ul", { class:"bars" }, vrows.map(([k,v]) => h("li", { title:`${k}: ${usd(v.val)} across ${v.n} invoice(s), ${v.exc} exception(s)` }, h("span", { class:"lbl" }, h("span", null, k), h("span", { class:"muted" }, `${v.n} invoice${v.n>1?"s":""} · ${v.exc} exception${v.exc===1?"":"s"}`)), h("div", { class:"track" }, h("div", { class:"fill", style:`width:${Math.max(2, v.val/maxV*100)}%` })), h("span", { class:"val" }, usd0(v.val)))))),
+        h("ul", { class:"bars" }, vrows.map(([k,v]) => h("li", { class:"clickable", role:"button", tabindex:"0", onclick: () => openVendor(k), onkeydown: e => { if (e.key === "Enter") openVendor(k); }, title:`${k}: ${usd(v.val)} across ${v.n} invoice(s), ${v.exc} exception(s)` }, h("span", { class:"lbl" }, h("span", null, k), h("span", { class:"muted" }, `${v.n} invoice${v.n>1?"s":""} · ${v.exc} exception${v.exc===1?"":"s"}`)), h("div", { class:"track" }, h("div", { class:"fill", style:`width:${Math.max(2, v.val/maxV*100)}%` })), h("span", { class:"val" }, usd0(v.val)))))),
       h("section", { class:"panel pad" },
         h("h2", null, "Top exception reasons"), h("p", { class:"muted small", style:"margin:4px 0 12px" }, "How many invoices each rule stopped. Fix these upstream: vendor data, PO hygiene, or policy."),
         top.length ? h("ul", { class:"bars" }, top.map(([k,c]) => h("li", { title:`${RULES[k] || k}: ${c} invoice(s)` }, h("span", { class:"lbl" }, h("span", null, RULES[k] || k)), h("div", { class:"track" }, h("div", { class:"fill", style:`width:${c/maxR*100}%` })), h("span", { class:"val" }, c)))) : h("p", { class:"muted" }, "No exceptions yet."))) : null,
@@ -2077,7 +2212,7 @@ function viewDashboard(){
           h("td", null, r.thumb ? h("img", { class:"thumb", src:r.thumb, alt:"" }) : h("span", { class:"thumb" })),
           h("td", { class:"num", style:"white-space:nowrap" }, fmtTime(r.startedAt)),
           h("td", null, h("div", { class:"mono" }, r.invoiceNumber || "no number"), h("div", { class:"muted", style:"font-size:12px;overflow-wrap:anywhere" }, r.fileName)),
-          h("td", null, r.vendorName || "—"),
+          h("td", null, r.vendorName ? h("button", { class:"linkbtn", onclick: e => { e.stopPropagation(); openVendor(r.vendorName); } }, r.vendorName) : "—"),
           h("td", { class:"mono" }, r.poNumber || "—", r.poInferred ? h("div", { class:"muted", style:"font-size:11px;font-family:var(--sans)" }, "inferred") : null),
           h("td", { class:"r num" }, usd(r.total)),
           h("td", null, statusChip(r)),
@@ -2110,7 +2245,8 @@ function viewVendors(){
         h("div", { class:"kv" }, h("span", null, "Bank on file"), h("span", { class:"mono" }, `${v.bankName} ••${v.bankLast4}`), h("span", null, "Domain"), h("span", { class:"mono" }, v.domain), h("span", null, "Call-back phone"), h("span", { class:"mono" }, v.phone), h("span", null, "Tax rate"), h("span", { class:"num" }, v.taxRate + "%"), h("span", null, "Open POs"), h("span", null, pos.filter(p => p.status === "open").length), h("span", null, "Invoices processed"), h("span", null, rs.length ? `${rs.length} · ${rs.filter(r => r.decision.outcome !== "approved").length} exception(s)` : "none yet")),
         v.verified ? h("div", { class:"banner info small" }, `Bank changed from ${v.verified.prevBank} to ••${v.verified.bankLast4} on ${fmtTime(v.verified.at)}. Verified by ${v.verified.by} with ${v.verified.contact} via call-back.`) : null,
         Object.keys(state.memory).filter(k => k.startsWith(v.id + "|")).length ? h("div", { class:"muted small" }, `${Object.keys(state.memory).filter(k => k.startsWith(v.id + "|")).length} coding rule(s) learned from reviewer corrections`) : null,
-        v.blockReason ? h("div", { class:"banner", style:"background:var(--bad-soft)" }, v.blockReason) : null); })),
+        v.blockReason ? h("div", { class:"banner", style:"background:var(--bad-soft)" }, v.blockReason) : null,
+        h("button", { class:"btn sm", style:"align-self:flex-start", onclick: () => openVendor(v.name) }, "View profile")); })),
     h("section", { class:"panel" }, h("div", { class:"sec-h" }, h("h2", null, "Purchase orders · billed vs ordered")),
       h("div", { class:"tbl", style:"border:0;border-radius:0" }, h("table", null,
         h("thead", null, h("tr", null, ["PO","Vendor","Buyer","Status","Item","Ordered","Received","Billed","PO value","Progress"].map((x,i) => h("th", { class: i >= 5 && i <= 8 ? "r" : null }, x)))),
@@ -2413,7 +2549,7 @@ function cmdItems(){
   for (const r of Object.values(ROLES)) if (r.id !== state.role) items.push({ grp:"Account", label:`Switch account to ${r.name}`, sub:r.title, go:() => switchAccount(r.id) });
   items.push({ grp:"Account", label:"Sign out", sub:me().name, go:signOut });
   for (const r of state.runs.filter(r => r.status === "done")) items.push({ grp:"Invoices", label:r.invoiceNumber || r.fileName, sub:`${r.vendorName || "Unknown"} · ${usd(r.total)} · ${OUTCOME[outcomeOf(r)].short}`, go:() => { location.hash = "#run-" + r.id; } });
-  for (const v of VENDORS) items.push({ grp:"Vendors", label:v.name, sub:`${v.id} · ${v.status}`, go:() => { location.hash = "#vendors"; } });
+  for (const v of VENDORS) items.push({ grp:"Vendors", label:v.name, sub:`${v.id} · ${v.status}`, go:() => openVendor(v.name) });
   for (const p of POS) items.push({ grp:"Purchase orders", label:p.po, sub:`${vendorById(p.vendor).name} · ${p.status}`, go:() => { location.hash = "#vendors"; } });
   const q = state.cmd.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return items.filter(it => q.every(w => (it.label + " " + it.sub + " " + it.grp).toLowerCase().includes(w))).slice(0, 40);
@@ -2435,17 +2571,20 @@ function palette(){
 function topbar(){
   return h("div", { class:"topwrap" },
   h("div", { class:"topbar" },
+    h("button", { class:"iconbtn navtoggle", "aria-label":"Open menu", onclick: e => { e.stopPropagation(); state.navOpen = true; render(); } }, svgIcon(IC.menu)),
     h("button", { class:"cmdk-btn", onclick: openCmd, "aria-label":"Search and commands" }, svgIcon(IC.search), h("span", null, "Search invoices, vendors, POs, actions…"), h("kbd", null, "Ctrl K")),
     h("div", { class:"row" },
       aiStatus(),
+      themeButton(),
       notifications(),
-      h("button", { class:"btn", title:"Ask questions about your invoices, vendors and payments", onclick: () => { state.ai.open = !state.ai.open; render(); if (state.ai.open) requestAnimationFrame(() => { const el = document.getElementById("ai-q"); if (el) el.focus(); }); } }, svgIcon(IC.chat), "Ask a question"), accountButton())));
+      h("button", { class:"btn", title:"Ask questions about your invoices, vendors and payments", onclick: () => { state.ai.open = !state.ai.open; render(); if (state.ai.open) requestAnimationFrame(() => { const el = document.getElementById("ai-q"); if (el) el.focus(); }); } }, svgIcon(IC.chat), h("span", { class:"hide-sm" }, "Ask a question")), accountButton())));
 }
 document.addEventListener("keydown", e => {
   const typing = e.target.closest && e.target.closest("input,textarea,select,[contenteditable]");
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); if (state.cmd.open){ state.cmd.open = false; render(); } else openCmd(); return; }
   if (e.key === "?" && !typing){ e.preventDefault(); state.help = !state.help; render(); return; }
   if (e.key === "/" && !typing && !state.cmd.open){ e.preventDefault(); openCmd(); return; }
+  if (e.key === "Escape" && (state.modal || state.vendorOpen || state.navOpen)){ state.modal = null; state.vendorOpen = null; state.navOpen = false; render(); return; }
   if (e.key === "Escape" && state.help){ state.help = false; render(); return; }
   if (e.key === "Escape" && state.aiPop){ state.aiPop = false; render(); return; }
   if (e.key === "Escape"){ if (state.cmd.open){ state.cmd.open = false; render(); } else if (state.ai.open){ state.ai.open = false; render(); } }
@@ -2558,7 +2697,7 @@ function aiStatus(){
   const label = on ? AI() + " connected" : wait ? "Connecting…" : "Offline mode";
   const models = caps.aiModels ? " (" + caps.aiModels.text + " for text, " + caps.aiModels.vision + " for scans)" : "";
   return h("div", { class:"aistat-wrap" },
-    h("button", { class:"aistat", "aria-expanded": String(!!state.aiPop), "aria-haspopup":"dialog", onclick: e => { e.stopPropagation(); state.aiPop = !state.aiPop; render(); } }, h("span", { class:"dot " + (on ? "on" : wait ? "" : "off") }), label),
+    h("button", { class:"aistat", "aria-expanded": String(!!state.aiPop), "aria-haspopup":"dialog", onclick: e => { e.stopPropagation(); state.aiPop = !state.aiPop; render(); } }, h("span", { class:"dot " + (on ? "on" : wait ? "" : "off") }), h("span", { class:"hide-sm" }, label)),
     state.aiPop ? h("div", { class:"aipop", role:"dialog", "aria-label":"How invoices are read", onclick: e => e.stopPropagation() },
       h("b", null, on ? "Reading with " + AI() : wait ? "Checking for an AI connection" : "Offline mode"),
       h("p", null, on ? (caps.remote ? "Invoices are read by " + AI() + " through this app's server" + models + "." : "Invoices are read by Claude, built into claude.ai.") + " AI only reads documents; fixed rules make every decision." : "No AI is connected right now. Digital PDFs are read by the built-in parser, scans by in-browser OCR, and questions are answered from your data. Every check and decision works the same."),
@@ -2622,7 +2761,7 @@ function helpSheet(){
       h("div", { class:"sec-h" }, h("h2", null, "Keyboard shortcuts"), h("button", { class:"btn ghost sm", "aria-label":"Close", onclick: () => { state.help = false; render(); } }, "✕")),
       h("ul", { class:"keys" }, rows.map(([d, k]) => h("li", null, h("span", null, d), h("kbd", null, k)))))];
 }
-function ring(p){ const sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("viewBox", "0 0 40 40"); sv.setAttribute("class", "ring"); sv.setAttribute("aria-hidden", "true"); sv.innerHTML = '<circle cx="20" cy="20" r="16" fill="none" stroke="#ECECE7" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="#17784A" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + (p * 100.53).toFixed(1) + ' 100.53" transform="rotate(-90 20 20)"/>'; return sv; }
+function ring(p){ const sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("viewBox", "0 0 40 40"); sv.setAttribute("class", "ring"); sv.setAttribute("aria-hidden", "true"); sv.innerHTML = '<circle cx="20" cy="20" r="16" fill="none" style="stroke:var(--sunk)" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" style="stroke:var(--ok)" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + (p * 100.53).toFixed(1) + ' 100.53" transform="rotate(-90 20 20)"/>'; return sv; }
 function gettingStarted(){
   if (lsGet("invoice-desk-gs-hidden", false)) return null;
   const steps = [
@@ -2683,6 +2822,8 @@ function accountButton(){
       h("div", { class:"acct-head" }, avatar(me().name), h("div", { style:"min-width:0" }, h("b", null, me().name), h("span", { class:"muted small" }, me().email), h("span", { class:"role-pill" }, me().title))),
       h("div", { class:"acct-sec" }, "What you can do"),
       h("ul", { class:"perm-list" }, permLines().map(t => h("li", null, t))),
+      h("div", { class:"acct-sec" }, "Appearance"),
+      h("div", { class:"seg seg-full", role:"group", "aria-label":"Appearance" }, [["light","Light"],["dark","Dark"],["system","System"]].map(([k, l]) => h("button", { "aria-pressed": String(themePref() === k), onclick: () => setTheme(k) }, l))),
       h("div", { class:"acct-sec" }, "Switch account"),
       Object.values(ROLES).filter(r => r.id !== state.role).map(r => h("button", { class:"acct-item", role:"menuitem", onclick: () => switchAccount(r.id) }, avatar(r.name, true), h("span", { style:"min-width:0" }, h("b", null, r.name), h("small", null, r.title + " · " + r.email)))),
       h("button", { class:"acct-item signout", role:"menuitem", onclick: signOut }, "Sign out")) : null);
@@ -2709,6 +2850,141 @@ function noAccess(v){
     h("h1", { style:"font-size:20px" }, name + " is for Controllers and the CFO"),
     h("p", { class:"muted" }, "You're signed in as " + me().name + " (" + me().title + "). Changing policy and checking model accuracy are admin tasks."),
     h("div", { class:"row", style:"justify-content:center" }, h("a", { class:"btn", href:"#overview" }, "Back to Home"), h("button", { class:"btn primary", onclick: () => switchAccount("controller") }, "Switch to Priya Shah"))));
+}
+
+/* =====================================================================
+   INTERACTIONS — pipeline, board, charts, vendor drawer, theme, motion
+   ===================================================================== */
+let lastView = null;
+const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(){
+  document.querySelectorAll(".kpi .v").forEach(el => {
+    if (!el.firstChild || el.firstChild.nodeType !== 3 || el.childNodes.length !== 1) return;
+    const t = el.textContent, m = t.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/); if (!m) return;
+    const target = parseFloat(m[2].replace(/,/g, "")); if (!isFinite(target) || target === 0) return;
+    const dec = (m[2].split(".")[1] || "").length, comma = m[2].includes(",");
+    const fmt = v => m[1] + (comma ? v.toLocaleString("en-US", { minimumFractionDigits:dec, maximumFractionDigits:dec }) : v.toFixed(dec)) + m[3];
+    const t0 = performance.now(), dur = 650;
+    const step = now => { if (!el.isConnected) return; const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = k < 1 ? fmt(target * e) : t; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+/* theme: light, dark or follow the device */
+function themePref(){ return lsGet("invoice-desk-theme", "system"); }
+function applyTheme(){ const t = themePref(), el = document.documentElement; if (t === "light" || t === "dark"){ el.setAttribute("data-theme", t); el.setAttribute("data-theme-set", "1"); } else if (el.getAttribute("data-theme-set")){ el.removeAttribute("data-theme"); el.removeAttribute("data-theme-set"); } }
+const isDark = () => { const a = document.documentElement.getAttribute("data-theme"); return a ? a === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); };
+function setTheme(t){ lsSet("invoice-desk-theme", t); applyTheme(); render(); }
+function themeButton(){ const d = isDark(); return h("button", { class:"iconbtn", "aria-label": d ? "Switch to light mode" : "Switch to dark mode", title: d ? "Light mode" : "Dark mode", onclick: () => setTheme(d ? "light" : "dark") }, svgIcon(d ? IC.sun : IC.moon)); }
+applyTheme();
+if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => render());
+
+/* pipeline tracker */
+function pipelineTracker(run){
+  const doneSet = ["pass","warn","fail","skipped"];
+  let lead = 0; for (const st of run.stages){ if (doneSet.includes(st.status)) lead++; else break; }
+  const w = run.status === "done" ? 100 : Math.max(0, lead - 1) / (run.stages.length - 1) * 100 + (run.stages[lead] && run.stages[lead].status === "running" ? 100 / (run.stages.length - 1) / 2 : 0);
+  return h("div", { class:"panel pipe-wrap" }, h("div", { class:"pipe", role:"list", "aria-label":"Processing stages" },
+    h("div", { class:"pipe-line", "aria-hidden":"true" }, h("span", { style:"width:" + Math.min(100, w).toFixed(1) + "%" })),
+    run.stages.map((st, i) => h("button", { class:"pipe-node " + st.status, role:"listitem", title:st.label + ": " + st.summary, onclick: () => { state.open[run.id + ":" + st.key] = true; render(); requestAnimationFrame(() => { const el = document.getElementById("stage-" + run.id + "-" + st.key); if (el) el.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block:"center" }); }); } },
+      h("span", { class:"pn-dot" }, ({ pass:"✓", warn:"!", fail:"×", skipped:"–" })[st.status] || String(i + 1)), h("span", { class:"pn-lbl" }, st.label), h("span", { class:"pn-ms" }, st.ms != null ? secs(st.ms) : st.status === "running" ? "working…" : "")))));
+}
+
+/* review board */
+function boardColumns(){
+  const done = state.runs.filter(r => r.status === "done" && r.decision);
+  return [
+    ["review", "Needs review", done.filter(r => r.decision.outcome === "review" && !r.resolution), null],
+    ["hold", "On hold", done.filter(r => r.decision.outcome === "hold" && !r.resolution), null],
+    ["escalated", "Escalated", done.filter(r => r.resolution && r.resolution.action === "escalated"), "escalated"],
+    ["waiting", "Waiting on vendor", done.filter(r => r.resolution && r.resolution.action === "waiting"), "waiting"],
+    ["done", "Decided", done.filter(r => finalRes(r)).sort((a, b) => finalRes(a).at < finalRes(b).at ? 1 : -1).slice(0, 12), "decide"],
+  ];
+}
+function reviewBoard(){
+  return h("div", { class:"board", "data-keep-scroll":"board" }, boardColumns().map(([k, title, list, drop]) => h("section", { class:"bcol", "aria-label":title,
+      ondragover: drop ? e => { e.preventDefault(); e.currentTarget.classList.add("over"); } : null,
+      ondragleave: drop ? e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.classList.remove("over"); } : null,
+      ondrop: drop ? e => { e.preventDefault(); e.currentTarget.classList.remove("over"); const r = getRunStored(e.dataTransfer.getData("text/plain")); if (r) openDecide(r, drop); } : null },
+    h("div", { class:"bcol-h" }, h("span", { class:"bdotc b-" + k }), h("b", null, title), h("span", { class:"bcount" }, String(list.length))),
+    h("div", { class:"bcards" }, list.length ? list.map(boardCard) : h("div", { class:"bempty" }, drop ? "Drag a card here" : "Nothing here")))));
+}
+function boardCard(r){
+  const open = () => { state.rqView = "list"; lsSet("invoice-desk-rqview", "list"); location.hash = "#review-" + r.id; };
+  const by = r.resolution && r.resolution.by ? String(r.resolution.by).split(" (")[0] : null;
+  return h("article", { class:"bcard", draggable:"true", tabindex:"0", "aria-label":(r.vendorName || "Unknown vendor") + ", " + usd(r.total),
+      ondragstart: e => { e.dataTransfer.setData("text/plain", r.id); e.dataTransfer.effectAllowed = "move"; e.currentTarget.classList.add("dragging"); },
+      ondragend: e => e.currentTarget.classList.remove("dragging"),
+      onclick: open, onkeydown: e => { if (e.key === "Enter") open(); } },
+    h("div", { class:"bc-top" }, h("b", null, r.vendorName || "Unknown vendor"), h("button", { class:"btn ghost sm bc-more", "aria-label":"Decide on " + (r.invoiceNumber || r.fileName), title:"Move or decide", onclick: e => { e.stopPropagation(); openDecide(r, null); } }, "⋯")),
+    h("div", { class:"bc-amt" }, usd(r.total)),
+    h("div", { class:"bc-meta" }, h("span", { class:"mono" }, r.invoiceNumber || r.fileName), dueBadge(r)),
+    topReason(r) ? h("div", { class:"bc-reason" }, topReason(r)) : null,
+    h("div", { class:"bc-foot" }, statusChip(r), avatar(by, true)));
+}
+function openDecide(r, kind){ state.modal = { id:r.id, kind: kind || "choose", note: state.notes[r.id] || "" }; render(); requestAnimationFrame(() => { const el = document.getElementById("modal-note"); if (el) el.focus(); }); }
+function decideModal(){
+  const M = state.modal, r = getRunStored(M.id); if (!r){ state.modal = null; return null; }
+  const overLimit = (r.total || 0) > policy.clerkApprovalLimit && !can("approveHigh");
+  const bank = r.decision.reasons.some(x => x.rule === "bank-mismatch" || x.rule === "bank-change") && !can("verifyBank");
+  const fin = finalRes(r), res = r.resolution && r.resolution.action, acts = [];
+  if (fin) acts.push(["undo", "Reopen it", "btn primary"]);
+  else {
+    if (M.kind === "decide" || M.kind === "choose"){ if (!overLimit && !bank) acts.push(["approve", "Approve & post", "btn primary"]); acts.push(["reject", "Reject", "btn danger"]); }
+    if ((M.kind === "escalated" || M.kind === "choose") && !can("approveHigh") && res !== "escalated") acts.push(["escalated", "Escalate to Controller", "btn primary"]);
+    if ((M.kind === "waiting" || M.kind === "choose") && res !== "waiting") acts.push(["waiting", "Request info from vendor", "btn"]);
+  }
+  const hint = fin ? null : (overLimit || bank) && M.kind !== "waiting" ? (overLimit ? "This is over your " + usd0(policy.clerkApprovalLimit) + " approval limit, so you can reject or escalate it." : "Bank-detail changes need a Controller, so you can reject or escalate it.") : M.kind === "escalated" && can("approveHigh") ? "You can approve this yourself, no need to escalate." : null;
+  const close = () => { state.modal = null; render(); };
+  return [h("div", { class:"backdrop", onclick: close }), h("div", { class:"modal", role:"dialog", "aria-modal":"true", "aria-labelledby":"modal-t" },
+    h("div", { class:"sec-h" }, h("div", { style:"min-width:0" }, h("h2", { id:"modal-t" }, (r.invoiceNumber || r.fileName) + " · " + (r.vendorName || "Unknown vendor")), h("div", { class:"muted small" }, usd(r.total) + (topReason(r) ? " · " + topReason(r) : ""))), h("button", { class:"btn ghost sm", "aria-label":"Close", onclick: close }, "✕")),
+    h("div", { class:"pad", style:"display:flex;flex-direction:column;gap:10px" },
+      hint ? h("div", { class:"banner info small" }, hint) : null,
+      fin ? h("p", { class:"muted" }, "Already " + (fin.action === "approve" ? "approved" : "rejected") + " by " + (fin.by || "a reviewer") + ". Reopen it to decide again.")
+        : h("textarea", { class:"note", id:"modal-note", "aria-label":"Reason", placeholder:"Reason (required to approve, reject or escalate)", oninput: e => { M.note = e.target.value; } }, M.note || ""),
+      h("div", { class:"row", style:"justify-content:flex-end" }, h("button", { class:"btn ghost", onclick: close }, "Cancel"), acts.length ? acts.map(([a, l, c]) => h("button", { class:c, onclick: () => runModalAction(r, a) }, l)) : h("span", { class:"muted small" }, "Nothing to do from here.")))) ];
+}
+async function runModalAction(r, a){
+  const M = state.modal;
+  if (a === "undo"){ state.modal = null; await resolve(r, null); return; }
+  if (a !== "waiting" && !(M.note || "").trim()){ const el = document.getElementById("modal-note"); if (el){ el.classList.add("err"); el.focus(); } toast("Add a short reason first. It goes in the audit trail."); return; }
+  state.notes[r.id] = M.note || ""; state.modal = null; render(); await resolve(r, a);
+}
+
+/* area chart with hover / touch tooltip */
+function chartWithTip(series, fmt, extra){
+  const sv = areaChart(series, fmt), tip = h("div", { class:"ctip", hidden:true }), line = h("div", { class:"cline", hidden:true });
+  const show = clientX => {
+    const g = sv._geo, rc = sv.getBoundingClientRect(); if (!rc.width) return;
+    const xv = (clientX - rc.left) / rc.width * g.W, step = (g.W - g.L - g.R) / Math.max(1, g.n - 1);
+    const i = Math.max(0, Math.min(g.n - 1, Math.round((xv - g.L) / step))), p = g.series[i], px = (g.L + i * step) / g.W * rc.width;
+    line.hidden = false; line.style.left = px + "px";
+    tip.hidden = false; tip.replaceChildren(h("b", null, new Date(p.d + "T12:00:00").toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric" })), h("span", null, fmt(p.v) + (extra ? " · " + extra(p.d) : "")));
+    const tw = tip.offsetWidth; tip.style.left = Math.min(Math.max(0, px - tw / 2), rc.width - tw) + "px";
+  };
+  const hide = () => { tip.hidden = true; line.hidden = true; };
+  return h("div", { class:"chart-wrap", onmousemove: e => show(e.clientX), onmouseleave: hide, ontouchstart: e => show(e.touches[0].clientX), ontouchmove: e => show(e.touches[0].clientX), ontouchend: () => setTimeout(hide, 1500) }, sv, line, tip);
+}
+
+/* vendor profile drawer */
+function openVendor(name){ state.vendorOpen = name; state.navOpen = false; render(); }
+function vendorDrawer(){
+  const name = state.vendorOpen, v = VENDORS.find(x => x.name === name);
+  const runs = state.runs.filter(r => r.status === "done" && (r.vendorName === name || (v && r.vendorId === v.id)));
+  const val = runs.reduce((a, r) => a + (r.total || 0), 0), exc = runs.filter(r => r.decision && r.decision.outcome !== "approved").length;
+  const L = ledger(null), pos = v ? POS.filter(p => p.vendor === v.id) : [];
+  const close = () => { state.vendorOpen = null; render(); };
+  return [h("div", { class:"backdrop", onclick: close }), h("aside", { class:"drawer vdrawer", role:"dialog", "aria-modal":"true", "aria-label":name },
+    h("div", { class:"sec-h" }, h("div", { class:"row", style:"gap:12px;flex-wrap:nowrap;min-width:0" }, h("span", { class:"vtile", "aria-hidden":"true" }, initials(name)), h("div", { style:"min-width:0" }, h("h2", null, name), h("div", { class:"muted small" }, v ? v.id + " · " + v.category + " · Net " + v.terms : "Not in the vendor master"))), h("button", { class:"btn ghost sm", "aria-label":"Close", onclick: close }, "✕")),
+    h("div", { class:"vbody" },
+      v ? h("div", { class:"row" }, h("span", { class:"chip " + (v.status === "active" ? "approved" : "rejected") }, v.status === "active" ? "Active vendor" : "Blocked"), v.verified ? h("span", { class:"chip queued" }, "Bank change verified") : null, v.discount ? h("span", { class:"chip plain" }, v.discount.pct + "% if paid in " + v.discount.days + " days") : null)
+        : h("div", { class:"banner" }, "Invoices from this sender are returned until they complete vendor onboarding."),
+      h("div", { class:"vstats" }, [["Invoices", String(runs.length)], ["Value", usd0(val)], ["Exceptions", String(exc)]].map(([k, x]) => h("div", null, h("span", null, k), h("b", null, x)))),
+      runs.length ? h("div", null, h("div", { class:"eyebrow", style:"margin-bottom:4px" }, "Invoice value, last 14 days"), chartWithTip(seriesByDay(14, d => runsOn(d).filter(r => runs.includes(r)).reduce((a, r) => a + (r.total || 0), 0)), usd0)) : null,
+      v ? h("dl", { class:"vfacts" }, [["Bank on file", v.bankName + " ••" + v.bankLast4], ["Domain", v.domain], ["Call-back phone", v.phone], ["Tax ID", v.taxId], ["Tax rate", v.taxRate + "%"], ["Pays by", v.method]].map(([k, x]) => [h("dt", null, k), h("dd", null, x)])) : null,
+      pos.length ? h("div", null, h("div", { class:"eyebrow", style:"margin-bottom:8px" }, "Purchase orders"), h("ul", { class:"vpos" }, pos.map(p => { const rm = poRemaining(p, L), pc = Math.min(100, rm.billed / rm.value * 100);
+        return h("li", null, h("div", { class:"row", style:"justify-content:space-between" }, h("b", { class:"mono" }, p.po), h("span", { class:"muted small" }, p.status + " · " + usd0(rm.value) + " · " + p.buyer.split(" (")[0])), h("div", { class:"burn" }, h("div", { class:"track" }, h("span", { class:"b1", style:"width:" + pc.toFixed(1) + "%" })), h("span", { class:"muted small" }, Math.round(pc) + "% billed · " + usd0(Math.max(0, rm.remaining)) + " left"))); }))) : null,
+      runs.length ? h("div", null, h("div", { class:"eyebrow", style:"margin-bottom:6px" }, "Recent invoices"), h("ul", { class:"list panel" }, runs.slice(0, 8).map(r => h("li", null, h("a", { class:"li-btn", href:"#run-" + r.id, onclick: () => { state.vendorOpen = null; } }, h("span", { class:"t mono" }, r.invoiceNumber || r.fileName), h("span", { class:"num small" }, usd(r.total)), h("span", { class:"d" }, statusChip(r), " ", fmtTime(r.startedAt)))))))
+        : h("p", { class:"muted" }, "No invoices processed from this vendor yet.")))];
 }
 
 /* =====================================================================
