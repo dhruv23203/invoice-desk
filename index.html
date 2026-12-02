@@ -510,6 +510,74 @@ th{background:var(--surface);color:var(--faint);font-weight:500;font-size:12px}
 .tour{background:var(--accent-soft);border-color:rgba(31,63,119,.35)}
 @media (max-width: 1279px){ .rq{grid-template-columns:minmax(0,1fr)} .rq-list{position:static;max-height:300px} }
 @media (max-width: 900px){ .org span,.navgrp .gl{display:none} .nav,.navgrp{flex-direction:row} .greet h1{font-size:23px} }
+
+/* ---- Tabler-style theme: dark sidebar, sticky header, card dashboard ---- */
+:root{ --bg:#F4F6FA; --line:#E3E7ED; --raise:#F8FAFC; --side:#182033; --side-ink:#AEB8CA; --side-faint:#6F7B91; }
+.side{background:var(--side);border-right:0;color:var(--side-ink);padding-top:16px}
+.side .org b{color:#FFFFFF} .side .org span{color:var(--side-faint)}
+.side .org .logo{background:#FFFFFF;color:#182033}
+.navgrp .gl{color:var(--side-faint);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;font-weight:600}
+.side .nav a{color:var(--side-ink);border-radius:7px}
+.side .nav a:hover{background:rgba(255,255,255,.06);color:#FFFFFF}
+.side .nav a[aria-current="page"]{background:rgba(255,255,255,.11);color:#FFFFFF;box-shadow:none}
+.side .badge{background:rgba(255,255,255,.14);color:#FFFFFF}
+.side .nav a[aria-current="page"] .badge{background:#7EA4FF;color:#0E1628}
+.sidefoot-note{font-size:11.5px;color:var(--side-faint);padding:0 8px;line-height:1.6}
+.sidefoot-note b{color:var(--side-ink);font-weight:600}
+.main{padding-top:0}
+.topwrap{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(24px,env(safe-area-inset-right,0px))) 24px calc(-1 * max(24px,env(safe-area-inset-left,0px)));padding:10px max(24px,env(safe-area-inset-right,0px)) 10px max(24px,env(safe-area-inset-left,0px))}
+.topwrap .topbar{margin:0 auto}
+.pagehead h1{font-size:24px}
+.panel{border-color:var(--line);border-radius:10px;box-shadow:0 1px 2px rgba(24,32,51,.04)}
+.sec-h{padding:14px 18px}
+.kpis{gap:16px;background:none;border:0;border-radius:0;overflow:visible;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.kpi{border:1px solid var(--line);border-radius:10px;margin:0;padding:16px 18px;background:var(--surface);box-shadow:0 1px 2px rgba(24,32,51,.04);gap:8px}
+.kpi-top{display:flex;align-items:center;gap:10px}
+.kico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none}
+.kico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t-blue{background:#E8EEFB;color:#2A55B8} .t-green{background:#E3F4EA;color:#17784A} .t-amber{background:#FBF0DA;color:#9A5B00} .t-red{background:#FCE8E6;color:#B42318}
+.kpi .k{font-size:13px;color:var(--muted);font-weight:500}
+.kpi-mid{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-width:0}
+.kpi .v{font-size:25px;white-space:nowrap}
+.spark{width:96px;height:30px;flex:0 1 96px;min-width:44px}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:11px;font-weight:600;color:var(--faint);background:var(--raise)}
+.runs td{padding-top:11px;padding-bottom:11px}
+.btn{border-radius:8px}
+.btn.primary{box-shadow:0 1px 2px rgba(31,63,119,.25)}
+.chart-pad{padding:4px 12px 14px}
+.chart{width:100%;height:auto;display:block}
+.donut-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:14px 0 6px}
+.donut{width:132px;height:132px;flex:none}
+.dlegend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;flex:1;min-width:170px}
+.dlegend li{display:grid;grid-template-columns:12px minmax(0,1fr) auto 40px;gap:8px;align-items:center;font-size:13px}
+.dlegend i{width:10px;height:10px;border-radius:3px}
+.dlegend .pc{color:var(--faint);font-size:12px;text-align:right}
+.iconbtn{position:relative;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.iconbtn:hover{color:var(--ink);border-color:var(--faint)}
+.iconbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bdot{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#D63939;color:#FFFFFF;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px;border:2px solid #FFFFFF}
+.bell-wrap{position:relative}
+.bell-menu{position:absolute;right:0;top:calc(100% + 8px);width:min(380px,calc(100vw - 24px));max-height:460px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:40}
+.bell-menu .feed li.unread{background:var(--accent-soft)}
+.topbar .acct-wrap button.me{border:0;background:none;padding:3px 6px;width:auto;display:flex;align-items:center;gap:8px;border-radius:9px;box-shadow:none}
+.topbar .acct-wrap button.me:hover{background:var(--sunk)}
+.topbar .acct-wrap button.me .t{display:block}
+.topbar .acct-wrap .chev{transform:rotate(180deg)}
+.topbar .acct-menu{bottom:auto;top:calc(100% + 8px);left:auto;right:0;position:absolute}
+@media (max-width: 1100px){ .topbar .acct-wrap button.me > div{display:none} .topbar .acct-wrap .chev{display:none} }
+.signin{grid-template-columns:minmax(0,1fr) minmax(0,1fr);place-items:stretch;padding:0;background:var(--surface)}
+.signin-brand{background:var(--side);color:#E7ECF5;padding:48px clamp(24px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.signin-brand .org b{color:#FFFFFF} .signin-brand .org span{color:#93A0B8} .signin-brand .logo{background:#FFFFFF;color:#182033}
+.signin-brand h2{font-size:clamp(22px,2.6vw,31px);line-height:1.2;font-weight:650;max-width:22ch;color:#FFFFFF;letter-spacing:-.02em}
+.sb-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
+.sb-points li{display:flex;gap:12px;align-items:center;font-size:14.5px;color:#C9D2E2}
+.sbi{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
+.sbi svg{width:17px;height:17px;stroke:#9DB8FF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sb-stat{display:flex;align-items:baseline;gap:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;color:#93A0B8;font-size:13.5px}
+.sb-stat b{font-size:28px;color:#FFFFFF;font-weight:650}
+.signin > .signin-card{align-self:center;justify-self:center;margin:32px 20px;box-shadow:none;border:0;background:transparent}
+.panel > .empty::before, section.empty::before, .panel > div > .empty::before{content:"";display:block;width:120px;height:84px;margin:0 auto 12px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'><rect x='28' y='12' width='50' height='64' rx='6' fill='%23E6EBF3'/><rect x='40' y='4' width='50' height='64' rx='6' fill='%23FFFFFF' stroke='%23D3DAE6' stroke-width='1.5'/><rect x='48' y='15' width='24' height='4' rx='2' fill='%23C3CCDC'/><rect x='48' y='25' width='34' height='3' rx='1.5' fill='%23E1E6EF'/><rect x='48' y='32' width='30' height='3' rx='1.5' fill='%23E1E6EF'/><rect x='48' y='39' width='32' height='3' rx='1.5' fill='%23E1E6EF'/><rect x='48' y='46' width='22' height='3' rx='1.5' fill='%23E1E6EF'/><circle cx='88' cy='60' r='13' fill='%231F3F77'/><path d='M82 60l4 4 8-8' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat}
+@media (max-width: 900px){ .topwrap{position:static;margin-bottom:16px} .side .side-foot{display:none} .signin{grid-template-columns:minmax(0,1fr)} .signin-brand{padding:28px 20px;gap:14px} .sb-points,.sb-stat{display:none} }
 </style>
 
 <div id="app"></div>
@@ -664,6 +732,12 @@ const IC = {
   zoom:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/>',
   edit:'<path d="M4 20h4L20 8l-4-4L4 16z"/>',
   refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  bolt:'<path d="M13 3L4 14h7l-1 7 9-11h-7z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  calendar:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/>',
+  alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   chat:'<path d="M5 5h14v10H9l-4 4z"/>',
   check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
   pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
@@ -941,6 +1015,9 @@ function codeInvoice(ctx){
   return out;
 }
 const monthOf = d => (d || todayISO()).slice(0,7);
+/* Budget period: the month of the latest posted invoice (invoices are booked to the month they are dated), else this month */
+function budgetMonth(){ const ds = state.runs.filter(r => isPosted(r) && r.invoiceDate).map(r => r.invoiceDate).sort(); return monthOf(ds[ds.length - 1]); }
+const monthLabel = m => new Date(m + "-15T12:00:00").toLocaleDateString("en-US", { month:"long", year:"numeric" });
 function budgetImpact(run){
   const m = monthOf(run.invoiceDate), mine = {};
   for (const c of run.coding || []) if (DEPT_BUDGETS[c.dept] && c.dept !== "Finance") mine[c.dept] = (mine[c.dept]||0) + c.amount;
@@ -962,7 +1039,7 @@ const state = { view:"overview", runs:[], runsLoaded:false, runsError:null, live
   open:{}, filter:"all", q:"", sort:{ k:"startedAt", dir:-1 }, confirmClear:false, notes:{}, noteErr:null, edit:null, hl:null, page:{}, zoom:false,
   tour:null, rqTab:"open", draft:null, sim:null, simRunning:false,
   batches:[], memory:{}, vendorOverrides:{}, role: lsGet("invoice-desk-role", "clerk"), paySel:{}, payMethod:"ACH", payDate:null, verify:{},
-  ai:{ open:false, turns:[], busy:false, err:null }, cmd:{ open:false, q:"", i:0 }, rqSort:"due", cdraft:{}, help:false, aiPop:false, acctOpen:false, session: lsGet("invoice-desk-session", null) };
+  ai:{ open:false, turns:[], busy:false, err:null }, cmd:{ open:false, q:"", i:0 }, rqSort:"due", cdraft:{}, help:false, aiPop:false, acctOpen:false, bellOpen:false, bellSince:null, session: lsGet("invoice-desk-session", null) };
 const me = () => ROLES[state.role] || ROLES.clerk;
 const can = p => me().perms.includes(p);
 const actor = () => `${me().name} (${me().title})`;
@@ -1432,7 +1509,7 @@ function shell(){
     h("aside", { class:"side" },
       h("div", { class:"org" }, h("span", { class:"logo", "aria-hidden":"true" }, "N"), h("div", { style:"min-width:0" }, h("b", null, "Northfield Mfg."), h("span", null, "Invoice Desk · Payables"))),
       h("nav", { class:"nav", "aria-label":"Main" }, NAV_GROUPS.map(([g, keys]) => [g, keys.filter(allowedView)]).filter(([, keys]) => keys.length).map(([g, keys]) => h("div", { class:"navgrp" }, h("div", { class:"gl" }, g), keys.map(navItem)))),
-      h("div", { class:"side-foot" }, accountButton())),
+      h("div", { class:"side-foot" }, h("div", { class:"sidefoot-note" }, h("b", null, "Northfield Mfg."), h("br"), "Payables workspace · Policy v" + (policy.version || 1)))),
     h("main", { class:"main" }, topbar(), view()),
     state.ai.open ? aiDrawer() : null,
     state.cmd.open ? palette() : null,
@@ -1451,7 +1528,51 @@ function view(){
   if (v.startsWith("run-")) return viewRunDetail(v.slice(4));
   return viewOverview();
 }
-const kpi = (k, v, s, title) => h("div", { class:"kpi", title:title || null }, h("div", { class:"k" }, k), h("div", { class:"v" }, v), h("div", { class:"s" }, s));
+const SVGNS = "http://www.w3.org/2000/svg";
+const runsOn = d => state.runs.filter(r => r.status === "done" && String(r.startedAt || "").slice(0,10) === d);
+function seriesByDay(days, fn){ const out = []; for (let i = days - 1; i >= 0; i--){ const d = addDays(todayISO(), -i); out.push({ d, v: fn(d) }); } return out; }
+function sparkSvg(vals){
+  const w = 96, hh = 30, max = Math.max(1, ...vals), step = w / Math.max(1, vals.length - 1);
+  const pts = vals.map((v, i) => [i * step, hh - 3 - (v / max) * (hh - 7)]);
+  const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const sv = document.createElementNS(SVGNS, "svg"); sv.setAttribute("viewBox", "0 0 " + w + " " + hh); sv.setAttribute("class", "spark"); sv.setAttribute("aria-hidden", "true");
+  const last = pts[pts.length - 1];
+  sv.innerHTML = '<path d="' + line + " L" + w + " " + hh + " L0 " + hh + ' Z" style="fill:#E8EEFB"/><path d="' + line + '" style="fill:none;stroke:#2A55B8;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/><circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.6" style="fill:#2A55B8"/>';
+  return sv;
+}
+const KPI_META = { "Invoices processed":["inbox","blue","count"], "Straight-through":["bolt","green"], "Waiting on a person":["clock","amber"], "Clerk time saved":["clock","green"], "Avg time to decision":["clock","blue"], "Value approved":["check","green","value"], "Ready to pay":["pay","blue"], "Due in 7 days":["calendar","amber"], "Overdue":["alert","red"], "Discounts available":["tag","green"], "Paid":["check","green"], "Decisions correct":["check","green"], "Fields correct":["check","blue"], "Suite time":["clock","blue"], "Read by":["chat","blue"] };
+const kpi = (k, v, s, title) => {
+  const m = KPI_META[k] || ["chart","blue"];
+  const sp = m[2] && state.runs.length ? sparkSvg(seriesByDay(7, d => m[2] === "count" ? runsOn(d).length : runsOn(d).filter(isPosted).reduce((a, r) => a + (r.total || 0), 0)).map(x => x.v)) : null;
+  return h("div", { class:"kpi", title:title || null },
+    h("div", { class:"kpi-top" }, h("span", { class:"kico t-" + m[1] }, svgIcon(IC[m[0]] || IC.chart)), h("div", { class:"k" }, k)),
+    h("div", { class:"kpi-mid" }, h("div", { class:"v" }, v), sp),
+    h("div", { class:"s" }, s));
+};
+function niceMax(m){ const p = Math.pow(10, Math.floor(Math.log10(Math.max(1, m)))); for (const k of [1, 2, 2.5, 5, 10]) if (k * p >= m) return k * p; return 10 * p; }
+function areaChart(series, fmt){
+  const W = 1100, H = 230, L = 70, B = 30, T = 12, R = 16, n = series.length;
+  const top = niceMax(Math.max(1, ...series.map(x => x.v)));
+  const x = i => L + i * ((W - L - R) / Math.max(1, n - 1)), y = v => T + (H - T - B) * (1 - v / top);
+  const line = series.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.v).toFixed(1)).join(" ");
+  let g = "";
+  for (const f of [0, 0.5, 1]){ const yy = y(top * f).toFixed(1); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" style="stroke:#E3E7ED;stroke-width:1"/><text x="' + (L - 8) + '" y="' + (Number(yy) + 4) + '" text-anchor="end" style="fill:#8E9297;font-size:11px">' + fmt(top * f) + '</text>'; }
+  series.forEach((p, i) => { if (i % 3 === (n - 1) % 3){ const d = new Date(p.d + "T12:00:00"); g += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" style="fill:#8E9297;font-size:11px">' + d.toLocaleDateString("en-US", { month:"short", day:"numeric" }) + '</text>'; } });
+  const dots = series.map((p, i) => '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="' + (p.v ? 3.2 : 0) + '" style="fill:#FFFFFF;stroke:#2A55B8;stroke-width:2"><title>' + p.d + ": " + fmt(p.v) + '</title></circle><rect x="' + (x(i) - 12).toFixed(1) + '" y="' + T + '" width="24" height="' + (H - T - B) + '" style="fill:transparent"><title>' + p.d + ": " + fmt(p.v) + '</title></rect>').join("");
+  const sv = document.createElementNS(SVGNS, "svg"); sv.setAttribute("viewBox", "0 0 " + W + " " + H); sv.setAttribute("class", "chart"); sv.setAttribute("role", "img");
+  sv.setAttribute("aria-label", "Invoice value by day: " + series.filter(p => p.v).map(p => p.d + " " + fmt(p.v)).join(", "));
+  sv.innerHTML = '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A55B8" stop-opacity=".22"/><stop offset="1" stop-color="#2A55B8" stop-opacity="0"/></linearGradient></defs>' + g + '<path d="' + line + " L" + x(n - 1).toFixed(1) + " " + (H - B) + " L" + x(0).toFixed(1) + " " + (H - B) + ' Z" style="fill:url(#ag)"/><path d="' + line + '" style="fill:none;stroke:#2A55B8;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/>' + dots;
+  return sv;
+}
+function donutChart(mix, n){
+  const C = 2 * Math.PI * 42, col = { approved:"#17784A", review:"#C98A12", hold:"#D9631E", rejected:"#B42318" };
+  let off = 0, segs = "";
+  for (const m of mix.filter(m => m.n)){ const len = m.n / n * C, gap = mix.filter(z => z.n).length > 1 ? 2 : 0; segs += '<circle cx="60" cy="60" r="42" style="fill:none;stroke:' + col[m.k] + ';stroke-width:16" stroke-dasharray="' + Math.max(0.1, len - gap).toFixed(2) + " " + (C - len + gap).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 60 60)"><title>' + OUTCOME[m.k].short + ": " + m.n + '</title></circle>'; off += len; }
+  const sv = document.createElementNS(SVGNS, "svg"); sv.setAttribute("viewBox", "0 0 120 120"); sv.setAttribute("class", "donut"); sv.setAttribute("role", "img");
+  sv.setAttribute("aria-label", mix.map(m => m.n + " " + OUTCOME[m.k].short).join(", "));
+  sv.innerHTML = '<circle cx="60" cy="60" r="42" style="fill:none;stroke:#F0F2F6;stroke-width:16"/>' + segs + '<text x="60" y="58" text-anchor="middle" style="font-size:22px;font-weight:650;fill:#1A1C1E">' + n + '</text><text x="60" y="75" text-anchor="middle" style="font-size:10.5px;fill:#8E9297">invoices</text>';
+  return h("div", { class:"donut-wrap" }, sv, h("ul", { class:"dlegend" }, mix.map(m => h("li", null, h("i", { style:"background:" + col[m.k] }), h("span", null, OUTCOME[m.k].short), h("b", { class:"num" }, m.n), h("span", { class:"pc num" }, Math.round(m.n / Math.max(1, n) * 100) + "%")))));
+}
 function stats(){
   const runs = state.runs.filter(r => r.status === "done");
   const n = runs.length, stp = runs.filter(r => r.decision && r.decision.outcome === "approved" && !r.resolution).length;
@@ -1482,6 +1603,7 @@ function deskLine(){
 }
 function viewOverview(){
   const S = stats();
+  const mine = reviewLists().open;
   const feed = state.runs.flatMap(r => (r.audit || []).map(a => ({ ...a, run:r }))).sort((a,b) => Date.parse(b.at) - Date.parse(a.at)).slice(0,8);
   return h("div", { class:"page" },
     h("div", { class:"greet" },
@@ -1497,8 +1619,8 @@ function viewOverview(){
       kpi("Clerk time saved", S.n ? `~${S.saved} min` : "—", `Estimate: ${MANUAL_MINUTES} min to key and match one invoice by hand`, "Straight-through invoices save the full time; exceptions save about half, because the checking is already done.")),
     h("div", { class:"two" },
       h("section", { class:"panel" },
-        h("div", { class:"sec-h" }, h("h2", null, "Needs your attention"), S.open.length ? h("a", { href:"#review", class:"small" }, "Open review queue →") : null),
-        S.open.length ? h("ul", { class:"list" }, S.open.slice(0,5).map(r => h("li", null, h("a", { class:"li-btn", href:"#review-" + r.id },
+        h("div", { class:"sec-h" }, h("h2", null, "Needs your attention"), mine.length ? h("a", { href:"#review", class:"small" }, "Open review queue →") : null),
+        mine.length ? h("ul", { class:"list" }, mine.slice(0,5).map(r => h("li", null, h("a", { class:"li-btn", href:"#review-" + r.id },
           h("span", { class:"t" }, `${r.vendorName || "Unknown vendor"} · ${usd(r.total)}`), statusChip(r),
           h("span", { class:"d" }, `${topReason(r)} · ${r.invoiceNumber || r.fileName} · ${ago(r.finishedAt)}`)))))
         : h("div", { class:"empty" }, h("b", null, S.n ? "Nothing waiting on you" : "No invoices yet"), S.n ? "Every exception has been handled." : h("span", null, "Run the test invoices below to see how exceptions arrive here."))),
@@ -1926,19 +2048,21 @@ function viewDashboard(){
       kpi("Waiting on a person", String(S.open.length), usd(S.open.reduce((s,r) => s + (r.total||0), 0)) + " held or in review"),
       kpi("Avg time to decision", n ? (S.avg/1000).toFixed(1) + " s" : "—", "File in → decision out"),
       kpi("Value approved", usd0(S.approvedVal), "Including reviewer approvals")),
+    n ? h("section", { class:"panel" },
+      h("div", { class:"sec-h" }, h("div", null, h("h2", null, "Invoice value processed"), h("div", { class:"muted small" }, "Last 14 days, by the day each invoice came in")), h("span", { class:"chip plain" }, usd0(seriesByDay(14, d => runsOn(d).reduce((a, r) => a + (r.total || 0), 0)).reduce((a, p) => a + p.v, 0)) + " in 14 days")),
+      h("div", { class:"chart-pad" }, areaChart(seriesByDay(14, d => runsOn(d).reduce((a, r) => a + (r.total || 0), 0)), usd0))) : null,
     n ? h("div", { class:"two" },
       h("section", { class:"panel pad" },
         h("h2", null, "First-pass decisions"), h("p", { class:"muted small", style:"margin-top:2px" }, "What the system decided before any reviewer stepped in."),
-        h("div", { class:"mix", role:"img", "aria-label": mix.map(m => `${m.n} ${OUTCOME[m.k].short}`).join(", ") }, mix.filter(m => m.n).map(m => h("span", { title:`${OUTCOME[m.k].short}: ${m.n} (${Math.round(m.n/n*100)}%)`, style:`flex:${m.n};background:${color[m.k]}` }))),
-        h("div", { class:"legend" }, mix.map(m => h("span", null, h("i", { style:"background:" + color[m.k] }), `${OUTCOME[m.k].short} ${m.n}`))),
+        donutChart(mix, n),
         h("h2", { style:"margin:20px 0 10px" }, "Invoice value by vendor"),
         h("ul", { class:"bars" }, vrows.map(([k,v]) => h("li", { title:`${k}: ${usd(v.val)} across ${v.n} invoice(s), ${v.exc} exception(s)` }, h("span", { class:"lbl" }, h("span", null, k), h("span", { class:"muted" }, `${v.n} invoice${v.n>1?"s":""} · ${v.exc} exception${v.exc===1?"":"s"}`)), h("div", { class:"track" }, h("div", { class:"fill", style:`width:${Math.max(2, v.val/maxV*100)}%` })), h("span", { class:"val" }, usd0(v.val)))))),
       h("section", { class:"panel pad" },
         h("h2", null, "Top exception reasons"), h("p", { class:"muted small", style:"margin:4px 0 12px" }, "How many invoices each rule stopped. Fix these upstream: vendor data, PO hygiene, or policy."),
         top.length ? h("ul", { class:"bars" }, top.map(([k,c]) => h("li", { title:`${RULES[k] || k}: ${c} invoice(s)` }, h("span", { class:"lbl" }, h("span", null, RULES[k] || k)), h("div", { class:"track" }, h("div", { class:"fill", style:`width:${c/maxR*100}%` })), h("span", { class:"val" }, c)))) : h("p", { class:"muted" }, "No exceptions yet."))) : null,
     n ? h("section", { class:"panel pad" },
-      h("div", { class:"row", style:"justify-content:space-between;margin-bottom:12px" }, h("div", null, h("h2", null, "Budgets this month"), h("p", { class:"muted small", style:"margin-top:2px" }, "Posted spend, by the department its GL code belongs to, against the monthly budget.")), h("span", { class:"legend" }, h("span", null, h("i", { style:"background:var(--accent)" }), "Within budget"), h("span", null, h("i", { style:"background:var(--rev)" }), "Over 85%"), h("span", null, h("i", { style:"background:var(--bad)" }), "Over budget"))),
-      h("ul", { class:"bars" }, Object.entries(DEPT_BUDGETS).filter(([d]) => d !== "Finance").map(([d, b]) => { const sp = deptSpend(d, monthOf(), null), p = sp / b * 100;
+      h("div", { class:"row", style:"justify-content:space-between;margin-bottom:12px" }, h("div", null, h("h2", null, "Budgets · " + monthLabel(budgetMonth())), h("p", { class:"muted small", style:"margin-top:2px" }, "Posted spend, by the department its GL code belongs to, against the monthly budget.")), h("span", { class:"legend" }, h("span", null, h("i", { style:"background:var(--accent)" }), "Within budget"), h("span", null, h("i", { style:"background:var(--rev)" }), "Over 85%"), h("span", null, h("i", { style:"background:var(--bad)" }), "Over budget"))),
+      h("ul", { class:"bars" }, Object.entries(DEPT_BUDGETS).filter(([d]) => d !== "Finance").map(([d, b]) => { const sp = deptSpend(d, budgetMonth(), null), p = sp / b * 100;
         return h("li", { title:`${d}: ${usd(sp)} of ${usd(b)} (${Math.round(p)}%)` }, h("span", { class:"lbl" }, h("span", null, d), h("span", { class:"muted" }, `${usd0(sp)} of ${usd0(b)} · ${Math.round(p)}%${p > 100 ? " · over budget" : ""}`)), h("div", { class:"track" }, h("div", { class:"fill", style:`width:${Math.min(100, Math.max(p ? 2 : 0, p))}%;background:${p > 100 ? "var(--bad)" : p > 85 ? "var(--rev)" : "var(--accent)"}` })), h("span", { class:"val" }, Math.round(p) + "%")); }))) : null,
     h("section", { class:"panel" },
       h("div", { class:"toolbar" },
@@ -2214,7 +2338,7 @@ function localAnswer(q){
     return top.length ? "Rules that stopped the most invoices:\n" + top.map(([k,n]) => "- " + (RULES[k] || k) + ": " + n).join("\n") : "No rule has stopped an invoice yet.";
   }
   if (/budget|department|spend|over/.test(t)){
-    return "Spend this month against budget:\n" + Object.keys(DEPT_BUDGETS).filter(d => d !== "Finance").map(d => { const s = deptSpend(d, monthOf(), null); return "- " + d + ": " + usd0(s) + " of " + usd0(DEPT_BUDGETS[d]) + " (" + Math.round(s / DEPT_BUDGETS[d] * 100) + "%)" + (s > DEPT_BUDGETS[d] ? ", over budget" : ""); }).join("\n");
+    return "Spend this month against budget:\n" + Object.keys(DEPT_BUDGETS).filter(d => d !== "Finance").map(d => { const s = deptSpend(d, budgetMonth(), null); return "- " + d + ": " + usd0(s) + " of " + usd0(DEPT_BUDGETS[d]) + " (" + Math.round(s / DEPT_BUDGETS[d] * 100) + "%)" + (s > DEPT_BUDGETS[d] ? ", over budget" : ""); }).join("\n");
   }
   return "Without an AI connection I can answer from your data: what needs attention today, why a specific invoice was held (include its number), what you owe and when, which rules stop the most invoices, and budgets by department.";
 }
@@ -2232,7 +2356,7 @@ function aiContext(){
     vendors: VENDORS.map(v => ({ name:v.name, status:v.status, bank_on_file:`${v.bankName} ••${v.bankLast4}`, terms:`Net ${v.terms}${v.discount ? `, ${v.discount.pct}% if paid within ${v.discount.days} days` : ""}`, verified_bank_change: v.verified ? `${v.verified.prevBank} → ••${v.verified.bankLast4} by ${v.verified.by}` : null })),
     purchase_orders: POS.map(p => { const rm = poRemaining(p, L); return { po:p.po, vendor:vendorById(p.vendor).name, status:p.status, buyer:p.buyer, value:rm.value, billed:rm.billed, remaining:rm.remaining }; }),
     payment_batches: state.batches.map(b => ({ id:b.id, status:b.status, total:b.total, pay_date:b.payDate, method:b.method, invoices:b.runIds.length, prepared_by:b.preparedBy, approved_by:b.approvedBy || null })),
-    budgets_this_month: Object.keys(DEPT_BUDGETS).map(d => ({ dept:d, budget:DEPT_BUDGETS[d], spent:deptSpend(d, monthOf(), null) })),
+    budgets_this_month: Object.keys(DEPT_BUDGETS).map(d => ({ dept:d, budget:DEPT_BUDGETS[d], spent:deptSpend(d, budgetMonth(), null) })),
   };
 }
 async function askAI(q){
@@ -2309,12 +2433,13 @@ function palette(){
       h("div", { class:"foot" }, h("span", null, h("kbd", null, "↑"), h("kbd", null, "↓"), " move"), h("span", null, h("kbd", null, "Enter"), " open"), h("span", null, h("kbd", null, "Esc"), " close")))];
 }
 function topbar(){
-  return h("div", null,
+  return h("div", { class:"topwrap" },
   h("div", { class:"topbar" },
     h("button", { class:"cmdk-btn", onclick: openCmd, "aria-label":"Search and commands" }, svgIcon(IC.search), h("span", null, "Search invoices, vendors, POs, actions…"), h("kbd", null, "Ctrl K")),
     h("div", { class:"row" },
       aiStatus(),
-      h("button", { class:"btn", title:"Ask questions about your invoices, vendors and payments", onclick: () => { state.ai.open = !state.ai.open; render(); if (state.ai.open) requestAnimationFrame(() => { const el = document.getElementById("ai-q"); if (el) el.focus(); }); } }, svgIcon(IC.chat), "Ask a question"))));
+      notifications(),
+      h("button", { class:"btn", title:"Ask questions about your invoices, vendors and payments", onclick: () => { state.ai.open = !state.ai.open; render(); if (state.ai.open) requestAnimationFrame(() => { const el = document.getElementById("ai-q"); if (el) el.focus(); }); } }, svgIcon(IC.chat), "Ask a question"), accountButton())));
 }
 document.addEventListener("keydown", e => {
   const typing = e.target.closest && e.target.closest("input,textarea,select,[contenteditable]");
@@ -2343,7 +2468,7 @@ function briefing(){
   if (soon.length) items.push(["rev", soon.length, `${soon.length} approved invoice${soon.length>1?"s":""} due within 7 days · ${usd0(soon.reduce((s,p) => s + (p.r.total||0), 0))}`, "#payments", "Pay"]);
   const disc = pay.filter(p => payState(p.r) === "ready").map(p => ({ p, d:discountOf(p.r, today) })).filter(z => z.d && !z.d.missed).sort((a,b) => a.d.deadline < b.d.deadline ? -1 : 1)[0];
   if (disc) items.push(["ok", "$", `Pay ${disc.p.r.vendorName} ${disc.p.r.invoiceNumber} by ${disc.d.deadline} to save ${usd(disc.d.amount)}`, "#payments", "Schedule"]);
-  const over = Object.keys(DEPT_BUDGETS).map(d => ({ d, s:deptSpend(d, monthOf(), null) })).filter(z => z.s > DEPT_BUDGETS[z.d]);
+  const over = Object.keys(DEPT_BUDGETS).map(d => ({ d, s:deptSpend(d, budgetMonth(), null) })).filter(z => z.s > DEPT_BUDGETS[z.d]);
   for (const o of over) items.push(["hold", "!", `${o.d} is over its monthly budget: ${usd0(o.s)} of ${usd0(DEPT_BUDGETS[o.d])}`, "#dashboard", "See"]);
   return h("section", { class:"panel" },
     h("div", { class:"sec-h" }, h("div", null, h("h2", null, "On your desk"), h("div", { class:"muted small" }, "What needs " + me().name.split(" ")[0] + " today, as " + me().title)), true ? h("button", { class:"btn sm", onclick: () => { state.ai.open = true; askAI("What needs my attention today?"); } }, svgIcon(IC.chat), "Summarise my day") : null),
@@ -2440,7 +2565,7 @@ function aiStatus(){
       h("p", { class:"small" }, (caps.storeState === "shared" ? "History is shared with your team" : "History is saved in this browser") + " · Policy version " + (policy.version || 1)),
       h("div", { class:"row" }, can("admin") ? h("a", { class:"btn sm", href:"#accuracy", onclick: () => { state.aiPop = false; } }, "See measured accuracy") : null, h("button", { class:"btn ghost sm", onclick: () => { state.aiPop = false; render(); } }, "Close"))) : null);
 }
-document.addEventListener("click", () => { if (state.aiPop || state.acctOpen){ state.aiPop = false; state.acctOpen = false; render(); } });
+document.addEventListener("click", () => { if (state.aiPop || state.acctOpen || state.bellOpen){ state.aiPop = false; state.acctOpen = false; state.bellOpen = false; render(); } });
 (() => {
   const ov = h("div", { class:"dropov", hidden:true, "aria-hidden":"true" }, h("div", null, svgIcon(IC.upload), h("b", null, "Drop invoice PDFs to process them"), h("span", null, "Each one runs through all seven checks")));
   document.body.append(ov);
@@ -2516,6 +2641,21 @@ function gettingStarted(){
     h("ol", null, steps.map(([t, ok, go, cta]) => h("li", { class: ok ? "done" : "" }, h("span", null, h("span", { class:"ck" }, ok ? "✓" : ""), t), ok ? h("span", { class:"small" }, "Done") : h("button", { class:"btn sm", style:"align-self:flex-start", onclick: go }, cta)))));
 }
 
+/* ---- notifications bell ---- */
+function notifications(){
+  const key = "invoice-desk-seen-" + state.role, seen = lsGet(key, null);
+  const ev = state.runs.flatMap(r => (r.audit || []).map(a => ({ ...a, r }))).sort((a, b) => a.at < b.at ? 1 : -1).slice(0, 15);
+  const unread = ev.filter(e => !seen || e.at > seen).length;
+  const since = state.bellSince;
+  return h("div", { class:"bell-wrap" },
+    h("button", { class:"iconbtn", "aria-label":"Notifications" + (unread ? ", " + unread + " new" : ""), "aria-expanded": String(!!state.bellOpen), onclick: e => { e.stopPropagation(); state.bellOpen = !state.bellOpen; if (state.bellOpen){ state.bellSince = seen; lsSet(key, new Date().toISOString()); } render(); } },
+      svgIcon(IC.bell), unread && !state.bellOpen ? h("span", { class:"bdot" }, unread > 9 ? "9+" : String(unread)) : null),
+    state.bellOpen ? h("div", { class:"bell-menu", role:"dialog", "aria-label":"Notifications", onclick: e => e.stopPropagation() },
+      h("div", { class:"sec-h" }, h("h2", null, "Notifications"), h("span", { class:"muted small" }, ev.length ? "Latest activity" : "")),
+      ev.length ? h("ul", { class:"list feed" }, ev.map(e => h("li", { class: !since || e.at > since ? "unread" : "" }, avatar(actorOf(e.text), true), h("span", { style:"min-width:0" }, h("a", { href:"#run-" + e.r.id, onclick: () => { state.bellOpen = false; } }, e.r.invoiceNumber || e.r.fileName), " · ", e.text), h("span", { class:"when" }, ago(e.at)))))
+        : h("div", { class:"empty" }, "No notifications yet. Activity on invoices shows up here.")) : null);
+}
+
 /* =====================================================================
    ACCOUNTS — sign in, account menu, access
    ===================================================================== */
@@ -2549,6 +2689,11 @@ function accountButton(){
 }
 function signInScreen(){
   return h("main", { class:"signin" },
+    h("section", { class:"signin-brand", "aria-label":"About Invoice Desk" },
+      h("div", { class:"org", style:"padding:0" }, h("span", { class:"logo", "aria-hidden":"true" }, "N"), h("div", null, h("b", null, "Invoice Desk"), h("span", null, "for Northfield Mfg."))),
+      h("h2", null, "Every vendor invoice read, checked and decided, with the reasoning attached."),
+      h("ul", { class:"sb-points" }, [["inbox","Reads digital PDFs and phone scans"],["review","Matches POs, goods receipts and payment history"],["policy","Stops duplicates and bank-detail fraud"],["pay","Routes exceptions and payments to the right approver"]].map(([i, t]) => h("li", null, h("span", { class:"sbi" }, svgIcon(IC[i])), t))),
+      state.lastEval ? h("div", { class:"sb-stat" }, h("b", null, state.lastEval.outcomesOk + "/" + state.lastEval.n), h("span", null, "decisions correct on the test set, " + state.lastEval.fieldPct + "% of fields")) : null),
     h("div", { class:"signin-card" },
       h("div", { class:"org", style:"padding:0" }, h("span", { class:"logo", "aria-hidden":"true" }, "N"), h("div", null, h("b", null, "Northfield Mfg."), h("span", null, "Invoice Desk · Payables"))),
       h("h1", null, "Sign in"),
