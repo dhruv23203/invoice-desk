@@ -1,5 +1,9 @@
 # Invoice Desk — ASA Case Study, PS-1 (Invoice processing: PDF → decision)
 
+**Live app:** https://invoice-desk-xi.vercel.app (free, no login)
+
+**Measured accuracy** on the six test invoices: 6/6 decisions and 36/36 fields with Groq on the live site (18 s for all six); 6/6 and 100% with Claude inside claude.ai; 97% of fields with no AI at all.
+
 **Live process:** https://claude.ai/artifact/5bwPYBaFS5AdwQGNyDqxgZ
 (Private until you share it from the page's **Share** menu. Reviewers need access before they can open it.)
 
