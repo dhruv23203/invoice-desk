@@ -1003,9 +1003,64 @@ function dbStore(db){
   };
 }
 let policy = { ...DEFAULT_POLICY, version:1, updatedAt:null };
+/* deployed app: one shared history for every device (api/store), checked every few seconds */
+function serverStore(first){
+  let rev = first.rev, busy = false;
+  const byTime = k => (a, b) => (a[k] || "") < (b[k] || "") ? 1 : -1;
+  const apply = j => {
+    rev = j.rev;
+    state.runs = (j.runs || []).sort(byTime("startedAt")).slice(0, 300);
+    state.batches = (j.batches || []).sort(byTime("createdAt"));
+    for (const p of DOC_PATHS) applyDoc(p, j.docs ? j.docs[p] : null);
+    if (j.policy) policy = { ...DEFAULT_POLICY, ...j.policy };
+    for (const r of state.runs) if (state.live[r.id] && state.live[r.id].status === "done") delete state.live[r.id];
+    state.runsLoaded = true; state.runsError = null; render();
+  };
+  const pull = async () => {
+    if (busy) return; busy = true;
+    try { const r = await fetch("api/store?since=" + rev, { cache:"no-store" }); const j = await r.json(); if (r.ok && j.changed) apply(j); }
+    catch {} finally { busy = false; }
+  };
+  const post = async body => {
+    const r = await fetch("api/store", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok){ toast("Couldn't save to the shared history: " + (j.message || "HTTP " + r.status)); throw new Error(j.message || "store"); }
+    pull();
+  };
+  const upsert = (list, x) => [x, ...list.filter(y => y.id !== x.id)];
+  return {
+    kind:"shared",
+    async save(run){ state.runs = upsert(state.runs, run); render(); await post({ op:"saveRun", run }); },
+    async update(id, patch){ state.runs = state.runs.map(r => r.id === id ? { ...r, ...patch } : r); render(); await post({ op:"updateRun", id, patch }); },
+    async clear(){ state.runs = []; state.batches = []; for (const p of DOC_PATHS) applyDoc(p, null); render(); await post({ op:"clear" }); },
+    async savePolicy(p){ policy = p; render(); await post({ op:"savePolicy", policy:p }); },
+    async setDoc(path, d){ applyDoc(path, d); render(); await post({ op:"setDoc", path, doc:d }); },
+    async saveBatch(b){ state.batches = upsert(state.batches, b); render(); await post({ op:"saveBatch", batch:b }); },
+    async updateBatch(id, patch){ state.batches = state.batches.map(b => b.id === id ? { ...b, ...patch } : b); render(); await post({ op:"updateBatch", id, patch }); },
+    start(){
+      const local = lsGet(LS_RUNS, []);
+      if (!(first.runs || []).length && local.length){
+        // first device on the shared store brings the history it already has
+        const docs = {}; for (const p of DOC_PATHS) docs[p] = lsGet("invoice-desk:" + p, null);
+        apply({ ...first, runs:local, batches:lsGet(LS_BATCHES, []), policy:lsGet(LS_POLICY, null) || first.policy, docs });
+        post({ op:"import", runs:local, batches:lsGet(LS_BATCHES, []), policy:lsGet(LS_POLICY, null), docs }).catch(() => {});
+      } else apply(first);
+      setInterval(() => { if (document.visibilityState === "visible") pull(); }, 6000);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pull(); });
+      window.addEventListener("focus", pull);
+    },
+  };
+}
+async function probeServerStore(){
+  if (!/^https?:$/.test(location.protocol)) return null;
+  try { const r = await fetch("api/store", { cache:"no-store" }); if (!r.ok) return null; const j = await r.json(); return j && j.changed ? j : null; } catch { return null; }
+}
 const storeReady = (async () => {
   const db = await useCap("db");
-  if (db){ caps.store = dbStore(db); caps.storeState = "shared"; } else { caps.store = localStore; caps.storeState = "local"; }
+  const remote = db ? null : await probeServerStore();
+  if (db){ caps.store = dbStore(db); caps.storeState = "shared"; }
+  else if (remote){ caps.store = serverStore(remote); caps.storeState = "shared"; }
+  else { caps.store = localStore; caps.storeState = "local"; }
   caps.store.start(); render(); return caps.store;
 })();
 
