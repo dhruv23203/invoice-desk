@@ -60,7 +60,7 @@ Based on what Ramp, BILL, Stampli and Rossum lead with on their AP product pages
 | Feature | Inspired by | What it does here |
 |---|---|---|
 | **AI GL coding that learns** | Ramp "agent codes everything", BILL AI coding, Rossum learning from feedback | Every line gets a GL account and department. Sources, in order: a rule learned from a reviewer's correction, then the matched PO line, then a keyword rule, then the vendor default. Change a code and it's remembered for that vendor. Each invoice also shows a **balanced journal-entry preview** (Dr expense/tax, Cr AP). |
-| **Approval matrix + roles** | Ramp approval orchestration and permissions, BILL approval workflows | user switcher in the sidebar (demo): Alex (AP clerk), Priya (Controller), Jordan (CFO). A clerk can't approve exceptions above $10,000; they **escalate**. Every decision records who made it. |
+| **Sign-in, roles and access** | Ramp approval orchestration and permissions, BILL approval workflows | sign in as Alex (AP clerk), Priya (Controller) or Jordan (CFO); each sees only what their role allows (no Policy/Accuracy for clerks, approve buttons only for approvers): Alex (AP clerk), Priya (Controller), Jordan (CFO). A clerk can't approve exceptions above $10,000; they **escalate**. Every decision records who made it. |
 | **Bank-change verification** | Stampli "Finance verifies sensitive changes", BILL vendor validation | On a bank-mismatch hold, a Controller ticks through a **call-back checklist** (the number on file, not the invoice), names who confirmed, and updates the vendor master. The invoice re-checks and passes; the vendor card shows the verified change. |
 | **Payments** | Ramp and BILL batch payments, ACH/card/check/wire | Ready-to-pay list with due-date urgency and **early-pay discounts** (Acme 2/10, Delta 1/15), a **cash-going-out forecast** by week, and payment batches with **separation of duties**: whoever prepares a batch can't approve it, and batches over $50,000 need the CFO. Settlement is simulated. |
 | **Budgets** | Ramp Budgets | Monthly budget per department; each decision shows its budget impact; the dashboard shows spend vs budget. |
@@ -107,7 +107,7 @@ Based on what Ramp, BILL, Stampli and Rossum lead with on their AP product pages
 **Shortest version:** click **Guided demo** on the Process page and follow its banner. It runs each invoice in order and tells you what to point at. Use the beats below for the narration.
 
 **v3 power moves (great for the interview):**
-- Cobalt bank-change hold: switch **the sidebar user switcher → Priya (Controller)**, tick the call-back checklist, enter who confirmed, **Update vendor master & re-check**. It passes, with the audit trail to prove it.
+- Cobalt bank-change hold: open the account menu (bottom of the sidebar) → **Switch account → Priya Shah**, tick the call-back checklist, enter who confirmed, **Update vendor master & re-check**. It passes, with the audit trail to prove it.
 - **Payments**: as Alex, select all and **Create batch**; point out Alex can't approve his own batch; switch to Priya and **Approve & release**, then **Record bank confirmation**. Note the early-pay discount captured.
 - On Brightline, change the fuel surcharge GL from 6210 to 6200: "it learns this for next time."
 - Press **Ctrl+K** and type "acme"; then **Ask a question**: "What needs my attention today?"

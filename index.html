@@ -418,6 +418,36 @@ body{margin:0} [hidden]{display:none!important}
 .ring{width:40px;height:40px;flex:none}
 @media (max-width: 700px){ .life{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px} }
 
+/* ---- accounts and access ---- */
+.acct-wrap{position:relative}
+button.me{width:100%;cursor:pointer;text-align:left;font:inherit;color:inherit}
+button.me:hover{border-color:var(--faint)}
+.me .chev{color:var(--faint);font-size:15px;line-height:1;align-self:center;grid-column:3;grid-row:1}
+button.me{grid-template-columns:auto minmax(0,1fr) auto}
+.acct-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:40;width:290px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;display:flex;flex-direction:column;gap:2px}
+.acct-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:8px 8px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.acct-head b{display:block} .acct-head .muted{display:block;overflow:hidden;text-overflow:ellipsis}
+.role-pill{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.acct-sec{font-size:11.5px;color:var(--faint);font-weight:500;padding:8px 8px 2px}
+.perm-list{list-style:none;margin:0;padding:2px 8px 6px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.perm-list li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.acct-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:7px 8px;border-radius:8px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.acct-item:hover,.acct-item:focus-visible{background:var(--sunk)}
+.acct-item b{display:block;font-size:13px} .acct-item small{display:block;color:var(--muted);font-size:12px}
+.acct-item.signout{border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:10px;color:var(--muted)}
+.signin{min-height:100vh;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));background:var(--bg)}
+.signin-card{width:min(440px,100%);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;gap:14px}
+.signin-card h1{font-size:24px;margin-top:6px}
+.acct-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.acct-choice{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.acct-choice:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.acct-choice b{display:block} .acct-choice small{display:block;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+.waitnote{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.noaccess{max-width:520px;margin:40px auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;padding:32px 24px}
+.noaccess .lock{width:44px;height:44px;border-radius:12px;background:var(--sunk);display:grid;place-items:center}
+.noaccess .lock svg{width:22px;height:22px;stroke:var(--muted);fill:none;stroke-width:2}
+@media (max-width: 900px){ .side .side-foot{display:block;margin-left:auto;flex:none} .side button.me{padding:3px;border:0;background:none;grid-template-columns:auto} .side button.me > div,.side button.me .chev{display:none} .acct-menu{bottom:auto;top:calc(100% + 8px);left:auto;right:0;position:fixed;top:56px;right:12px} }
+
 /* ---- skin: professional and human ---- */
 body{font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
 .num{font-family:var(--sans);font-variant-numeric:tabular-nums}
@@ -511,9 +541,9 @@ const GL_KEYWORDS = [[/fuel|surcharge/i,"6210"],[/freight|ftl|truck|shipping|hau
 const DEPT_BUDGETS = { EHS:15000, Logistics:12000, IT:6000, Facilities:30000, Marketing:3000, Finance:5000 }; // monthly
 /* People in the demo. Separation of duties: whoever prepares a payment batch can't approve it. */
 const ROLES = {
-  clerk:{ id:"clerk", name:"Alex Chen", title:"AP clerk", perms:["review","prepare"] },
-  controller:{ id:"controller", name:"Priya Shah", title:"Controller", perms:["review","prepare","approveHigh","approvePayment","verifyBank","editPolicy"] },
-  cfo:{ id:"cfo", name:"Jordan Lee", title:"CFO", perms:["review","prepare","approveHigh","approvePayment","approvePaymentHigh","verifyBank","editPolicy"] },
+  clerk:{ id:"clerk", name:"Alex Chen", title:"AP clerk", email:"alex.chen@northfield.example", perms:["review","prepare"] },
+  controller:{ id:"controller", name:"Priya Shah", title:"Controller", email:"priya.shah@northfield.example", perms:["review","prepare","approveHigh","approvePayment","verifyBank","editPolicy","admin"] },
+  cfo:{ id:"cfo", name:"Jordan Lee", title:"CFO", email:"jordan.lee@northfield.example", perms:["review","prepare","approveHigh","approvePayment","approvePaymentHigh","verifyBank","editPolicy","admin"] },
 };
 const POS = [
   { po:"PO-2026-0398", vendor:"V-1001", date:"2026-09-30", status:"closed", buyer:"M. Alvarez (EHS)", lines:[
@@ -932,7 +962,7 @@ const state = { view:"overview", runs:[], runsLoaded:false, runsError:null, live
   open:{}, filter:"all", q:"", sort:{ k:"startedAt", dir:-1 }, confirmClear:false, notes:{}, noteErr:null, edit:null, hl:null, page:{}, zoom:false,
   tour:null, rqTab:"open", draft:null, sim:null, simRunning:false,
   batches:[], memory:{}, vendorOverrides:{}, role: lsGet("invoice-desk-role", "clerk"), paySel:{}, payMethod:"ACH", payDate:null, verify:{},
-  ai:{ open:false, turns:[], busy:false, err:null }, cmd:{ open:false, q:"", i:0 }, rqSort:"due", cdraft:{}, help:false, aiPop:false };
+  ai:{ open:false, turns:[], busy:false, err:null }, cmd:{ open:false, q:"", i:0 }, rqSort:"due", cdraft:{}, help:false, aiPop:false, acctOpen:false, session: lsGet("invoice-desk-session", null) };
 const me = () => ROLES[state.role] || ROLES.clerk;
 const can = p => me().perms.includes(p);
 const actor = () => `${me().name} (${me().title})`;
@@ -1384,14 +1414,16 @@ function draw(){
   paintHighlights();
 }
 const NAV = [["overview","Home","home"],["process","Upload & process","inbox"],["review","Review","review"],["payments","Payments","pay"],["dashboard","Reports","chart"],["vendors","Vendors & POs","vendors"],["policy","Policy","policy"],["accuracy","Accuracy","check"]];
-const NAV_GROUPS = [["Work", ["overview","process","review"]], ["Money", ["payments","dashboard"]], ["Setup", ["vendors","policy","accuracy"]]];
+const NAV_GROUPS = [["Work", ["overview","process","review"]], ["Money", ["payments","dashboard"]], ["Records", ["vendors"]], ["Admin", ["policy","accuracy"]]];
+const allowedView = k => (k === "policy" || k === "accuracy") ? can("admin") : true;
 function initials(n){ return String(n || "?").split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join("").toUpperCase(); }
 function avatar(name, sm){ if (!name) return h("span", { class:"av sys" + (sm ? " sm" : ""), title:"Invoice Desk (automatic)", "aria-hidden":"true" }, "ID"); let x = 0; for (const c of name) x = (x*31 + c.charCodeAt(0)) >>> 0; return h("span", { class:"av c" + (x%6+1) + (sm ? " sm" : ""), title:name, "aria-hidden":"true" }, initials(name)); }
 function actorOf(text){ const r = Object.values(ROLES).find(r => String(text).startsWith(r.name)); return r ? r.name : null; }
 function greetingText(){ const hr = new Date().getHours(); return hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening"; }
 function currentNav(){ const v = state.view; if (v.startsWith("run-")) return "dashboard"; if (v.startsWith("review")) return "review"; return v; }
 function shell(){
-  const open = state.runs.filter(isOpen).length;
+  if (!state.session) return signInScreen();
+  const open = reviewLists().open.length;
   const ai = caps.sampleState === "on" ? ["on", AI() + (caps.images ? " reading text and scans" : " reading text")] : caps.sampleState === "wait" ? ["", "Connecting to AI"] : ["off", caps.sampleState === "declined" ? "AI declined, using parser + OCR" : "No AI, using parser + OCR"];
   const st = caps.storeState === "shared" ? ["on","History shared with your team"] : caps.storeState === "wait" ? ["","Loading history"] : ["off","History saved in this browser"];
   const navItem = k => { const [, l, i] = NAV.find(n => n[0] === k); const n = k === "review" ? open : k === "payments" ? state.batches.filter(b => canApproveBatch(b)[0]).length : 0;
@@ -1399,12 +1431,8 @@ function shell(){
   return h("div", { class:"shell" },
     h("aside", { class:"side" },
       h("div", { class:"org" }, h("span", { class:"logo", "aria-hidden":"true" }, "N"), h("div", { style:"min-width:0" }, h("b", null, "Northfield Mfg."), h("span", null, "Invoice Desk · Payables"))),
-      h("nav", { class:"nav", "aria-label":"Main" }, NAV_GROUPS.map(([g, keys]) => h("div", { class:"navgrp" }, h("div", { class:"gl" }, g), keys.map(navItem)))),
-      h("div", { class:"side-foot" },
-        h("div", { class:"me" }, avatar(me().name), h("div", { style:"min-width:0" }, h("b", null, me().name), h("span", { class:"t" }, me().title)),
-          h("label", { class:"sr", for:"role-sel" }, "Switch user for the demo"),
-          h("select", { id:"role-sel", title:"Demo only: see the app as another person", onchange: e => setRole(e.target.value) }, Object.values(ROLES).map(r => h("option", { value:r.id, selected: r.id === state.role ? true : null }, r.id === state.role ? "Switch user (demo)" : r.name + ", " + r.title)))),
-        h("div", { class:"sys" }, h("div", null, h("i", { class:ai[0] }), ai[1]), h("div", null, h("i", { class:st[0] }), st[1]), h("div", null, h("i", { class:"on" }), h("a", { href:"#policy" }, "Policy version " + (policy.version || 1)))))),
+      h("nav", { class:"nav", "aria-label":"Main" }, NAV_GROUPS.map(([g, keys]) => [g, keys.filter(allowedView)]).filter(([, keys]) => keys.length).map(([g, keys]) => h("div", { class:"navgrp" }, h("div", { class:"gl" }, g), keys.map(navItem)))),
+      h("div", { class:"side-foot" }, accountButton())),
     h("main", { class:"main" }, topbar(), view()),
     state.ai.open ? aiDrawer() : null,
     state.cmd.open ? palette() : null,
@@ -1412,6 +1440,7 @@ function shell(){
 }
 function view(){
   const v = state.view;
+  if (!allowedView(v)) return noAccess(v);
   if (v === "process") return viewProcess();
   if (v === "review" || v.startsWith("review-")) return viewReview(v.startsWith("review-") ? v.slice(7) : null);
   if (v === "dashboard") return viewDashboard();
@@ -1457,7 +1486,7 @@ function viewOverview(){
   return h("div", { class:"page" },
     h("div", { class:"greet" },
       h("div", null, h("h1", null, greetingText() + ", " + me().name.split(" ")[0]), h("p", null, deskLine()),
-        state.lastEval ? h("a", { href:"#accuracy", class:"small", style:"display:inline-block;margin-top:6px;text-decoration:none;color:var(--muted)" }, "Last accuracy check: " + state.lastEval.outcomesOk + " of " + state.lastEval.n + " decisions and " + state.lastEval.fieldPct + "% of fields correct, " + fmtTime(state.lastEval.at)) : null),
+        state.lastEval ? h(can("admin") ? "a" : "span", { href: can("admin") ? "#accuracy" : null, class:"small", style:"display:inline-block;margin-top:6px;text-decoration:none;color:var(--muted)" }, "Last accuracy check: " + state.lastEval.outcomesOk + " of " + state.lastEval.n + " decisions and " + state.lastEval.fieldPct + "% of fields correct, " + fmtTime(state.lastEval.at)) : null),
       h("div", { class:"row" }, h("button", { class:"btn", onclick: () => { state.tour = { i:0 }; location.hash = "#process"; render(); } }, "Guided demo"), h("button", { class:"btn primary", onclick: pickFiles }, svgIcon(IC.upload), "Upload invoices"))),
     briefing(),
     gettingStarted(),
@@ -1610,6 +1639,7 @@ function actionBar(run, opts){
     h("b", null, res.action === "approve" ? "Approved and posted" : "Rejected"), h("span", { class:"muted" }, (res.by ? "by " + res.by + " · " : "") + fmtTime(res.at)),
     res.note ? h("span", { class:"muted" }, "· “" + res.note + "”") : null,
     h("button", { class:"btn ghost sm", onclick: () => resolve(run, null) }, "Undo")));
+  if (res && res.action === "escalated" && !can("approveHigh")) return h("div", { class:"actionbar" }, h("div", { class:"resolved" }, statusChip(run), h("span", { class:"muted" }, (res.by ? res.by + " · " : "") + fmtTime(res.at) + (res.note ? " · “" + res.note + "”" : ""))), h("div", { class:"waitnote" }, avatar(ROLES.controller.name, true), h("span", { class:"small" }, "Waiting for Priya Shah (Controller) to approve or reject it.")));
   const nid = "note-" + run.id;
   const overLimit = (run.total || 0) > policy.clerkApprovalLimit && !can("approveHigh");
   const bankIssue = d.reasons.some(r => r.rule === "bank-mismatch" || r.rule === "bank-change") && run.vendorId && vendorById(run.vendorId);
@@ -1618,9 +1648,9 @@ function actionBar(run, opts){
     res ? h("div", { class:"resolved" }, statusChip(run), h("span", { class:"muted" }, `${res.by ? res.by + " · " : ""}${fmtTime(res.at)}${res.note ? " · “" + res.note + "”" : ""}`)) : null,
     bankIssue ? verifyPanel(run) : null,
     h("textarea", { class:"note" + (state.noteErr === run.id ? " err" : ""), id:nid, "aria-label":"Reason for your decision", placeholder:"Reason (required to approve, reject or escalate), e.g. Buyer approved the surcharge by email", oninput: e => { state.notes[run.id] = e.target.value; if (state.noteErr){ state.noteErr = null; e.target.classList.remove("err"); } } }, state.notes[run.id] || ""),
-    overLimit ? h("div", { class:"banner info small" }, `${usd(run.total)} is above your ${usd0(policy.clerkApprovalLimit)} approval limit. Escalate it to a Controller, or switch role at the top of the page.`) : null,
+    overLimit ? h("div", { class:"banner info small" }, `${usd(run.total)} is above your ${usd0(policy.clerkApprovalLimit)} approval limit, so it goes to a Controller for approval.`) : null,
     h("div", { class:"row" },
-      overLimit ? (res && res.action === "escalated" ? null : h("button", { class:"btn primary", onclick: () => resolve(run, "escalated") }, "Escalate to Controller"))
+      (overLimit || (bankIssue && !can("verifyBank"))) ? (res && res.action === "escalated" ? null : h("button", { class:"btn primary", onclick: () => resolve(run, "escalated") }, "Escalate to Controller"))
         : h("button", { class: bankIssue ? "btn" : "btn primary", onclick: () => resolve(run, "approve") }, bankIssue ? "Approve anyway & post" : "Approve & post"),
       h("button", { class:"btn danger", onclick: () => resolve(run, "reject") }, bankIssue ? "Reject as suspected fraud" : "Reject"),
       res && res.action === "waiting" ? null : h("button", { class:"btn", onclick: () => resolve(run, "waiting") }, "Request info from vendor")));
@@ -1630,7 +1660,7 @@ function verifyPanel(run){
   const v = vendorById(run.vendorId), x = run.extracted || {};
   if (!x.bank_account_last4 || (v.verified && v.verified.bankLast4 === x.bank_account_last4)) return null;
   const f = state.verify[run.id] = state.verify[run.id] || { called:false, confirmed:false, contact:"" };
-  if (!can("verifyBank")) return h("div", { class:"verify" }, h("b", null, "Bank change verification"), h("span", { class:"muted small" }, `Only a Controller or CFO can change ${v.name}'s bank details. Escalate, or switch role to verify by call-back.`));
+  if (!can("verifyBank")) return h("div", { class:"verify" }, h("b", null, "Bank change verification"), h("span", { class:"muted small" }, `Only a Controller or CFO can change ${v.name}'s bank details. Escalate it and they'll verify the change by calling the vendor.`));
   const ready = f.called && f.confirmed && f.contact.trim().length > 1;
   return h("div", { class:"verify" },
     h("div", { class:"row", style:"justify-content:space-between" }, h("b", null, "Verify the bank change by call-back"), h("span", { class:"muted small mono" }, `••${v.bankLast4} → ••${x.bank_account_last4}`)),
@@ -1826,8 +1856,8 @@ function saveEdit(){
 function reviewLists(){
   const done = state.runs.filter(r => r.status === "done" && r.decision && r.decision.outcome !== "approved");
   return {
-    open: sortQueue(done.filter(r => (r.decision.outcome === "review" || r.decision.outcome === "hold") && (!r.resolution || r.resolution.action === "escalated"))),
-    waiting: sortQueue(done.filter(r => r.resolution && r.resolution.action === "waiting")),
+    open: sortQueue(done.filter(r => (r.decision.outcome === "review" || r.decision.outcome === "hold") && (!r.resolution || (r.resolution.action === "escalated" && can("approveHigh"))))),
+    waiting: sortQueue(done.filter(r => r.resolution && (r.resolution.action === "waiting" || (r.resolution.action === "escalated" && !can("approveHigh"))))),
     resolved: done.filter(r => finalRes(r) || (r.decision.outcome === "rejected" && !r.resolution)),
   };
 }
@@ -2041,9 +2071,9 @@ const defaultPayDate = () => addDays(todayISO(), 1);
 function payables(){ return state.runs.filter(r => isPosted(r) && payState(r) !== "paid").map(r => ({ r, due:dueOf(r) })).sort((a,b) => String(a.due || "9999") < String(b.due || "9999") ? -1 : 1); }
 function canApproveBatch(b){
   if (b.status !== "pending") return [false, ""];
-  if (b.preparedRole === state.role) return [false, "You prepared this batch, so someone else must approve it (separation of duties)."];
-  if (b.needs === "cfo" && !can("approvePaymentHigh")) return [false, `Over ${usd0(policy.cfoPaymentLimit)}: only the CFO can release it.`];
-  if (!can("approvePayment")) return [false, "AP clerks can prepare batches but not release them. Switch to the Controller or CFO."];
+  if (b.needs === "cfo" && !can("approvePaymentHigh")) return [false, `Over ${usd0(policy.cfoPaymentLimit)}, so it's waiting for Jordan Lee (CFO).`];
+  if (!can("approvePayment")) return [false, `Waiting for ${b.needs === "cfo" ? "Jordan Lee (CFO)" : "Priya Shah (Controller)"} to release it.`];
+  if (b.preparedRole === state.role) return [false, "You prepared this batch, so a different approver must release it."];
   return [true, ""];
 }
 function viewPayments(){
@@ -2113,10 +2143,10 @@ function batchCard(b){
       h("div", { class:"done" }, h("b", null, "Prepared"), b.preparedBy),
       h("div", { class: b.approvedBy ? "done" : "" }, h("b", null, b.status === "rejected" ? "Rejected" : "Approved"), b.approvedBy || b.rejectedBy || (b.needs === "cfo" ? "Needs CFO" : "Needs Controller")),
       h("div", { class: b.status === "paid" ? "done" : "" }, h("b", null, "Paid"), b.paidAt ? fmtTime(b.paidAt) : "—")),
-    b.status === "pending" ? h("div", { class:"row" },
-      h("button", { class:"btn primary sm", disabled: !ok, title: why || null, onclick: () => decideBatch(b, "approve") }, "Approve & release"),
-      h("button", { class:"btn danger sm", disabled: !can("approvePayment") || b.preparedRole === state.role, onclick: () => decideBatch(b, "reject") }, "Reject"),
-      why ? h("span", { class:"muted small" }, why) : null) : null,
+    b.status === "pending" ? (ok ? h("div", { class:"row" },
+      h("button", { class:"btn primary sm", onclick: () => decideBatch(b, "approve") }, "Approve & release"),
+      h("button", { class:"btn danger sm", onclick: () => decideBatch(b, "reject") }, "Reject"))
+      : h("div", { class:"waitnote" }, avatar(b.preparedRole === state.role && can("approvePayment") ? (b.needs === "cfo" || state.role === "controller" ? ROLES.cfo.name : ROLES.controller.name) : b.needs === "cfo" ? ROLES.cfo.name : ROLES.controller.name, true), h("span", { class:"small" }, why))) : null,
     b.status === "approved" ? h("div", { class:"row" }, h("button", { class:"btn ok sm", onclick: () => settleBatch(b) }, "Record bank confirmation"), h("span", { class:"muted small" }, "Simulated settlement")) : null);
 }
 async function createBatch(){
@@ -2249,21 +2279,22 @@ function aiDrawer(){
    ===================================================================== */
 function cmdItems(){
   const items = [];
-  for (const [k,l] of NAV) items.push({ grp:"Go to", label:l, sub:"Page", go:() => { location.hash = "#" + k; } });
+  for (const [k,l] of NAV) if (allowedView(k)) items.push({ grp:"Go to", label:l, sub:"Page", go:() => { location.hash = "#" + k; } });
   items.push({ grp:"Actions", label:"Upload invoices", sub:"Choose PDFs", go:pickFiles });
   items.push({ grp:"Actions", label:"Run all 6 test invoices", sub:"Batch", go:() => runSamples(SAMPLES) });
   items.push({ grp:"Actions", label:"Start the guided demo", sub:"Walkthrough", go:() => { state.tour = { i:0 }; location.hash = "#process"; render(); } });
   items.push({ grp:"Actions", label:"Ask Invoice Desk", sub:"AI assistant", go:() => { state.ai.open = true; render(); } });
   items.push({ grp:"Actions", label:"Export runs as CSV", sub:"Reports", go:exportCsv });
   items.push({ grp:"Actions", label:"Keyboard shortcuts", sub:"?", go:() => { state.help = true; render(); } });
-  for (const r of Object.values(ROLES)) if (r.id !== state.role) items.push({ grp:"Actions", label:`Act as ${r.name}`, sub:r.title, go:() => setRole(r.id) });
+  for (const r of Object.values(ROLES)) if (r.id !== state.role) items.push({ grp:"Account", label:`Switch account to ${r.name}`, sub:r.title, go:() => switchAccount(r.id) });
+  items.push({ grp:"Account", label:"Sign out", sub:me().name, go:signOut });
   for (const r of state.runs.filter(r => r.status === "done")) items.push({ grp:"Invoices", label:r.invoiceNumber || r.fileName, sub:`${r.vendorName || "Unknown"} · ${usd(r.total)} · ${OUTCOME[outcomeOf(r)].short}`, go:() => { location.hash = "#run-" + r.id; } });
   for (const v of VENDORS) items.push({ grp:"Vendors", label:v.name, sub:`${v.id} · ${v.status}`, go:() => { location.hash = "#vendors"; } });
   for (const p of POS) items.push({ grp:"Purchase orders", label:p.po, sub:`${vendorById(p.vendor).name} · ${p.status}`, go:() => { location.hash = "#vendors"; } });
   const q = state.cmd.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return items.filter(it => q.every(w => (it.label + " " + it.sub + " " + it.grp).toLowerCase().includes(w))).slice(0, 40);
 }
-function setRole(id){ state.role = id; lsSet("invoice-desk-role", id); toast(`Now acting as ${me().name}, ${me().title}`); render(); }
+function setRole(id){ switchAccount(id); }
 function openCmd(){ state.cmd = { open:true, q:"", i:0 }; render(); requestAnimationFrame(() => { const el = document.getElementById("cmd-q"); if (el) el.focus(); }); }
 function runCmd(it){ state.cmd.open = false; render(); it.go(); }
 function palette(){
@@ -2406,9 +2437,10 @@ function aiStatus(){
     state.aiPop ? h("div", { class:"aipop", role:"dialog", "aria-label":"How invoices are read", onclick: e => e.stopPropagation() },
       h("b", null, on ? "Reading with " + AI() : wait ? "Checking for an AI connection" : "Offline mode"),
       h("p", null, on ? (caps.remote ? "Invoices are read by " + AI() + " through this app's server" + models + "." : "Invoices are read by Claude, built into claude.ai.") + " AI only reads documents; fixed rules make every decision." : "No AI is connected right now. Digital PDFs are read by the built-in parser, scans by in-browser OCR, and questions are answered from your data. Every check and decision works the same."),
-      h("div", { class:"row" }, h("a", { class:"btn sm", href:"#accuracy", onclick: () => { state.aiPop = false; } }, "See measured accuracy"), h("button", { class:"btn ghost sm", onclick: () => { state.aiPop = false; render(); } }, "Close"))) : null);
+      h("p", { class:"small" }, (caps.storeState === "shared" ? "History is shared with your team" : "History is saved in this browser") + " · Policy version " + (policy.version || 1)),
+      h("div", { class:"row" }, can("admin") ? h("a", { class:"btn sm", href:"#accuracy", onclick: () => { state.aiPop = false; } }, "See measured accuracy") : null, h("button", { class:"btn ghost sm", onclick: () => { state.aiPop = false; render(); } }, "Close"))) : null);
 }
-document.addEventListener("click", () => { if (state.aiPop){ state.aiPop = false; render(); } });
+document.addEventListener("click", () => { if (state.aiPop || state.acctOpen){ state.aiPop = false; state.acctOpen = false; render(); } });
 (() => {
   const ov = h("div", { class:"dropov", hidden:true, "aria-hidden":"true" }, h("div", null, svgIcon(IC.upload), h("b", null, "Drop invoice PDFs to process them"), h("span", null, "Each one runs through all seven checks")));
   document.body.append(ov);
@@ -2471,9 +2503,9 @@ function gettingStarted(){
   const steps = [
     ["Process the six test invoices", state.runs.length >= 3, () => runSamples(SAMPLES), "Run them"],
     ["Decide on an exception", state.runs.some(r => finalRes(r)), () => { location.hash = "#review"; }, "Open Review"],
-    ["Release a payment batch", state.batches.some(b => b.status === "approved" || b.status === "paid"), () => { location.hash = "#payments"; }, "Open Payments"],
-    ["Test a policy change", !!lsGet("invoice-desk-sim-done", false), () => { location.hash = "#policy"; }, "Open Policy"],
-    ["Check measured accuracy", !!state.lastEval, () => { location.hash = "#accuracy"; }, "Open Accuracy"],
+    ["Prepare a payment batch", state.batches.length > 0, () => { location.hash = "#payments"; }, "Open Payments"],
+    ["Release it as the Controller", state.batches.some(b => b.status === "approved" || b.status === "paid"), () => { if (!can("approvePayment")) switchAccount("controller"); location.hash = "#payments"; }, can("approvePayment") ? "Open Payments" : "Switch to Priya"],
+    ["Check measured accuracy", !!state.lastEval, () => { if (!can("admin")) switchAccount("controller"); location.hash = "#accuracy"; }, can("admin") ? "Open Accuracy" : "Switch to Priya"],
   ];
   const done = steps.filter(z => z[1]).length;
   if (done === steps.length) return null;
@@ -2482,6 +2514,56 @@ function gettingStarted(){
       h("div", { class:"row", style:"gap:12px;flex-wrap:nowrap" }, ring(done / steps.length), h("div", null, h("h2", null, "Get to know Invoice Desk"), h("div", { class:"muted small" }, done + " of " + steps.length + " done · about five minutes"))),
       h("button", { class:"btn ghost sm", onclick: () => { lsSet("invoice-desk-gs-hidden", true); render(); } }, "Hide")),
     h("ol", null, steps.map(([t, ok, go, cta]) => h("li", { class: ok ? "done" : "" }, h("span", null, h("span", { class:"ck" }, ok ? "✓" : ""), t), ok ? h("span", { class:"small" }, "Done") : h("button", { class:"btn sm", style:"align-self:flex-start", onclick: go }, cta)))));
+}
+
+/* =====================================================================
+   ACCOUNTS — sign in, account menu, access
+   ===================================================================== */
+function switchAccount(id){
+  if (!ROLES[id]) return;
+  state.acctOpen = false; state.role = id; state.session = id;
+  lsSet("invoice-desk-role", id); lsSet("invoice-desk-session", id);
+  if (!allowedView(state.view)) location.hash = "#overview";
+  toast("Signed in as " + me().name + ", " + me().title);
+  render();
+}
+function signOut(){ state.acctOpen = false; state.session = null; lsSet("invoice-desk-session", null); state.ai.open = false; state.cmd.open = false; render(); }
+function permLines(){
+  const p = [can("approveHigh") ? "Approve exceptions of any amount" : "Approve exceptions up to " + usd0(policy.clerkApprovalLimit) + ", escalate the rest"];
+  p.push(can("approvePaymentHigh") ? "Release any payment batch" : can("approvePayment") ? "Release payment batches up to " + usd0(policy.cfoPaymentLimit) : "Prepare payment batches for approval");
+  if (can("verifyBank")) p.push("Verify vendor bank-detail changes");
+  if (can("editPolicy")) p.push("Change policy and run accuracy checks");
+  return p;
+}
+function accountButton(){
+  return h("div", { class:"acct-wrap" },
+    h("button", { class:"me", "aria-haspopup":"menu", "aria-expanded": String(!!state.acctOpen), "aria-label":"Account: " + me().name + ", " + me().title, onclick: e => { e.stopPropagation(); state.acctOpen = !state.acctOpen; render(); } },
+      avatar(me().name), h("div", { style:"min-width:0" }, h("b", null, me().name), h("span", { class:"t" }, me().title)), h("span", { class:"chev", "aria-hidden":"true" }, "⌃")),
+    state.acctOpen ? h("div", { class:"acct-menu", role:"menu", onclick: e => e.stopPropagation() },
+      h("div", { class:"acct-head" }, avatar(me().name), h("div", { style:"min-width:0" }, h("b", null, me().name), h("span", { class:"muted small" }, me().email), h("span", { class:"role-pill" }, me().title))),
+      h("div", { class:"acct-sec" }, "What you can do"),
+      h("ul", { class:"perm-list" }, permLines().map(t => h("li", null, t))),
+      h("div", { class:"acct-sec" }, "Switch account"),
+      Object.values(ROLES).filter(r => r.id !== state.role).map(r => h("button", { class:"acct-item", role:"menuitem", onclick: () => switchAccount(r.id) }, avatar(r.name, true), h("span", { style:"min-width:0" }, h("b", null, r.name), h("small", null, r.title + " · " + r.email)))),
+      h("button", { class:"acct-item signout", role:"menuitem", onclick: signOut }, "Sign out")) : null);
+}
+function signInScreen(){
+  return h("main", { class:"signin" },
+    h("div", { class:"signin-card" },
+      h("div", { class:"org", style:"padding:0" }, h("span", { class:"logo", "aria-hidden":"true" }, "N"), h("div", null, h("b", null, "Northfield Mfg."), h("span", null, "Invoice Desk · Payables"))),
+      h("h1", null, "Sign in"),
+      h("p", { class:"muted" }, "Choose your account. What you see and can approve depends on your role."),
+      h("div", { class:"acct-list" }, Object.values(ROLES).map(r => h("button", { class:"acct-choice", onclick: () => switchAccount(r.id) },
+        avatar(r.name), h("span", { style:"min-width:0;flex:1" }, h("b", null, r.name), h("small", null, r.email)), h("span", { class:"role-pill", style:"margin:0" }, r.title)))),
+      h("p", { class:"muted small" }, "Demo workspace with three sample team members, so no password is needed.")));
+}
+function noAccess(v){
+  const name = v === "policy" ? "Policy" : v === "accuracy" ? "Accuracy" : "This page";
+  return h("div", { class:"page" }, h("section", { class:"panel noaccess" },
+    h("span", { class:"lock" }, svgIcon('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')),
+    h("h1", { style:"font-size:20px" }, name + " is for Controllers and the CFO"),
+    h("p", { class:"muted" }, "You're signed in as " + me().name + " (" + me().title + "). Changing policy and checking model accuracy are admin tasks."),
+    h("div", { class:"row", style:"justify-content:center" }, h("a", { class:"btn", href:"#overview" }, "Back to Home"), h("button", { class:"btn primary", onclick: () => switchAccount("controller") }, "Switch to Priya Shah"))));
 }
 
 /* =====================================================================
